@@ -243,6 +243,67 @@ class _CatalogViewState extends State<CatalogView> {
               ),
             ),
           ),
+
+          // Campus Ambassador Banner Card
+          Container(
+            margin: const EdgeInsets.only(top: 8, bottom: 24),
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              color: AppColors.card,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.gold.withValues(alpha: 0.3)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: AppColors.gold.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: const Icon(Icons.monetization_on, color: AppColors.gold, size: 20),
+                    ),
+                    const SizedBox(width: 12),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: const [
+                        Text(
+                          'CAMPUS AMBASSADOR NETWORK',
+                          style: TextStyle(color: AppColors.lightGold, fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1),
+                        ),
+                        Text(
+                          'Earn 60% Commission (₦3,000/sale)',
+                          style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                const Text(
+                  'Recommend Academic Comeback packages to coursemates. Unlock ₦10,000 extra cash when you reach 10 sales.',
+                  style: TextStyle(color: AppColors.textMuted, fontSize: 12, height: 1.4),
+                ),
+                const SizedBox(height: 14),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      side: const BorderSide(color: AppColors.gold),
+                      foregroundColor: AppColors.gold,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    ),
+                    onPressed: () => context.push('/affiliate'),
+                    child: const Text('Open Ambassador Dashboard →', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );
