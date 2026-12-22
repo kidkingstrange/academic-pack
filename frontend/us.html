@@ -14,11 +14,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap">
-<link rel="stylesheet" href="css/main.css?v=swiss-20261008">
-<link rel="stylesheet" href="css/landing.css?v=swiss-20261008">
-<link rel="stylesheet" href="css/us-landing.css?v=swiss-20261008">
+<link rel="stylesheet" href="css/main.css?v=house-20261222">
+<link rel="stylesheet" href="css/landing.css?v=house-20261222">
+<link rel="stylesheet" href="css/us-landing.css?v=house-20261222">
 
 <!-- Meta Pixel Code -->
 <script>
@@ -93,20 +93,20 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
 }
 </script>
 </head>
-<body>
+<body class="tone-education">
 
 <!-- Urgency Bar -->
 <div class="urgency-bar" id="urgency-bar">
   <div class="urgency-bar__inner">
-    <span class="urgency-bar__text" id="urgency-bar-text">🚨 <strong>LIMITED OFFER:</strong> 91% Discount Expires In: <strong id="us-countdown">24:00:00</strong></span>
-    <button class="urgency-bar__cta" onclick="openUSCheckout()">GET IT NOW — <span class="price-current">$15</span> <i class="bi bi-arrow-right"></i></button>
+    <span class="urgency-bar__text" id="urgency-bar-text"><strong>Limited offer:</strong> 91% discount ends in <strong id="us-countdown">24:00:00</strong></span>
+    <button class="urgency-bar__cta" onclick="openUSCheckout()">Get it now for <span class="price-current">$15</span> <i class="bi bi-arrow-right"></i></button>
   </div>
 </div>
 
 <!-- Nav -->
 <nav class="nav">
   <div class="container nav__inner">
-    <a href="/us" class="nav__brand"><img src="assets/images/scale-logo-cutout.png" alt="" width="23" height="28">SCALE GROUP</a>
+    <a href="/us" class="nav__brand"><img src="assets/images/scale-logo-cutout.png" alt="" width="23" height="28">Scale Group</a>
     <button class="btn btn--gold nav__cta" onclick="openUSCheckout()">Get The Package</button>
   </div>
 </nav>
@@ -115,110 +115,20 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
 <section class="hero">
   <div class="container hero__grid">
     <div class="hero__content">
-      <div class="badge hero__eyebrow">⚡ The 90-Minute Active Retrieval Protocol</div>
+      <div class="badge hero__eyebrow">The 90-Minute Active Retrieval Protocol</div>
       <h1 class="hero__headline">Cut Your Study Time in Half.<br><em>Master Any High-Stakes Exam.</em></h1>
       <p class="hero__sub">You aren't struggling because you're lazy. You're struggling because nobody taught you how the human brain retains complex information under intense test pressure. Cut your study time in half, retain 100% of what you read in lectures, and boost your board/exam scores in one semester.</p>
       
       <!-- Instant Trust Cues -->
-      <div class="hero__trust-bar" style="display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; font-size: 0.85rem; color: #475569; font-weight: 600;">
+      <div class="hero__trust-bar" style="display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; font-size: 0.85rem; color: #564d66; font-weight: 600;">
         <span style="display: flex; align-items: center; gap: 6px;"><i class="bi bi-people-fill" style="color: var(--gold-l);"></i> Over 4,200 US Students</span>
         <span style="display: flex; align-items: center; gap: 6px;"><i class="bi bi-mortarboard-fill" style="color: var(--gold-l);"></i> Science-Backed Systems</span>
         <span style="display: flex; align-items: center; gap: 6px;"><i class="bi bi-shield-check" style="color: var(--gold-l);"></i> 100% Risk-Free</span>
       </div>
 
-      <!-- MOBILE-ONLY HERO VISUAL FLOW -->
-      <div class="mobile-visual-flow">
-        <!-- Single Hero Visual: Flagship Book cover -->
-        <div class="mobile-flagship-cover">
-          <img src="assets/images/bookcover.webp" srcset="assets/images/bookcover-mobile.webp 380w, assets/images/bookcover.webp 600w" sizes="(max-width: 899px) 190px, 400px" alt="Get Good at Hard Things">
-          <div class="hero__badge">Flagship Book</div>
-        </div>
-
-        <!-- Mobile Price Badge -->
-        <div class="mobile-price-badge">
-          <span class="mobile-price-discount price-urgency-badge">91% OFF TODAY</span>
-          <span class="mobile-price-old">$172</span>
-          <span class="mobile-price-new price-current">$15</span>
-        </div>
-      </div>
-
-      <div class="hero__ctas">
-        <button class="btn btn--gold btn--mega" onclick="openUSCheckout()">
-          <span class="btn-mega__price"><del>$172</del> → <span class="price-current">$15</span></span>
-          <span class="btn-mega__text">GET THE COMPLETE PACKAGE NOW <i class="bi bi-arrow-right"></i></span>
-        </button>
-        <div class="cta-microcopy">
-          <span><i class="bi bi-clock-history"></i> 20-Min Quick-Start: Apply Tonight</span>
-          <span><i class="bi bi-shield-check"></i> 100% Money-Back Guarantee</span>
-          <span><i class="bi bi-phone"></i> Read on Any Device / Kindle</span>
-        </div>
-      </div>
-
-      <!-- MOBILE-ONLY SECONDARY BOOKS GRID -->
-      <div class="mobile-secondary-grid">
-        <div class="mobile-secondary-grid__title">Also Includes These 4 Powerful Guides:</div>
-        <div class="mobile-book-grid">
-          <div class="mobile-book-card">
-            <img src="assets/images/bookcover1.webp" srcset="assets/images/bookcover1-mobile.webp 380w, assets/images/bookcover1.webp 600w" sizes="(max-width: 899px) 190px, 400px" alt="How to Score High">
-            <div class="mobile-book-card__tag">Bonus #1</div>
-          </div>
-          <div class="mobile-book-card">
-            <img src="assets/images/bookcover2.webp" srcset="assets/images/bookcover2-mobile.webp 380w, assets/images/bookcover2.webp 600w" sizes="(max-width: 899px) 190px, 400px" alt="Balance Academics">
-            <div class="mobile-book-card__tag">Bonus #2</div>
-          </div>
-          <div class="mobile-book-card">
-            <img src="assets/images/bookcover3.webp" srcset="assets/images/bookcover3-mobile.webp 380w, assets/images/bookcover3.webp 600w" sizes="(max-width: 899px) 190px, 400px" alt="Results-Oriented Learning">
-            <div class="mobile-book-card__tag">Bonus #3</div>
-          </div>
-          <div class="mobile-book-card">
-            <img src="assets/images/bookcoverlandscape.webp" srcset="assets/images/bookcoverlandscape-mobile.webp 380w, assets/images/bookcoverlandscape.webp 600w" sizes="(max-width: 899px) 190px, 400px" alt="Focus Template">
-            <div class="mobile-book-card__tag">Bonus #4</div>
-          </div>
-        </div>
-      </div>
     </div>
     <div class="hero__visual">
-      <div class="hero-deck-stage" id="heroDeckStage" aria-label="Interactive 3D Book Showcase">
-        <div class="hero-deck-container" id="heroDeckContainer">
-          <div class="hero-deck-card pos-center hero-deck-card--center" data-idx="0">
-            <span class="hero-deck-badge">Flagship Book</span>
-            <img src="assets/images/bookcover.webp" srcset="assets/images/bookcover-mobile.webp 380w, assets/images/bookcover.webp 600w" sizes="(max-width: 899px) 200px, 270px" alt="Get Good at Hard Things" loading="eager">
-          </div>
-          <div class="hero-deck-card pos-right-1" data-idx="1">
-            <span class="hero-deck-badge">Bonus #1</span>
-            <img src="assets/images/bookcover1.webp" srcset="assets/images/bookcover1-mobile.webp 380w, assets/images/bookcover1.webp 600w" sizes="(max-width: 899px) 200px, 270px" alt="How to Score High" loading="eager">
-          </div>
-          <div class="hero-deck-card pos-right-2" data-idx="2">
-            <span class="hero-deck-badge">Bonus #2</span>
-            <img src="assets/images/bookcover2.webp" srcset="assets/images/bookcover2-mobile.webp 380w, assets/images/bookcover2.webp 600w" sizes="(max-width: 899px) 200px, 270px" alt="Balance Academics" loading="eager">
-          </div>
-          <div class="hero-deck-card pos-hidden" data-idx="3">
-            <span class="hero-deck-badge">Bonus #3</span>
-            <img src="assets/images/bookcover3.webp" srcset="assets/images/bookcover3-mobile.webp 380w, assets/images/bookcover3.webp 600w" sizes="(max-width: 899px) 200px, 270px" alt="Results-Oriented Learning" loading="eager">
-          </div>
-          <div class="hero-deck-card pos-hidden" data-idx="4">
-            <span class="hero-deck-badge">Bonus #4</span>
-            <img src="assets/images/bookcoverlandscape.webp" srcset="assets/images/bookcoverlandscape-mobile.webp 380w, assets/images/bookcoverlandscape.webp 600w" sizes="(max-width: 899px) 200px, 270px" alt="Focus Template" loading="eager">
-          </div>
-          <div class="hero-deck-card pos-left-2" data-idx="5">
-            <span class="hero-deck-badge">Bonus #5</span>
-            <img src="assets/images/bookcover4.webp" srcset="assets/images/bookcover4-mobile.webp 380w, assets/images/bookcover4.webp 600w" sizes="(max-width: 899px) 200px, 270px" alt="Exam Survival Guide" loading="eager">
-          </div>
-          <div class="hero-deck-card pos-left-1" data-idx="6">
-            <span class="hero-deck-badge">Bonus #6</span>
-            <img src="assets/images/bookcover5.webp" srcset="assets/images/bookcover5-mobile.webp 380w, assets/images/bookcover5.webp 600w" sizes="(max-width: 899px) 200px, 270px" alt="Study Tracker" loading="eager">
-          </div>
-        </div>
-        <div class="hero-deck-dots" id="heroDeckDots">
-          <button type="button" class="hero-deck-dot active" aria-label="Cover 1"></button>
-          <button type="button" class="hero-deck-dot" aria-label="Cover 2"></button>
-          <button type="button" class="hero-deck-dot" aria-label="Cover 3"></button>
-          <button type="button" class="hero-deck-dot" aria-label="Cover 4"></button>
-          <button type="button" class="hero-deck-dot" aria-label="Cover 5"></button>
-          <button type="button" class="hero-deck-dot" aria-label="Cover 6"></button>
-          <button type="button" class="hero-deck-dot" aria-label="Cover 7"></button>
-        </div>
-      </div>
+      <div class="boxset" data-boxset role="img" aria-label="The seven books of the Academic Comeback Package"></div>
     </div>
   </div>
 </section>
@@ -554,7 +464,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
     <div class="products-grid">
       <!-- 1 -->
       <div class="product-card product-card--featured" data-aos="fade-up" data-aos-delay="100">
-        <div class="product-card__img"><img src="assets/images/bookcover.webp" srcset="assets/images/bookcover-mobile.webp 380w, assets/images/bookcover.webp 600w" sizes="(max-width: 899px) 190px, 400px" alt="Get Good at Hard Things" loading="lazy"></div>
+        <div class="product-card__img"><span data-edition="book4" role="img" aria-label="Get Good at Hard Things"></span></div>
         <div class="product-card__body">
           <div class="product-card__tag">Flagship Book</div>
           <h3 class="product-card__title">Get Good at Hard Things</h3>
@@ -563,7 +473,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
       </div>
       <!-- 2 -->
       <div class="product-card" data-aos="fade-up" data-aos-delay="200">
-        <div class="product-card__img"><img src="assets/images/bookcover1.webp" srcset="assets/images/bookcover1-mobile.webp 380w, assets/images/bookcover1.webp 600w" sizes="(max-width: 899px) 190px, 400px" alt="How to Score High" loading="lazy"></div>
+        <div class="product-card__img"><span data-edition="book2" role="img" aria-label="How to Score High"></span></div>
         <div class="product-card__body">
           <div class="product-card__tag">Bonus #1</div>
           <h3 class="product-card__title">How to Score High in Any Exam</h3>
@@ -572,7 +482,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
       </div>
       <!-- 3 -->
       <div class="product-card" data-aos="fade-up" data-aos-delay="300">
-        <div class="product-card__img"><img src="assets/images/bookcover2.webp" srcset="assets/images/bookcover2-mobile.webp 380w, assets/images/bookcover2.webp 600w" sizes="(max-width: 899px) 190px, 400px" alt="Balance Academics" loading="lazy"></div>
+        <div class="product-card__img"><span data-edition="book1" role="img" aria-label="Balance Academics"></span></div>
         <div class="product-card__body">
           <div class="product-card__tag">Bonus #2</div>
           <h3 class="product-card__title">Balance Academics & Business</h3>
@@ -581,7 +491,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
       </div>
       <!-- 4 -->
       <div class="product-card" data-aos="fade-up" data-aos-delay="400">
-        <div class="product-card__img"><img src="assets/images/bookcover3.webp" srcset="assets/images/bookcover3-mobile.webp 380w, assets/images/bookcover3.webp 600w" sizes="(max-width: 899px) 190px, 400px" alt="Results-Oriented Learning" loading="lazy"></div>
+        <div class="product-card__img"><span data-edition="book3" role="img" aria-label="Results-Oriented Learning"></span></div>
         <div class="product-card__body">
           <div class="product-card__tag">Bonus #3</div>
           <h3 class="product-card__title">Results-Oriented Learning</h3>
@@ -590,7 +500,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
       </div>
       <!-- 5 -->
       <div class="product-card" data-aos="fade-up" data-aos-delay="500">
-        <div class="product-card__img"><img src="assets/images/bookcoverlandscape.webp" srcset="assets/images/bookcoverlandscape-mobile.webp 380w, assets/images/bookcoverlandscape.webp 600w" sizes="(max-width: 899px) 190px, 400px" alt="Focus Template" loading="lazy"></div>
+        <div class="product-card__img"><span data-edition="book6" role="img" aria-label="Focus Template"></span></div>
         <div class="product-card__body">
           <div class="product-card__tag">Bonus #4</div>
           <h3 class="product-card__title">Focus Template</h3>
@@ -599,11 +509,20 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
       </div>
       <!-- 6 -->
       <div class="product-card" data-aos="fade-up" data-aos-delay="600">
-        <div class="product-card__img" style="background: linear-gradient(135deg, #f1f5f9, #e2e8f0); display:flex; align-items:center; justify-content:center;"><i class="bi bi-calendar-check" style="font-size:4rem;color:#d97706"></i></div>
+        <div class="product-card__img"><span data-edition="book5" role="img" aria-label="30-Day Study Tracker"></span></div>
         <div class="product-card__body">
           <div class="product-card__tag">Bonus #5</div>
           <h3 class="product-card__title">Study Tracker</h3>
           <p class="product-card__desc">A structured system to track what you study daily and stay consistent throughout the semester.</p>
+        </div>
+      </div>
+      <!-- 7 -->
+      <div class="product-card" data-aos="fade-up" data-aos-delay="700">
+        <div class="product-card__img"><span data-edition="book7" role="img" aria-label="Exam Survival Guide"></span></div>
+        <div class="product-card__body">
+          <div class="product-card__tag">Bonus #6</div>
+          <h3 class="product-card__title">Exam Survival Guide</h3>
+          <p class="product-card__desc">A before/during/after checklist so you walk into the exam hall calm, prepared, and ready to perform.</p>
         </div>
       </div>
     </div>
@@ -616,7 +535,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
     <div class="value-stack__header" data-aos="fade-up">
       <h2 class="section-title">What you're getting today</h2>
       <div style="background: rgba(201,151,58,0.1); border: 1px solid rgba(201,151,58,0.3); border-radius: var(--radius); padding: 24px; margin-top: 24px; text-align: left; max-width: 600px; margin-left: auto; margin-right: auto;">
-        <h4 style="color: var(--ink); font-family: 'Clash Display', sans-serif; font-size: 1.15rem; margin-bottom: 10px;">Why is this only <span class="price-current">$15</span>?</h4>
+        <h4 style="color: var(--ink); font-family: var(--font-serif); font-size: 1.15rem; margin-bottom: 10px;">Why is this only <span class="price-current">$15</span>?</h4>
         <p style="color: var(--text2); font-size: 0.95rem; line-height: 1.6;">Normally, this exact curriculum is reserved for private mentorship students paying $172+. But we are on a mission to build the largest community of high-performing students. By giving you our best frameworks for less than the price of a fast-food meal, we know you'll get results—and when you do, you'll want to join our inner circle.</p>
       </div>
     </div>
@@ -779,7 +698,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
 <section class="mid-cta">
   <div class="container" data-aos="fade-up">
     <div class="mid-cta__glow"></div>
-    <div class="mid-cta__badge price-urgency-badge">⚡ LIMITED TIME — 91% OFF</div>
+    <div class="mid-cta__badge price-urgency-badge">Limited time: 91% off</div>
     <h2 class="mid-cta__headline">Your Academic Comeback<br><em>Starts Right Here.</em></h2>
     <p class="mid-cta__sub">7 books. Proven frameworks. Instant delivery. Everything you need to stop struggling and start dominating — for less than the price of a meal.</p>
     <div class="mid-cta__price-row">
@@ -880,7 +799,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
       </form>
       <div class="community__success" id="community-success" style="display:none">
         <div class="check-circle" style="margin-bottom:12px"><i class="bi bi-check-lg" style="color:#25D366;font-size:2rem"></i></div>
-        <p style="font-weight:600;color:#fff;font-size:1.1rem;margin-bottom:8px">You're in! 🎉</p>
+        <p style="font-weight:600;color:#fff;font-size:1.1rem;margin-bottom:8px">You're in! </p>
         <p style="color:rgba(255,255,255,.7);font-size:.9rem">Redirecting you to the community...</p>
       </div>
       <p style="text-align:center;color:var(--gray-l);font-size:.82rem;margin-top:14px">Live Wednesdays, 8PM • Direct access • Real accountability</p>
@@ -946,32 +865,32 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
 
 <!-- Support / Order Lookup Modal -->
 <div class="modal-overlay" id="refund-modal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 10000; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; padding: 16px; box-sizing: border-box;">
-  <div class="modal-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; max-width: 480px; width: 100%; padding: 32px; position: relative; color: #0f172a; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.15);">
-    <button class="modal-close" onclick="closeRefundModal()" style="position: absolute; top: 16px; right: 16px; background: #f1f5f9; border: none; color: #64748b; width: 32px; height: 32px; border-radius: 50%; cursor: pointer;"><i class="bi bi-x-lg"></i></button>
-    <h3 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 0; margin-bottom: 8px;">Order Lookup / Customer Support</h3>
-    <p style="font-size: 0.875rem; color: #64748b; margin-bottom: 20px;">
+  <div class="modal-card" style="background: #ffffff; border: 1px solid #e3dfea; border-radius: 20px; max-width: 480px; width: 100%; padding: 32px; position: relative; color: #1a1325; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.15);">
+    <button class="modal-close" onclick="closeRefundModal()" style="position: absolute; top: 16px; right: 16px; background: #f5f2f9; border: none; color: #746b84; width: 32px; height: 32px; border-radius: 50%; cursor: pointer;"><i class="bi bi-x-lg"></i></button>
+    <h3 style="font-size: 1.35rem; font-weight: 800; color: #1a1325; margin-top: 0; margin-bottom: 8px;">Order Lookup / Customer Support</h3>
+    <p style="font-size: 0.875rem; color: #746b84; margin-bottom: 20px;">
       If you need assistance with an order or wish to request support, submit your details below.
     </p>
 
     <form id="refund-form" onsubmit="handleRefundSubmit(event)">
       <div style="margin-bottom: 16px;">
-        <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #475569; margin-bottom: 6px;">Order Reference Code (e.g. ACP-PRE-XXXX or ACP-LIVE-XXXX)</label>
-        <input type="text" id="refund-ref" class="form-input" placeholder="ACP-..." required style="width: 100%; background: #f8fafc; border: 1.5px solid #cbd5e1; color: #0f172a; padding: 12px 16px; border-radius: 8px; font-size: 0.95rem; box-sizing: border-box;">
+        <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #564d66; margin-bottom: 6px;">Order Reference Code (e.g. ACP-PRE-XXXX or ACP-LIVE-XXXX)</label>
+        <input type="text" id="refund-ref" class="form-input" placeholder="ACP-..." required style="width: 100%; background: #f5f2f9; border: 1.5px solid #cbd5e1; color: #1a1325; padding: 12px 16px; border-radius: 8px; font-size: 0.95rem; box-sizing: border-box;">
       </div>
 
       <div style="margin-bottom: 16px;">
-        <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #475569; margin-bottom: 6px;">Customer Email Address</label>
-        <input type="email" id="refund-email" class="form-input" placeholder="email@example.com" required style="width: 100%; background: #f8fafc; border: 1.5px solid #cbd5e1; color: #0f172a; padding: 12px 16px; border-radius: 8px; font-size: 0.95rem; box-sizing: border-box;">
+        <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #564d66; margin-bottom: 6px;">Customer Email Address</label>
+        <input type="email" id="refund-email" class="form-input" placeholder="email@example.com" required style="width: 100%; background: #f5f2f9; border: 1.5px solid #cbd5e1; color: #1a1325; padding: 12px 16px; border-radius: 8px; font-size: 0.95rem; box-sizing: border-box;">
       </div>
 
       <div style="margin-bottom: 16px;">
-        <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #475569; margin-bottom: 6px;">Message / Reason</label>
-        <textarea id="refund-reason" class="form-input" rows="3" placeholder="How can we help you?" required style="width: 100%; background: #f8fafc; border: 1.5px solid #cbd5e1; color: #0f172a; padding: 12px 16px; border-radius: 8px; font-size: 0.95rem; box-sizing: border-box;"></textarea>
+        <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #564d66; margin-bottom: 6px;">Message / Reason</label>
+        <textarea id="refund-reason" class="form-input" rows="3" placeholder="How can we help you?" required style="width: 100%; background: #f5f2f9; border: 1.5px solid #cbd5e1; color: #1a1325; padding: 12px 16px; border-radius: 8px; font-size: 0.95rem; box-sizing: border-box;"></textarea>
       </div>
 
       <div id="refund-status-msg" style="padding: 12px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; margin-top: 12px; display: none;"></div>
 
-      <button type="submit" class="btn-submit" id="submit-refund-btn" style="width: 100%; background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; border: none; padding: 14px; border-radius: 10px; font-weight: 800; font-size: 1rem; cursor: pointer; margin-top: 12px; box-shadow: 0 4px 14px rgba(217, 119, 6, 0.25);">
+      <button type="submit" class="btn-submit" id="submit-refund-btn" style="width: 100%; background: linear-gradient(135deg, #f59e0b, #4b1d95); color: #ffffff; border: none; padding: 14px; border-radius: 10px; font-weight: 800; font-size: 1rem; cursor: pointer; margin-top: 12px; box-shadow: 0 4px 14px rgba(217, 119, 6, 0.25);">
         Submit Request
       </button>
     </form>
@@ -1015,7 +934,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
 
     <!-- Form state (default) -->
     <div id="exit-form-state">
-      <div class="scarcity">🔥 <span>Hundreds</span> of students already inside</div>
+      <div class="scarcity"><span>Hundreds</span> of students already inside</div>
       <h2 class="modal__title">Before you go — <em>one question:</em></h2>
       <p class="modal__sub">Do you actually know how to manage yourself, or are you just hoping discipline shows up eventually? Join hundreds of students live every Wednesday at 8PM for self-management teaching from Scale: The How to Build Podcast — the foundation everything else is built on.</p>
       <form id="exit-community-form" autocomplete="off">
@@ -1211,6 +1130,7 @@ function formatApiError(detail, fallback) {
   });
 </script>
 
+<script src="/js/editions.js?v=house-20261222"></script>
 <script src="https://unpkg.com/aos@3.0.0-beta.6/dist/aos.js"></script>
 <script>AOS.init({ once: true, offset: 50, duration: 600 });</script>
 <script src="js/us-checkout.js?v=2"></script>
@@ -1268,80 +1188,8 @@ async function handleRefundSubmit(e) {
 }
 </script>
 
-<!-- 3D Rotating Hero Deck Controller (1s per cover with 3D rotation) -->
 <script>
 (function() {
-  function initHeroDeck() {
-    var stage = document.getElementById('heroDeckStage');
-    if (!stage) return;
-    var cards = stage.querySelectorAll('.hero-deck-card');
-    var dots = stage.querySelectorAll('.hero-deck-dot');
-    var total = cards.length;
-    if (total === 0) return;
-    var currentIdx = 0;
-    var timer = null;
-    var isPaused = false;
-
-    function updatePositions() {
-      cards.forEach(function(card, i) {
-        card.className = 'hero-deck-card';
-        var rel = (i - currentIdx + total) % total;
-        if (rel === 0) {
-          card.classList.add('pos-center', 'hero-deck-card--center');
-        } else if (rel === 1) {
-          card.classList.add('pos-right-1');
-        } else if (rel === 2) {
-          card.classList.add('pos-right-2');
-        } else if (rel === total - 1) {
-          card.classList.add('pos-left-1');
-        } else if (rel === total - 2) {
-          card.classList.add('pos-left-2');
-        } else {
-          card.classList.add('pos-hidden');
-        }
-      });
-      dots.forEach(function(dot, i) {
-        dot.classList.toggle('active', i === currentIdx);
-      });
-    }
-
-    function nextCover() {
-      currentIdx = (currentIdx + 1) % total;
-      updatePositions();
-    }
-
-    function startTimer() {
-      if (timer) clearInterval(timer);
-      timer = setInterval(function() {
-        if (!isPaused) {
-          nextCover();
-        }
-      }, 1000);
-    }
-
-    cards.forEach(function(card, idx) {
-      card.addEventListener('click', function() {
-        currentIdx = idx;
-        updatePositions();
-      });
-    });
-
-    dots.forEach(function(dot, idx) {
-      dot.addEventListener('click', function() {
-        currentIdx = idx;
-        updatePositions();
-      });
-    });
-
-    stage.addEventListener('mouseenter', function() { isPaused = true; });
-    stage.addEventListener('mouseleave', function() { isPaused = false; });
-    stage.addEventListener('touchstart', function() { isPaused = true; }, { passive: true });
-    stage.addEventListener('touchend', function() { isPaused = false; }, { passive: true });
-
-    updatePositions();
-    startTimer();
-  }
-
   function initReframeSlider() {
     var container = document.querySelector('.reframe-slider-container');
     if (!container) return;
@@ -1522,7 +1370,6 @@ async function handleRefundSubmit(e) {
   }
 
   function initAll() {
-    initHeroDeck();
     initReframeSlider();
     initTestimonialsSlider();
   }

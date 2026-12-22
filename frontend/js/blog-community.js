@@ -63,7 +63,7 @@
           }
         };
       } else {
-        btn.innerHTML = '<i class="bi bi-box-arrow-in-right"></i> Sign In';
+        btn.innerHTML = '<i class="bi bi-box-arrow-in-right"></i> Sign in';
         btn.onclick = function () {
           window.openReaderLoginModal();
         };
@@ -114,36 +114,20 @@
     if (document.getElementById('reader-login-modal')) return;
 
     var modalHtml = '' +
-      '<div id="reader-login-modal" class="comm-modal-backdrop" style="display:none;">' +
+      '<div id="reader-login-modal" class="comm-modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="reader-login-title">' +
       '  <div class="comm-modal">' +
-      '    <button class="comm-modal-close" onclick="window.closeReaderLoginModal()">&times;</button>' +
-      '    <div class="comm-modal-header">' +
-      '      <span class="comm-badge"><i class="bi bi-mortarboard-fill"></i> SCALE GROUP COMMUNITY</span>' +
-      '      <h3 style="margin:8px 0 6px 0; color:#fff; font-size:1.4rem; font-weight:800;">Log In with Your Email</h3>' +
-      '      <p style="color:#94a3b8; font-size:0.88rem; margin:0 0 18px 0; line-height:1.45;">' +
-      '        Join over 4,200+ Nigerian students. Leave comments, share your takeaways, and vote on upcoming study guides.' +
-      '      </p>' +
-      '    </div>' +
+      '    <button type="button" class="comm-modal-close" onclick="window.closeReaderLoginModal()" aria-label="Close">&times;</button>' +
+      '    <h3 id="reader-login-title">Sign in with your email</h3>' +
+      '    <p>Comment on guides, share what worked for you and vote on what we write next.</p>' +
       '    <form id="reader-login-form" onsubmit="window.handleReaderLoginSubmit(event)">' +
-      '      <div style="margin-bottom:14px; text-align:left;">' +
-      '        <label style="display:block; font-size:0.8rem; font-weight:700; color:#cbd5e1; margin-bottom:6px;">Your Email Address <span style="color:#f87171">*</span></label>' +
-      '        <input type="email" id="modal-reader-email" required placeholder="e.g. yourname@gmail.com" ' +
-      '          style="width:100%; box-sizing:border-box; background:#161922; border:1px solid #2a2e3d; color:#fff; padding:12px 14px; border-radius:10px; font-size:0.95rem;">' +
-      '      </div>' +
-      '      <div style="margin-bottom:14px; text-align:left;">' +
-      '        <label style="display:block; font-size:0.8rem; font-weight:700; color:#cbd5e1; margin-bottom:6px;">Your Name or Campus Alias</label>' +
-      '        <input type="text" id="modal-reader-name" placeholder="e.g. David / Chinedu (UNILAG)" ' +
-      '          style="width:100%; box-sizing:border-box; background:#161922; border:1px solid #2a2e3d; color:#fff; padding:12px 14px; border-radius:10px; font-size:0.95rem;">' +
-      '      </div>' +
-      '      <div id="modal-login-error" style="display:none; color:#f87171; font-size:0.82rem; margin-bottom:12px; text-align:left;"></div>' +
-      '      <button type="submit" id="modal-login-btn" ' +
-      '        style="width:100%; background:linear-gradient(135deg,#c9973a,#f3c659); color:#0c0e14; border:none; padding:14px; border-radius:10px; font-weight:800; font-size:0.95rem; cursor:pointer;">' +
-      '        Continue to Scale Group &rarr;' +
-      '      </button>' +
+      '      <label for="modal-reader-email">Email address</label>' +
+      '      <input type="email" id="modal-reader-email" required placeholder="you@example.com" autocomplete="email">' +
+      '      <label for="modal-reader-name">Name or campus alias</label>' +
+      '      <input type="text" id="modal-reader-name" placeholder="Chinedu, UNILAG" autocomplete="name">' +
+      '      <div id="modal-login-error" style="display:none;"></div>' +
+      '      <button type="submit" id="modal-login-btn">Sign in</button>' +
       '    </form>' +
-      '    <div style="margin-top:14px; font-size:0.75rem; color:#64748b;">' +
-      '      🔒 No spam, ever. Your email stays secure with Scale Group.' +
-      '    </div>' +
+      '    <p class="comm-modal-note">We never send spam.</p>' +
       '  </div>' +
       '</div>';
 
@@ -205,7 +189,7 @@
       err.style.display = 'block';
     } finally {
       btn.disabled = false;
-      btn.textContent = 'Continue to Scale Group \u2192';
+      btn.textContent = 'Sign in';
     }
   };
 

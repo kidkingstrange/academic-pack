@@ -8,27 +8,15 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="/css/main.css?v=swiss-20261008">
-<link rel="stylesheet" href="/css/landing.css?v=swiss-20261008">
+<link rel="stylesheet" href="/css/main.css?v=house-20261222">
+<link rel="stylesheet" href="/css/landing.css?v=house-20261222">
 <style>
-  :root {
-    --surface: #f9f9f9;
-    --surface-container-lowest: #ffffff;
-    --surface-container-low: #f3f3f4;
-    --border-hairline: #e5e5e5;
-    --border-subtle: #cccccc;
-    --text-primary: #0a0a0a;
-    --text-secondary: #595959;
-    --action-primary: #0a0a0a;
-    --action-hover: #262626;
-  }
-
-  body {
-    background: #f9f9f9;
-    color: #0a0a0a;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+body {
+    background: #f5f2f9;
+    color: #1a1325;
+    font-family: var(--font-sans);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -40,7 +28,7 @@
   /* ── Header ── */
   .sales-header {
     background: #ffffff;
-    border-bottom: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e3dfea;
     padding: 16px 32px;
     display: flex;
     justify-content: space-between;
@@ -59,7 +47,7 @@
   .brand-title {
     font-size: 1.05rem;
     font-weight: 800;
-    color: #0a0a0a;
+    color: #1a1325;
     letter-spacing: -0.02em;
     display: flex;
     align-items: center;
@@ -94,18 +82,18 @@
   .user-name {
     font-weight: 700;
     font-size: 0.88rem;
-    color: #0a0a0a;
+    color: #1a1325;
   }
 
   .user-role {
     font-size: 0.76rem;
-    color: #595959;
+    color: #564d66;
   }
 
   .btn-logout {
     background: #ffffff;
-    border: 1px solid #e5e5e5;
-    color: #0a0a0a;
+    border: 1px solid #e3dfea;
+    color: #1a1325;
     padding: 7px 16px;
     border-radius: 9999px;
     font-size: 0.82rem;
@@ -147,7 +135,7 @@
   /* ── Panel Card ── */
   .panel-card {
     background: #ffffff;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e3dfea;
     border-radius: 16px;
     padding: 32px 28px;
     height: fit-content;
@@ -156,15 +144,15 @@
   }
 
   .panel-title {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 800;
     font-size: 1.15rem;
-    color: #0a0a0a;
+    color: #1a1325;
     margin-bottom: 20px;
     display: flex;
     align-items: center;
     gap: 10px;
-    border-bottom: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e3dfea;
     padding-bottom: 14px;
     letter-spacing: -0.025em;
   }
@@ -178,7 +166,7 @@
     display: block;
     font-size: .74rem;
     font-weight: 700;
-    color: #595959;
+    color: #564d66;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin-bottom: 6px;
@@ -189,9 +177,9 @@
     box-sizing: border-box;
     padding: 12px 14px;
     background: #ffffff;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e3dfea;
     border-radius: 10px;
-    color: #0a0a0a;
+    color: #1a1325;
     font-size: 14px;
     font-family: inherit;
     outline: none;
@@ -199,8 +187,8 @@
   }
 
   .input-control:focus {
-    border-color: #0a0a0a;
-    box-shadow: 0 0 0 1px #0a0a0a;
+    border-color: #1a1325;
+    box-shadow: 0 0 0 1px #1a1325;
   }
 
   select.input-control {
@@ -213,13 +201,13 @@
   }
 
   .btn-action {
-    background: #0a0a0a;
+    background: #1a1325;
     color: #ffffff;
     font-weight: 600;
     font-size: 0.92rem;
     padding: 13px 22px;
     border-radius: 9999px;
-    border: 1px solid #0a0a0a;
+    border: 1px solid #1a1325;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -233,8 +221,8 @@
   }
 
   .btn-action:hover:not(:disabled) {
-    background: #262626;
-    border-color: #262626;
+    background: #371370;
+    border-color: #371370;
   }
 
   .btn-action:disabled {
@@ -245,8 +233,8 @@
   /* ── Result link area ── */
   .result-box {
     margin-top: 22px;
-    background: #f3f3f4;
-    border: 1px solid #e5e5e5;
+    background: #f5f2f9;
+    border: 1px solid #e3dfea;
     border-radius: 12px;
     padding: 16px;
     display: none;
@@ -255,7 +243,7 @@
   .result-title {
     font-size: 0.72rem;
     font-weight: 700;
-    color: #595959;
+    color: #564d66;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin-bottom: 8px;
@@ -266,16 +254,16 @@
     gap: 8px;
     align-items: center;
     background: #ffffff;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e3dfea;
     border-radius: 8px;
     padding: 8px 12px;
     overflow: hidden;
   }
 
   .result-url {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-sans);
     font-size: 0.8rem;
-    color: #0a0a0a;
+    color: #1a1325;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -285,7 +273,7 @@
   .btn-copy {
     background: transparent;
     border: none;
-    color: #0a0a0a;
+    color: #1a1325;
     cursor: pointer;
     font-size: 1rem;
     padding: 4px 6px;
@@ -293,13 +281,13 @@
   }
 
   .btn-copy:hover {
-    color: #2563eb;
+    color: #4b1d95;
   }
 
   /* ── Table Log ── */
   .data-table-container {
     background: #ffffff;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e3dfea;
     border-radius: 16px;
     overflow: hidden;
     height: fit-content;
@@ -308,17 +296,17 @@
 
   .table-header-row {
     padding: 22px 28px;
-    border-bottom: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e3dfea;
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
 
   .table-title {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 800;
     font-size: 1.15rem;
-    color: #0a0a0a;
+    color: #1a1325;
     letter-spacing: -0.025em;
     margin: 0;
   }
@@ -337,12 +325,12 @@
 
   table.data-table th, table.data-table td {
     padding: 16px 24px;
-    border-bottom: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e3dfea;
     font-size: 0.88rem;
   }
 
   table.data-table th {
-    color: #595959;
+    color: #564d66;
     font-weight: 700;
     font-size: 0.72rem;
     text-transform: uppercase;
@@ -351,7 +339,7 @@
   }
 
   table.data-table tr:hover td {
-    background: #f9f9f9;
+    background: #f5f2f9;
   }
 
   .status-pill {
@@ -372,7 +360,7 @@
 
   .status-pill.pending {
     background: rgba(245, 158, 11, 0.08);
-    color: #b45309;
+    color: #4b1d95;
     border: 1px solid rgba(245, 158, 11, 0.2);
   }
 
@@ -480,7 +468,7 @@
         </thead>
         <tbody>
           <tr>
-            <td colspan="5" style="text-align:center;color:#595959">Loading leads history...</td>
+            <td colspan="5" style="text-align:center;color:#564d66">Loading leads history...</td>
           </tr>
         </tbody>
       </table>
@@ -550,7 +538,7 @@
     if (leadsRes.ok) {
       const leads = await leadsRes.json();
       if (leads.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#595959">No leads generated yet</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#564d66">No leads generated yet</td></tr>`;
         return;
       }
       tbody.innerHTML = leads.map(l => {
@@ -569,18 +557,18 @@
         return `
           <tr>
             <td>${formattedDate}</td>
-            <td style="font-weight:600; color:#0a0a0a;">
+            <td style="font-weight:600; color:#1a1325;">
               ${escapeHtml(l.prospect_name)}
-              <div style="font-size:0.76rem;color:#595959;font-weight:400">${escapeHtml(l.prospect_email)}</div>
-              <div style="font-size:0.74rem;color:#2563eb;font-weight:400">${escapeHtml(l.prospect_phone)}</div>
+              <div style="font-size:0.76rem;color:#564d66;font-weight:400">${escapeHtml(l.prospect_email)}</div>
+              <div style="font-size:0.74rem;color:#4b1d95;font-weight:400">${escapeHtml(l.prospect_phone)}</div>
             </td>
-            <td style="font-weight:600; color:#0a0a0a;">
+            <td style="font-weight:600; color:#1a1325;">
               ${escapeHtml(l.offer_name)}
-              <div style="font-size:0.76rem;color:#595959;font-weight:500;font-family:'JetBrains Mono',monospace;">₦${l.offer_price.toLocaleString()}</div>
+              <div style="font-size:0.76rem;color:#564d66;font-weight:500;font-family:var(--font-sans);">₦${l.offer_price.toLocaleString()}</div>
             </td>
             <td>
-              <div style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:0.8rem">
-                <a href="${safeUrl}" target="_blank" style="color:#0a0a0a;text-decoration:underline">${safeUrl}</a>
+              <div style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--font-sans);font-size:0.8rem">
+                <a href="${safeUrl}" target="_blank" style="color:#1a1325;text-decoration:underline">${safeUrl}</a>
               </div>
             </td>
             <td><span class="status-pill ${statusClass}">${escapeHtml(statusLabel)}</span></td>

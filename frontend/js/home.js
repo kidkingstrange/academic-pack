@@ -826,7 +826,9 @@ function renderBooks() {
 
   const ownedBooks = getOwnedBooks();
 
-  const filtered = BOOKS.filter(book => {
+  // Shelf order keeps each subject's cloth colour together
+  const byShelf = (a, b) => Editions.order.indexOf(a.id) - Editions.order.indexOf(b.id);
+  const filtered = [...BOOKS].sort(byShelf).filter(book => {
     const matchesCat = matchesCategoryFilter(book.category, currentCategory);
     const matchesSearch = !searchQuery || 
       book.title.toLowerCase().includes(searchQuery) || 
@@ -837,58 +839,37 @@ function renderBooks() {
 
   if (filtered.length === 0) {
     grid.innerHTML = `
-      <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--text-muted);">
-        <i class="bi bi-search" style="font-size: 2.5rem; color: var(--gold); display: block; margin-bottom: 12px;"></i>
-        <h3 style="color: #fff; margin-bottom: 8px;">No masterclasses found</h3>
-        <p>Try searching for a different skill or goal, or select 'All Categories'.</p>
+      <div class="books-empty">
+        <h3>No books found</h3>
+        <p>Try a different word, or choose All books.</p>
       </div>
     `;
     return;
   }
 
   grid.innerHTML = filtered.map((book, idx) => {
-    const isAboveTheFold = idx < 6;
-    const loadingAttr = isAboveTheFold ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
     const isOwned = ownedBooks.includes(book.id);
 
-    const badgeHtml = isOwned 
-      ? `<div class="book-card__badge book-card__badge--owned"><i class="bi bi-check-circle-fill"></i> In Library</div>`
-      : `<div class="book-card__badge">Available Now</div>`;
-
-    const buttonHtml = isOwned
-      ? `<button class="btn btn--green book-card__btn" onclick="event.stopPropagation(); location.href='/library'">Read Now</button>`
+    const actionHtml = isOwned
+      ? `<a class="textlink book-card__buy" href="/library">Read now</a>`
       : (book.salesPage
-          ? `<a class="btn btn--gold book-card__btn" href="${book.salesPage}" onclick="event.stopPropagation();" style="display:inline-flex; align-items:center; justify-content:center; text-decoration:none;">Read Sales Page</a>`
-          : `<button class="btn btn--gold book-card__btn" onclick="event.stopPropagation(); openPreorderModal('${book.id}')">Buy Playbook</button>`);
+          ? `<a class="textlink book-card__buy" href="${book.salesPage}">See the book</a>`
+          : `<button type="button" class="textlink book-card__buy" onclick="openPreorderModal('${book.id}')">Buy now</button>`);
 
     return `
-    <div class="book-card" data-id="${book.id}" onclick="openBookDetailsModal('${book.id}')" style="cursor:pointer;">
-      ${badgeHtml}
-      <div class="book-card__image-wrap">
-        <img src="${book.cover}" alt="${escapeHtml(book.title)}" class="book-card__image" ${loadingAttr} decoding="async">
-        <div class="book-card__preview-overlay">
-          <div class="book-card__preview-pill"><i class="bi bi-eye-fill"></i> Read Playbook Details</div>
-          <span style="font-size:0.75rem; color:#cbd5e1; margin-top:4px;">Tap to preview pain points & takeaways</span>
-        </div>
+    <article class="book-card" data-id="${book.id}">
+      <div class="book-card__stage">
+        ${Editions.cover(book.id)}
       </div>
-      <div class="book-card__content">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-          <span class="book-card__category">${escapeHtml(book.category)}</span>
-          <span class="book-card__rating"><i class="bi bi-star-fill" style="color:var(--gold-bright); font-size:0.75rem;"></i> ${book.rating}</span>
-        </div>
-        <h3 class="book-card__title">${escapeHtml(book.title)}</h3>
-        <p class="book-card__desc">${escapeHtml(book.description)}</p>
-        <div class="book-card__details-action" onclick="event.stopPropagation(); ${book.salesPage ? `location.href='${book.salesPage}'` : `openBookDetailsModal('${book.id}')`}">
-          <i class="bi ${book.salesPage ? 'bi-box-arrow-up-right' : 'bi-info-circle-fill'}"></i> ${book.salesPage ? 'Read Dedicated Sales Page &rarr;' : 'Read Details & Takeaways &rarr;'}
-        </div>
-        <div class="book-card__footer">
-          <div class="book-card__price">
-            <span class="book-card__currency"><span class="naira">₦</span></span>5,000
-          </div>
-          ${buttonHtml}
-        </div>
+      <p class="book-card__category">${escapeHtml(book.category)}</p>
+      <h3 class="book-card__title">
+        <button type="button" class="book-card__open" onclick="openBookDetailsModal('${book.id}')">${escapeHtml(book.title)}</button>
+      </h3>
+      <div class="book-card__footer">
+        ${isOwned ? '<span>In your library</span>' : '<span class="price">₦5,000</span>'}
+        ${actionHtml}
       </div>
-    </div>
+    </article>
   `;
   }).join('');
 }
@@ -898,11 +879,13 @@ function openBookDetailsModal(bookId) {
   const book = BOOKS.find(b => b.id === bookId);
   if (!book) return;
 
-  document.getElementById('details-book-cover').src = book.cover;
+  document.getElementById('details-book-cover').innerHTML = Editions.cover(book.id);
   document.getElementById('details-book-title').textContent = book.title;
   document.getElementById('details-book-category').textContent = book.category;
   document.getElementById('details-book-rating').textContent = book.rating;
-  document.getElementById('details-book-reviews').textContent = book.reviews ? `(${book.reviews}+ verified readers)` : '(New Release)';
+  document.getElementById('details-book-reviews').textContent = book.reviews ? `from ${book.reviews}+ readers` : '';
+  // A book with no reviews yet has no rating to show
+  document.getElementById('details-rating-line').style.display = book.reviews ? '' : 'none';
 
   // Render Pain Points
   const painEl = document.getElementById('details-pain-points');
@@ -922,10 +905,7 @@ function openBookDetailsModal(bookId) {
   const takeEl = document.getElementById('details-takeaways');
   if (takeEl && book.bullets) {
     takeEl.innerHTML = book.bullets.map(b => `
-      <li style="display:flex; align-items:flex-start; gap:10px; font-size:0.88rem; color:#e2e8f0;">
-        <i class="bi bi-check-circle-fill" style="color:#22c55e; flex-shrink:0; font-size:1.05rem; margin-top:2px;"></i>
-        <span>${escapeHtml(b)}</span>
-      </li>
+      <li>${escapeHtml(b)}</li>
     `).join('');
   }
 
@@ -938,27 +918,16 @@ function openBookDetailsModal(bookId) {
   // Wire up Buy Button & Sales Page Button
   const buyBtn = document.getElementById('details-buy-btn');
   const salesBtn = document.getElementById('details-sales-page-btn');
-  if (book.salesPage) {
-    if (salesBtn) {
-      salesBtn.href = book.salesPage;
-      salesBtn.style.display = 'inline-flex';
-    }
-    if (buyBtn) {
-      buyBtn.onclick = () => {
-        closeBookDetailsModal();
-        window.location.href = book.salesPage;
-      };
-      buyBtn.innerHTML = `View Sales Page & Get It — <span class="naira">₦</span> 5,000`;
-    }
-  } else {
-    if (salesBtn) salesBtn.style.display = 'none';
-    if (buyBtn) {
-      buyBtn.onclick = () => {
-        closeBookDetailsModal();
-        openPreorderModal(book.id);
-      };
-      buyBtn.innerHTML = `Buy Playbook Now — <span class="naira">₦</span> 5,000`;
-    }
+  if (salesBtn) {
+    salesBtn.style.display = book.salesPage ? 'inline-flex' : 'none';
+    if (book.salesPage) salesBtn.href = book.salesPage;
+  }
+  if (buyBtn) {
+    buyBtn.style.display = book.salesPage ? 'none' : 'inline-flex';
+    buyBtn.onclick = () => {
+      closeBookDetailsModal();
+      openPreorderModal(book.id);
+    };
   }
 
   document.getElementById('book-details-modal').classList.add('open');
@@ -983,9 +952,9 @@ function updateBundlePreviews() {
   const t2 = document.getElementById('bundle-thumb-2');
   const t3 = document.getElementById('bundle-thumb-3');
 
-  if (t1 && b1) t1.src = b1.cover;
-  if (t2 && b2) t2.src = b2.cover;
-  if (t3 && b3) t3.src = b3.cover;
+  if (t1 && b1) t1.innerHTML = Editions.cover(b1.id);
+  if (t2 && b2) t2.innerHTML = Editions.cover(b2.id);
+  if (t3 && b3) t3.innerHTML = Editions.cover(b3.id);
 }
 
 function openPreorderModal(bookId) {
@@ -997,7 +966,7 @@ function openPreorderModal(bookId) {
       id: 'bundle_3',
       title: '3-Book Masterclass Bundle (Pick Any 3)',
       cover: '/assets/covers/how-to-close-high-paying-clients-in-the-dms.webp',
-      description: 'Choose your 3 masterclasses below to get instant access for just ₦ 12,000 (Save ₦ 3,000 / 20% OFF).',
+      description: 'Choose your three books below. You save ₦3,000 and get instant access to all of them.',
       amount: 12000,
       bullets: [
         "Pick any 3 masterclasses from the catalog",
@@ -1033,19 +1002,19 @@ function openPreorderModal(bookId) {
 
     if (bundleContainer) bundleContainer.style.display = 'none';
     if (modalCover) {
-      modalCover.src = book.cover;
+      modalCover.innerHTML = Editions.has(book.id) ? Editions.cover(book.id) : '';
       modalCover.style.display = 'block';
     }
   }
 
   document.getElementById('modal-book-title').textContent = selectedBook.title;
-  document.getElementById('modal-book-desc').innerHTML = `${escapeHtml(selectedBook.description)} <div style="margin-top:8px; padding:6px 10px; background:rgba(212,175,55,0.1); border:1px solid var(--gold); border-radius:6px; color:var(--gold-bright); font-size:0.78rem; font-weight:700;"><i class="bi bi-lightning-charge-fill"></i> Delivery: Instant Access (Read On Screen + Email Delivery)</div>`;
-  document.getElementById('modal-book-price-display').innerHTML = `<span class="naira">₦</span> ${(selectedBook.amount || 5000).toLocaleString()}`;
-  document.getElementById('submit-preorder-btn').innerHTML = `Buy Now — <span class="naira">₦</span> ${(selectedBook.amount || 5000).toLocaleString()}`;
+  document.getElementById('modal-book-desc').textContent = selectedBook.description;
+  document.getElementById('modal-book-price-display').innerHTML = `₦${(selectedBook.amount || 5000).toLocaleString()}`;
+  document.getElementById('submit-preorder-btn').innerHTML = `Pay ₦${(selectedBook.amount || 5000).toLocaleString()}`;
 
   const bulletsContainer = document.getElementById('modal-book-bullets');
   if (bulletsContainer && selectedBook.bullets) {
-    bulletsContainer.innerHTML = selectedBook.bullets.map(b => `<li><i class="bi bi-check2-circle" style="color:var(--gold-bright);"></i> ${escapeHtml(b)}</li>`).join('');
+    bulletsContainer.innerHTML = selectedBook.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('');
     bulletsContainer.style.display = 'block';
   } else if (bulletsContainer) {
     bulletsContainer.style.display = 'none';
@@ -1128,7 +1097,7 @@ async function handlePreorderSubmit(e) {
     errorEl.textContent = err.message;
     errorEl.style.display = 'block';
     btn.disabled = false;
-    btn.innerHTML = `Buy Now — <span class="naira">₦</span> ${(selectedBook.amount || 5000).toLocaleString()}`;
+    btn.innerHTML = `Pay ₦${(selectedBook.amount || 5000).toLocaleString()}`;
   }
 }
 
@@ -1291,13 +1260,13 @@ async function handleLeadMagnetSubmit(e) {
     }
 
     btn.disabled = false;
-    btn.innerHTML = 'Send Me The Free Cheat Sheet &rarr;';
+    btn.innerHTML = 'Send me the free cheat sheet';
   } catch (err) {
     statusEl.className = 'status-msg status-msg--error';
     statusEl.textContent = err.message;
     statusEl.style.display = 'block';
     btn.disabled = false;
-    btn.innerHTML = 'Send Me The Free Cheat Sheet &rarr;';
+    btn.innerHTML = 'Send me the free cheat sheet';
   }
 }
 
@@ -1322,3 +1291,40 @@ function shareReferralTwitter() {
   const text = encodeURIComponent(`Just claimed "The 15-Minute DM Objection Matrix" cheat sheet. Stop getting left on read when sending prices: ${link}`);
   window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank');
 }
+
+// ── Homepage shelf ──
+function initShelf() {
+  const shelf = document.getElementById('shelf');
+  if (!shelf) return;
+  const ids = Editions.order.filter(id => BOOKS.some(b => b.id === id));
+  shelf.innerHTML = ids.map((id, i) => `
+    <button type="button" class="vol" data-id="${id}" style="--i:${i}" aria-label="${escapeHtml(Editions.title(id))}">
+      ${Editions.spine(id)}<span class="vol__cover">${Editions.cover(id)}</span>
+    </button>`).join('');
+
+  let openId = null;
+  const open = id => {
+    if (id === openId) return;
+    openId = id;
+    const book = BOOKS.find(b => b.id === id);
+    shelf.querySelectorAll('.vol').forEach(v => v.classList.toggle('is-open', v.dataset.id === id));
+    document.getElementById('caption-title').textContent = Editions.title(id);
+    document.getElementById('caption-desc').textContent = book.description;
+  };
+  shelf.querySelectorAll('.vol').forEach(v => {
+    v.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(v.dataset.id); });
+    v.addEventListener('focus', () => { if (v.matches(':focus-visible')) open(v.dataset.id); });
+    // First tap pulls the book out, second opens it
+    v.addEventListener('click', () => (v.dataset.id === openId ? openBookDetailsModal(openId) : open(v.dataset.id)));
+  });
+  document.getElementById('caption-open').addEventListener('click', () => openBookDetailsModal(openId));
+  open('how-to-think-like-a-leader-before-you-have');
+  if (shelf.scrollWidth > shelf.clientWidth) {
+    const v = shelf.querySelector('.is-open');
+    shelf.scrollLeft = v.offsetLeft - 60;
+  }
+
+  document.getElementById('bundle-books').innerHTML =
+    ['how-to-stay-calm-in-chaos', 'naira-ads', 'how-to-get-seen-by-the-people-who-actually-decide'].map(Editions.cover).join('');
+}
+initShelf();

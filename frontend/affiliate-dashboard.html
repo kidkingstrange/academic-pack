@@ -8,27 +8,15 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="/css/main.css?v=swiss-20261008">
-<link rel="stylesheet" href="/css/landing.css?v=swiss-20261008">
+<link rel="stylesheet" href="/css/main.css?v=house-20261222">
+<link rel="stylesheet" href="/css/landing.css?v=house-20261222">
 <style>
-  :root {
-    --surface: #f9f9f9;
-    --surface-container-lowest: #ffffff;
-    --surface-container-low: #f3f3f4;
-    --border-hairline: #e5e5e5;
-    --border-subtle: #cccccc;
-    --text-primary: #0a0a0a;
-    --text-secondary: #595959;
-    --action-primary: #0a0a0a;
-    --action-hover: #262626;
-  }
-
-  body {
-    background: #f9f9f9;
-    color: #0a0a0a;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+body {
+    background: #f5f2f9;
+    color: #1a1325;
+    font-family: var(--font-sans);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -40,21 +28,21 @@
   /* ── Header Banner ── */
   .lib-header {
     background: #ffffff;
-    color: #0a0a0a;
+    color: #1a1325;
     padding: 40px 0;
-    border-bottom: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e3dfea;
     margin-bottom: 36px;
   }
   .lib-header h1 {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     font-size: 2.2rem;
     font-weight: 800;
     margin: 0 0 8px 0;
     letter-spacing: -0.035em;
-    color: #0a0a0a;
+    color: #1a1325;
   }
   .lib-header p {
-    color: #595959;
+    color: #564d66;
     font-size: 0.95rem;
     margin: 0;
   }
@@ -65,7 +53,7 @@
     gap: 6px;
     background: rgba(245, 158, 11, 0.08);
     border: 1px solid rgba(245, 158, 11, 0.2);
-    color: #b45309;
+    color: #4b1d95;
     font-size: .72rem;
     font-weight: 700;
     padding: 4px 12px;
@@ -78,8 +66,8 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background: #f3f3f4;
-    border: 1px solid #e5e5e5;
+    background: #f5f2f9;
+    border: 1px solid #e3dfea;
     border-radius: 9999px;
     padding: 8px 8px 8px 18px;
     margin-top: 16px;
@@ -87,21 +75,21 @@
     box-sizing: border-box;
   }
   .aff-link-value {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-sans);
     font-size: 0.85rem;
-    color: #0a0a0a;
+    color: #1a1325;
     font-weight: 600;
   }
   .copy-btn {
     background: #ffffff;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e3dfea;
     border-radius: 9999px;
     padding: 6px 14px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: #0a0a0a;
+    color: #1a1325;
     font-size: 0.82rem;
     font-weight: 600;
     transition: all 0.18s;
@@ -109,8 +97,8 @@
     font-family: inherit;
   }
   .copy-btn:hover {
-    background: #0a0a0a;
-    border-color: #0a0a0a;
+    background: #1a1325;
+    border-color: #1a1325;
     color: #ffffff;
   }
   .copy-tooltip {
@@ -118,7 +106,7 @@
     top: -32px;
     left: 50%;
     transform: translateX(-50%);
-    background: #0a0a0a;
+    background: #1a1325;
     color: #ffffff;
     padding: 4px 8px;
     border-radius: 6px;
@@ -139,38 +127,38 @@
   }
   .stat-card {
     background: #ffffff;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e3dfea;
     border-radius: 16px;
     padding: 22px 20px;
     transition: border-color 0.18s ease;
     box-shadow: 0 4px 16px rgba(0,0,0,0.02);
   }
   .stat-card:hover {
-    border-color: #0a0a0a;
+    border-color: #1a1325;
   }
   .stat-card h3 {
     font-size: 0.72rem;
-    color: #595959;
+    color: #564d66;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     margin: 0 0 10px 0;
     font-weight: 700;
   }
   .stat-card .val {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-sans);
     font-size: 1.6rem;
     font-weight: 700;
-    color: #0a0a0a;
+    color: #1a1325;
     line-height: 1.1;
   }
   .stat-card .val.gold {
-    color: #0a0a0a;
+    color: #1a1325;
   }
 
   /* ── Cards & Sections ── */
   .resource-card {
     background: #ffffff;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e3dfea;
     border-radius: 16px;
     padding: 24px;
     display: flex;
@@ -180,13 +168,13 @@
     box-shadow: 0 4px 16px rgba(0,0,0,0.02);
   }
   .resource-card:hover {
-    border-color: #0a0a0a;
+    border-color: #1a1325;
   }
 
   .milestone-section { margin-bottom: 32px; }
   .milestone-card {
     background: #ffffff;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e3dfea;
     border-radius: 16px;
     padding: 28px 24px;
     box-shadow: 0 4px 16px rgba(0,0,0,0.02);
@@ -200,10 +188,10 @@
     margin-bottom: 12px;
   }
   .milestone-header h3 {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     font-size: 1.2rem;
     font-weight: 800;
-    color: #0a0a0a;
+    color: #1a1325;
     margin: 0;
     display: flex;
     align-items: center;
@@ -222,15 +210,15 @@
   .progress-track {
     width: 100%;
     height: 10px;
-    background: #f3f3f4;
+    background: #f5f2f9;
     border-radius: 9999px;
     overflow: hidden;
     margin: 14px 0 8px;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e3dfea;
   }
   .progress-fill {
     height: 100%;
-    background: #0a0a0a;
+    background: #1a1325;
     border-radius: 9999px;
     transition: width 0.6s ease;
   }
@@ -238,13 +226,13 @@
     display: flex;
     justify-content: space-between;
     font-size: 0.82rem;
-    color: #595959;
+    color: #564d66;
     font-weight: 500;
   }
 
   .recruiter-box {
     background: #ffffff;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e3dfea;
     border-radius: 16px;
     padding: 28px 24px;
     margin-bottom: 32px;
@@ -259,16 +247,16 @@
     margin-bottom: 20px;
   }
   .recruiter-header h3 {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     font-size: 1.2rem;
     font-weight: 800;
-    color: #0a0a0a;
+    color: #1a1325;
     margin: 0 0 6px;
     letter-spacing: -0.02em;
   }
   .recruiter-header p {
     font-size: 0.88rem;
-    color: #595959;
+    color: #564d66;
     margin: 0;
     line-height: 1.55;
     max-width: 600px;
@@ -284,17 +272,17 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    background: #f3f3f4;
-    border: 1px solid #e5e5e5;
+    background: #f5f2f9;
+    border: 1px solid #e3dfea;
     border-radius: 12px;
     padding: 8px 14px;
     flex: 1;
     min-width: 260px;
   }
   .recruiter-link-wrap span {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-sans);
     font-size: 0.84rem;
-    color: #0a0a0a;
+    color: #1a1325;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -323,10 +311,10 @@
   /* ── Tables ── */
   .sales-section { margin-bottom: 32px; }
   .sales-section h2 {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     font-size: 1.2rem;
     font-weight: 800;
-    color: #0a0a0a;
+    color: #1a1325;
     letter-spacing: -0.025em;
     margin-bottom: 16px;
   }
@@ -335,7 +323,7 @@
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     background: #ffffff;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e3dfea;
     border-radius: 16px;
     box-shadow: 0 4px 16px rgba(0,0,0,0.02);
   }
@@ -347,10 +335,10 @@
   th, td {
     padding: 16px 20px;
     font-size: 0.88rem;
-    border-bottom: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e3dfea;
   }
   th {
-    color: #595959;
+    color: #564d66;
     font-weight: 700;
     font-size: 0.72rem;
     text-transform: uppercase;
@@ -358,7 +346,7 @@
     background: #fafafa;
   }
   tr:last-child td { border-bottom: none; }
-  tr:hover td { background: #f9f9f9; }
+  tr:hover td { background: #f5f2f9; }
 
   .status-tag {
     padding: 4px 10px;
@@ -376,17 +364,17 @@
   }
   .status-tag.unpaid {
     background: rgba(245, 158, 11, 0.08);
-    color: #b45309;
+    color: #4b1d95;
     border: 1px solid rgba(245, 158, 11, 0.2);
   }
 
   /* ── Marketing Assets ── */
   .assets-section { margin-bottom: 32px; }
   .assets-section h2 {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     font-size: 1.2rem;
     font-weight: 800;
-    color: #0a0a0a;
+    color: #1a1325;
     letter-spacing: -0.025em;
     margin-bottom: 16px;
   }
@@ -398,30 +386,30 @@
   }
   .asset-card {
     background: #ffffff;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e3dfea;
     border-radius: 14px;
     overflow: hidden;
     transition: border-color 0.18s;
   }
-  .asset-card:hover { border-color: #0a0a0a; }
+  .asset-card:hover { border-color: #1a1325; }
   .asset-card img {
     width: 100%;
     height: 140px;
     object-fit: cover;
     display: block;
-    background: #f3f3f4;
+    background: #f5f2f9;
   }
   .asset-card-body { padding: 14px 16px; }
   .asset-card-body .label {
     font-size: 0.86rem;
     font-weight: 700;
-    color: #0a0a0a;
+    color: #1a1325;
     margin-bottom: 10px;
   }
   .asset-btn {
     width: 100%;
-    background: #0a0a0a;
-    border: 1px solid #0a0a0a;
+    background: #1a1325;
+    border: 1px solid #1a1325;
     color: #ffffff;
     font-size: 0.82rem;
     font-weight: 600;
@@ -438,10 +426,10 @@
     font-family: inherit;
     box-sizing: border-box;
   }
-  .asset-btn:hover { background: #262626; border-color: #262626; }
+  .asset-btn:hover { background: #371370; border-color: #371370; }
   .caption-card {
     background: #ffffff;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e3dfea;
     border-radius: 14px;
     padding: 20px 22px;
     margin-bottom: 16px;
@@ -449,12 +437,12 @@
   .caption-card .label {
     font-size: 0.88rem;
     font-weight: 700;
-    color: #0a0a0a;
+    color: #1a1325;
     margin-bottom: 8px;
   }
   .caption-card .text {
     font-size: 0.86rem;
-    color: #595959;
+    color: #564d66;
     line-height: 1.6;
     white-space: pre-wrap;
     margin-bottom: 14px;
@@ -475,7 +463,7 @@
   .bank-modal-overlay.open { display: flex; }
   .bank-modal {
     background: #ffffff;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e3dfea;
     border-radius: 16px;
     max-width: 440px;
     width: 100%;
@@ -490,35 +478,35 @@
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: #f3f3f4;
+    background: #f5f2f9;
     border: none;
     cursor: pointer;
-    color: #0a0a0a;
+    color: #1a1325;
     font-size: 1.2rem;
     display: flex;
     align-items: center;
     justify-content: center;
     transition: background 0.18s;
   }
-  .bank-modal__close:hover { background: #e5e5e5; }
+  .bank-modal__close:hover { background: #e3dfea; }
   .bank-modal h3 {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     font-size: 1.3rem;
     font-weight: 800;
     margin: 0 0 6px 0;
-    color: #0a0a0a;
+    color: #1a1325;
     letter-spacing: -0.025em;
   }
   .bank-modal p.bank-modal-sub {
     font-size: 0.86rem;
-    color: #595959;
+    color: #564d66;
     margin: 0 0 20px 0;
   }
   .bank-modal .form-group { margin-bottom: 16px; }
   .bank-modal label {
     display: block;
     font-size: 0.74rem;
-    color: #595959;
+    color: #564d66;
     margin-bottom: 6px;
     font-weight: 700;
     text-transform: uppercase;
@@ -528,9 +516,9 @@
     width: 100%;
     padding: 12px 14px;
     border-radius: 10px;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e3dfea;
     background: #ffffff;
-    color: #0a0a0a;
+    color: #1a1325;
     font-size: 0.9rem;
     font-family: inherit;
     box-sizing: border-box;
@@ -538,14 +526,14 @@
     transition: border-color 0.18s, box-shadow 0.18s;
   }
   .bank-modal input:focus {
-    border-color: #0a0a0a;
-    box-shadow: 0 0 0 1px #0a0a0a;
+    border-color: #1a1325;
+    box-shadow: 0 0 0 1px #1a1325;
   }
 
   .loader-page {
     position: fixed;
     inset: 0;
-    background: #f9f9f9;
+    background: #f5f2f9;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -555,8 +543,8 @@
   .spinner {
     width: 40px;
     height: 40px;
-    border: 3px solid #e5e5e5;
-    border-top-color: #0a0a0a;
+    border: 3px solid #e3dfea;
+    border-top-color: #1a1325;
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
     margin-bottom: 16px;
@@ -591,7 +579,7 @@
 
 <div class="loader-page" id="loader">
   <div class="spinner"></div>
-  <p style="font-weight:600; color:#595959">Loading ambassador dashboard...</p>
+  <p style="font-weight:600; color:#564d66">Loading ambassador dashboard...</p>
 </div>
 
 <!-- Unified Global Site Header -->
@@ -599,7 +587,7 @@
   <div class="global-header-inner">
     <a href="/" class="global-brand">
       <img src="/assets/images/scale-logo-cutout.png" alt="Scale Group Logo" width="24" height="28">
-      <span>SCALE GROUP</span>
+      <span>Scale Group</span>
     </a>
     <nav class="global-nav">
       <a href="/academic-comeback-package" class="global-nav__flagship">
@@ -629,8 +617,8 @@
         <i class="bi bi-shield-check"></i> Verified Ambassador Portal
       </span>
       <div style="display:flex; align-items:center; gap:10px;">
-        <a href="/affiliate/login" id="header-login-link" style="color:#595959; font-size:0.85rem; text-decoration:none; display:none;"><i class="bi bi-box-arrow-in-right"></i> Log In</a>
-        <button onclick="logoutAffiliate()" id="header-logout-btn" style="background:#ffffff; border:1px solid #e5e5e5; color:#0a0a0a; padding:6px 14px; border-radius:9999px; font-size:0.82rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px; font-family:inherit;">
+        <a href="/affiliate/login" id="header-login-link" style="color:#564d66; font-size:0.85rem; text-decoration:none; display:none;"><i class="bi bi-box-arrow-in-right"></i> Log In</a>
+        <button onclick="logoutAffiliate()" id="header-logout-btn" style="background:#ffffff; border:1px solid #e3dfea; color:#1a1325; padding:6px 14px; border-radius:9999px; font-size:0.82rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px; font-family:inherit;">
           <i class="bi bi-box-arrow-right"></i> Log Out
         </button>
       </div>
@@ -646,10 +634,10 @@
 
 <main class="container" id="main-content" style="display:none">
   <!-- Partner Resource Download Banner -->
-  <div style="background:#ffffff; border:1px solid #e5e5e5; border-radius:16px; padding:24px 28px; margin-bottom:28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; box-shadow: 0 4px 16px rgba(0,0,0,0.02);">
+  <div style="background:#ffffff; border:1px solid #e3dfea; border-radius:16px; padding:24px 28px; margin-bottom:28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; box-shadow: 0 4px 16px rgba(0,0,0,0.02);">
     <div>
-      <div style="font-family:'Inter', sans-serif; font-size:1.15rem; font-weight:800; color:#0a0a0a; margin-bottom:4px; letter-spacing:-0.02em;">📥 Partner Resource Package (PDFs &amp; Media Assets)</div>
-      <div style="font-size:0.88rem; color:#595959;">Download complete marketing guides, product breakdowns, copywriting scripts, and HD covers.</div>
+      <div style="font-family:var(--font-sans); font-size:1.15rem; font-weight:800; color:#1a1325; margin-bottom:4px; letter-spacing:-0.02em;">Partner Resource Package (PDFs &amp; Media Assets)</div>
+      <div style="font-size:0.88rem; color:#564d66;">Download complete marketing guides, product breakdowns, copywriting scripts, and HD covers.</div>
     </div>
     <a href="/assets/Academic_Comeback_Package_Affiliate_Resource_Folder.zip" download class="asset-btn" style="padding:11px 22px; width:auto; white-space:nowrap;">
       <i class="bi bi-file-earmark-zip-fill"></i> Download Resources (.ZIP)
@@ -661,12 +649,12 @@
     <div class="resource-card">
       <div>
         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
-          <div style="width: 36px; height: 36px; background: rgba(10, 10, 10, 0.06); color: #0a0a0a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; border: 1px solid #e5e5e5;">
+          <div style="width: 36px; height: 36px; background: rgba(10, 10, 10, 0.06); color: #1a1325; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; border: 1px solid #e3dfea;">
             <i class="bi bi-play-btn-fill"></i>
           </div>
-          <h3 style="font-family: 'Inter', sans-serif; font-size: 1.05rem; font-weight: 800; color: #0a0a0a; margin: 0; letter-spacing:-0.02em;">Video Marketing Materials</h3>
+          <h3 style="font-family: var(--font-sans); font-size: 1.05rem; font-weight: 800; color: #1a1325; margin: 0; letter-spacing:-0.02em;">Video Marketing Materials</h3>
         </div>
-        <p style="font-size: 0.86rem; color: #595959; line-height: 1.5; margin-bottom: 20px; margin-top: 8px;">Get high-converting vertical video ads, reel mockups, and script video files to promote on social channels.</p>
+        <p style="font-size: 0.86rem; color: #564d66; line-height: 1.5; margin-bottom: 20px; margin-top: 8px;">Get high-converting vertical video ads, reel mockups, and script video files to promote on social channels.</p>
       </div>
       <a href="#" id="video-materials-btn" target="_blank" class="asset-btn" style="padding: 12px 18px; width: 100%;">
         Download Video Materials <i class="bi bi-arrow-right"></i>
@@ -680,9 +668,9 @@
           <div style="width: 36px; height: 36px; background: rgba(37, 211, 102, 0.1); color: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; border: 1px solid rgba(37, 211, 102, 0.2);">
             <i class="bi bi-whatsapp"></i>
           </div>
-          <h3 style="font-family: 'Inter', sans-serif; font-size: 1.05rem; font-weight: 800; color: #0a0a0a; margin: 0; letter-spacing:-0.02em;">Join the Affiliate Community</h3>
+          <h3 style="font-family: var(--font-sans); font-size: 1.05rem; font-weight: 800; color: #1a1325; margin: 0; letter-spacing:-0.02em;">Join the Affiliate Community</h3>
         </div>
-        <p style="font-size: 0.86rem; color: #595959; line-height: 1.5; margin-bottom: 20px; margin-top: 8px;">Connect with other top affiliates, get immediate program updates, conversion tips, and direct manager support.</p>
+        <p style="font-size: 0.86rem; color: #564d66; line-height: 1.5; margin-bottom: 20px; margin-top: 8px;">Connect with other top affiliates, get immediate program updates, conversion tips, and direct manager support.</p>
       </div>
       <a href="#" id="whatsapp-community-btn" target="_blank" class="btn-whatsapp" style="justify-content: center; padding: 12px 18px; width: 100%; box-sizing: border-box;">
         Join Affiliate Community <i class="bi bi-whatsapp"></i>
@@ -704,10 +692,10 @@
   <div class="milestone-section">
     <div class="milestone-card">
       <div class="milestone-header">
-        <h3><i class="bi bi-trophy-fill" style="color:#b45309;"></i> 10-Sale Milestone Challenge</h3>
+        <h3><i class="bi bi-trophy-fill" style="color:#4b1d95;"></i> 10-Sale Milestone Challenge</h3>
         <span class="milestone-bonus-pill" id="milestone-bonus-pill">₦10,000 Cash Bonus</span>
       </div>
-      <p style="font-size:0.88rem; color:#595959; margin:0 0 12px; line-height:1.55;" id="milestone-desc">
+      <p style="font-size:0.88rem; color:#564d66; margin:0 0 12px; line-height:1.55;" id="milestone-desc">
         Make 10 total verified sales of the Academic Comeback Package to automatically unlock an extra <strong>₦10,000 cash bonus</strong> on top of your 60% commissions.
       </p>
       <div class="progress-track">
@@ -715,7 +703,7 @@
       </div>
       <div class="progress-labels">
         <span id="milestone-sales-text">0 / 10 Sales</span>
-        <span id="milestone-status-badge" style="font-weight:700; color:#0a0a0a;">In Progress</span>
+        <span id="milestone-status-badge" style="font-weight:700; color:#1a1325;">In Progress</span>
       </div>
     </div>
   </div>
@@ -728,8 +716,8 @@
         <p>Invite friends to join our affiliate program. When anyone you invite hits their first 10 sales, you automatically receive a <strong>₦5,000 cash recruiter bonus</strong>!</p>
       </div>
       <div style="text-align:right;">
-        <span style="font-size:.72rem; color:#595959; text-transform:uppercase; letter-spacing:.08em; font-weight:700; display:block; margin-bottom:4px;">Recruits Total</span>
-        <span style="font-family:'JetBrains Mono', monospace; font-size:1.6rem; font-weight:700; color:#0a0a0a;" id="recruits-count">0</span>
+        <span style="font-size:.72rem; color:#564d66; text-transform:uppercase; letter-spacing:.08em; font-weight:700; display:block; margin-bottom:4px;">Recruits Total</span>
+        <span style="font-family:var(--font-sans); font-size:1.6rem; font-weight:700; color:#1a1325;" id="recruits-count">0</span>
       </div>
     </div>
 
@@ -743,19 +731,19 @@
       </a>
     </div>
 
-    <h4 style="font-size:0.95rem; font-weight:700; margin:24px 0 12px; color:#0a0a0a;">Your Recruited Affiliates</h4>
+    <h4 style="font-size:0.95rem; font-weight:700; margin:24px 0 12px; color:#1a1325;">Your Recruited Affiliates</h4>
     <div class="table-responsive">
       <table id="recruits-table">
         <thead><tr><th>Affiliate</th><th>Date Joined</th><th>Their Sales Progress</th><th>Your Recruiter Bonus</th></tr></thead>
-        <tbody><tr><td colspan="4" style="text-align:center; color:#595959">You haven't invited any affiliates yet. Share your invite link above to start earning ₦5,000 per active recruit!</td></tr></tbody>
+        <tbody><tr><td colspan="4" style="text-align:center; color:#564d66">You haven't invited any affiliates yet. Share your invite link above to start earning ₦5,000 per active recruit!</td></tr></tbody>
       </table>
     </div>
   </div>
 
-  <div style="background:#ffffff; border:1px solid #e5e5e5; border-radius:16px; padding:24px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; box-shadow: 0 4px 16px rgba(0,0,0,0.02);">
+  <div style="background:#ffffff; border:1px solid #e3dfea; border-radius:16px; padding:24px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; box-shadow: 0 4px 16px rgba(0,0,0,0.02);">
     <div>
-      <div style="font-size:0.72rem; color:#595959; text-transform:uppercase; letter-spacing:0.06em; font-weight:700; margin-bottom:6px;">Your Payout Bank Account</div>
-      <div style="font-size:1.05rem; font-weight:700; color:#0a0a0a;" id="bank-acct-display">Loading bank details...</div>
+      <div style="font-size:0.72rem; color:#564d66; text-transform:uppercase; letter-spacing:0.06em; font-weight:700; margin-bottom:6px;">Your Payout Bank Account</div>
+      <div style="font-size:1.05rem; font-weight:700; color:#1a1325;" id="bank-acct-display">Loading bank details...</div>
     </div>
     <button onclick="editMyBankDetails()" class="copy-btn" style="padding:9px 18px;">
       <i class="bi bi-pencil-square"></i> Update Bank Details
@@ -800,7 +788,7 @@
         <label for="bank-name-input">Bank Name</label>
         <input type="text" id="bank-name-input" placeholder="Start typing your bank name (e.g. Access, GTBank, Kuda)..." autocomplete="off" minlength="2" maxlength="100" required>
         <input type="hidden" id="bank-code-input" value="">
-        <div id="dashboard-bank-suggestions" style="display:none; position:absolute; top:calc(100% + 4px); left:0; right:0; z-index:50; background:#ffffff; border:1px solid #e5e5e5; border-radius:10px; max-height:200px; overflow-y:auto; box-shadow:0 12px 28px rgba(0,0,0,0.08);"></div>
+        <div id="dashboard-bank-suggestions" style="display:none; position:absolute; top:calc(100% + 4px); left:0; right:0; z-index:50; background:#ffffff; border:1px solid #e3dfea; border-radius:10px; max-height:200px; overflow-y:auto; box-shadow:0 12px 28px rgba(0,0,0,0.08);"></div>
       </div>
       <div class="form-group">
         <label for="bank-acct-num-input">Account Number</label>
@@ -867,19 +855,19 @@
         <div class="global-header-inner">
           <a href="/" class="global-brand">
             <img src="/assets/images/scale-logo-cutout.png" alt="Scale Group Logo" width="24" height="28">
-            <span>SCALE GROUP</span>
+            <span>Scale Group</span>
           </a>
         </div>
       </header>
-      <div style="max-width: 480px; margin: 60px auto; padding: 40px 32px; background: #ffffff; border: 1px solid #e5e5e5; border-radius: 16px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.04);">
-        <div style="font-size: 2.5rem; color: #0a0a0a; margin-bottom: 16px;"><i class="bi bi-shield-lock"></i></div>
-        <h2 style="font-family: 'Inter', sans-serif; font-size: 1.5rem; font-weight: 800; color: #0a0a0a; margin-bottom: 10px; letter-spacing:-0.03em;">Ambassador Login Required</h2>
-        <p style="color: #595959; font-size: 0.92rem; line-height: 1.55; margin-bottom: 24px;">Please sign in to access your partner dashboard, or activate your account if you haven't set a password yet.</p>
+      <div style="max-width: 480px; margin: 60px auto; padding: 40px 32px; background: #ffffff; border: 1px solid #e3dfea; border-radius: 16px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.04);">
+        <div style="font-size: 2.5rem; color: #1a1325; margin-bottom: 16px;"><i class="bi bi-shield-lock"></i></div>
+        <h2 style="font-family: var(--font-sans); font-size: 1.5rem; font-weight: 800; color: #1a1325; margin-bottom: 10px; letter-spacing:-0.03em;">Ambassador Login Required</h2>
+        <p style="color: #564d66; font-size: 0.92rem; line-height: 1.55; margin-bottom: 24px;">Please sign in to access your partner dashboard, or activate your account if you haven't set a password yet.</p>
         <div style="display:flex; flex-direction:column; gap:10px; max-width:320px; margin:0 auto 20px;">
           <a href="/affiliate/login" class="asset-btn" style="display: block; padding:12px; font-weight:600;">Log In to Dashboard</a>
-          <a href="/affiliate/activate" style="display: block; text-decoration: none; background: #f3f3f4; border: 1px solid #e5e5e5; color: #0a0a0a; padding: 12px; border-radius: 9999px; font-size: 0.9rem; font-weight: 600;">Activate Existing Account</a>
+          <a href="/affiliate/activate" style="display: block; text-decoration: none; background: #f5f2f9; border: 1px solid #e3dfea; color: #1a1325; padding: 12px; border-radius: 9999px; font-size: 0.9rem; font-weight: 600;">Activate Existing Account</a>
         </div>
-        <p style="font-size:0.85rem; color:#595959; margin-top:16px;">Not an ambassador yet? <a href="/affiliate/register" style="color:#0a0a0a; font-weight:600; text-decoration:underline;">Register here</a></p>
+        <p style="font-size:0.85rem; color:#564d66; margin-top:16px;">Not an ambassador yet? <a href="/affiliate/register" style="color:#1a1325; font-weight:600; text-decoration:underline;">Register here</a></p>
       </div>
     `;
   }
@@ -919,7 +907,7 @@
 
       const bankText = (data.bank_name && data.account_number)
         ? `${data.bank_name} • ${data.account_number} (${data.account_name || data.name})`
-        : '⚠️ No bank details configured yet — click update to add yours';
+        : 'No bank details configured yet — click update to add yours';
       document.getElementById('bank-acct-display').textContent = bankText;
 
       const videoMaterialsBtn = document.getElementById('video-materials-btn');
@@ -942,13 +930,13 @@
 
       const tbody = document.querySelector('#sales-table tbody');
       if (!data.sales || data.sales.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#595959">No sales yet — share your link to start earning.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#564d66">No sales yet — share your link to start earning.</td></tr>';
       } else {
         tbody.innerHTML = data.sales.map(s => `
           <tr>
             <td>${new Date(s.date).toLocaleDateString()}</td>
             <td>${money(s.amount)}</td>
-            <td style="font-weight:600; color:#0a0a0a;">${money(s.commission_amount)}</td>
+            <td style="font-weight:600; color:#1a1325;">${money(s.commission_amount)}</td>
             <td><span class="status-tag ${s.status}">${s.status === 'paid' ? 'Paid' : 'Unpaid'}</span></td>
           </tr>
         `).join('');
@@ -966,12 +954,12 @@
       const statusBadge = document.getElementById('milestone-status-badge');
       if (statusBadge) {
         if (data.direct_milestone_unlocked || conversions >= 10) {
-          statusBadge.textContent = '🎉 UNLOCKED (₦10,000 Bonus Earned)';
+          statusBadge.textContent = 'UNLOCKED (₦10,000 Bonus Earned)';
           statusBadge.style.color = '#15803d';
         } else {
           const remaining = Math.max(0, 10 - conversions);
           statusBadge.textContent = `${remaining} more sale${remaining === 1 ? '' : 's'} to unlock ₦10,000`;
-          statusBadge.style.color = '#0a0a0a';
+          statusBadge.style.color = '#1a1325';
         }
       }
 
@@ -1003,7 +991,7 @@
       if (recruitsTbody) {
         const recruits = data.invited_affiliates || [];
         if (recruits.length === 0) {
-          recruitsTbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#595959">You haven\'t invited any affiliates yet. Share your invite link above to start earning ₦5,000 per recruit!</td></tr>';
+          recruitsTbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#564d66">You haven\'t invited any affiliates yet. Share your invite link above to start earning ₦5,000 per recruit!</td></tr>';
         } else {
           recruitsTbody.innerHTML = recruits.map(r => `
             <tr>
@@ -1011,7 +999,7 @@
               <td>${new Date(r.created_at).toLocaleDateString()}</td>
               <td>
                 <div style="display:flex; align-items:center; gap:8px;">
-                  <div style="flex:1; max-width:100px; height:8px; background:#f3f3f4; border-radius:4px; overflow:hidden; border:1px solid #e5e5e5;">
+                  <div style="flex:1; max-width:100px; height:8px; background:#f5f2f9; border-radius:4px; overflow:hidden; border:1px solid #e3dfea;">
                     <div style="width:${Math.min(100, Math.round((r.sales_count/10)*100))}%; height:100%; background:#16a34a;"></div>
                   </div>
                   <span style="font-size:0.8rem; font-weight:600;">${r.sales_count} / 10</span>
@@ -1028,17 +1016,17 @@
       if (milestonesTbody) {
         const milestones = data.milestones || [];
         if (milestones.length === 0) {
-          milestonesTbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#595959">No milestone bonuses unlocked yet. Reach 10 sales or invite active affiliates to unlock cash bonuses!</td></tr>';
+          milestonesTbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#564d66">No milestone bonuses unlocked yet. Reach 10 sales or invite active affiliates to unlock cash bonuses!</td></tr>';
         } else {
           milestonesTbody.innerHTML = milestones.map(m => {
             const isDirect = m.type === 'direct_10_sales';
-            const title = isDirect ? '🏆 Direct 10-Sale Milestone' : `🎉 Recruiter Bonus (${m.subaffiliate_name || m.subaffiliate_code})`;
+            const title = isDirect ? 'Direct 10-Sale Milestone' : `Recruiter Bonus (${m.subaffiliate_name || m.subaffiliate_code})`;
             const statusClass = m.status === 'paid' ? 'paid' : 'unpaid';
             const statusText = m.status === 'paid' ? 'Paid' : 'Unpaid (Pending Payout)';
             return `
               <tr>
                 <td><strong>${escapeHtml(title)}</strong></td>
-                <td><strong style="color:#15803d; font-family:'JetBrains Mono',monospace;">${money(m.amount)}</strong></td>
+                <td><strong style="color:#15803d; font-family:var(--font-sans);">${money(m.amount)}</strong></td>
                 <td>${new Date(m.created_at).toLocaleDateString()}</td>
                 <td><span class="status-tag ${statusClass}">${statusText}</span></td>
               </tr>
@@ -1188,7 +1176,7 @@
         return;
       }
       bankSuggestions.innerHTML = matches.map(b => `
-        <div class="dash-bank-opt" style="padding:10px 14px; cursor:pointer; font-size:.88rem; color:#0a0a0a; border-bottom:1px solid #e5e5e5;" data-name="${escapeHtml(b.name)}" data-code="${escapeHtml(b.code || '')}">${escapeHtml(b.name)}</div>
+        <div class="dash-bank-opt" style="padding:10px 14px; cursor:pointer; font-size:.88rem; color:#1a1325; border-bottom:1px solid #e3dfea;" data-name="${escapeHtml(b.name)}" data-code="${escapeHtml(b.code || '')}">${escapeHtml(b.name)}</div>
       `).join('');
       bankSuggestions.style.display = 'block';
 
@@ -1241,7 +1229,7 @@
       const data = await res.json();
       if (!res.ok) throw new Error(formatApiError(data.detail, 'Could not save bank details'));
       closeBankModal();
-      alert('✅ Bank details saved successfully!');
+      alert('Bank details saved successfully!');
       loadDashboard();
     } catch(err) {
       errEl.textContent = err.message || 'Something went wrong. Please try again.';

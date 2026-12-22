@@ -8,32 +8,20 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="/css/main.css?v=swiss-20261008">
-<link rel="stylesheet" href="/css/landing.css?v=swiss-20261008">
+<link rel="stylesheet" href="/css/main.css?v=house-20261222">
+<link rel="stylesheet" href="/css/landing.css?v=house-20261222">
 <style>
-  :root {
-    --surface: #f9f9f9;
-    --surface-container-lowest: #ffffff;
-    --surface-container-low: #f3f3f4;
-    --border-hairline: #e5e5e5;
-    --border-subtle: #cccccc;
-    --text-primary: #0a0a0a;
-    --text-secondary: #595959;
-    --action-primary: #0a0a0a;
-    --action-hover: #262626;
-  }
-
-  body {
-    background: #f9f9f9;
-    color: #0a0a0a;
+body {
+    background: #f5f2f9;
+    color: #1a1325;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     margin: 0;
     padding: 0;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
 
@@ -48,7 +36,7 @@
 
   .review-card {
     background: #ffffff;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e3dfea;
     border-radius: 16px;
     max-width: 520px;
     width: 100%;
@@ -75,10 +63,10 @@
   }
 
   h1.review-title {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     font-size: 1.65rem;
     font-weight: 800;
-    color: #0a0a0a;
+    color: #1a1325;
     text-align: center;
     margin: 0 0 8px 0;
     letter-spacing: -0.035em;
@@ -87,7 +75,7 @@
 
   .review-sub {
     font-size: 0.92rem;
-    color: #595959;
+    color: #564d66;
     text-align: center;
     line-height: 1.55;
     margin: 0 0 20px 0;
@@ -101,7 +89,7 @@
   }
   .star-rating i {
     font-size: 2.2rem;
-    color: #e5e5e5;
+    color: #e3dfea;
     cursor: pointer;
     transition: transform 0.15s ease, color 0.15s ease;
   }
@@ -114,7 +102,7 @@
   .rating-label {
     font-size: 0.85rem;
     font-weight: 700;
-    color: #0a0a0a;
+    color: #1a1325;
     margin-bottom: 24px;
     text-align: center;
   }
@@ -127,7 +115,7 @@
     display: block;
     font-size: 0.74rem;
     font-weight: 700;
-    color: #595959;
+    color: #564d66;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin-bottom: 6px;
@@ -135,10 +123,10 @@
   .form-control {
     width: 100%;
     background: #ffffff;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e3dfea;
     border-radius: 10px;
     padding: 12px 14px;
-    color: #0a0a0a;
+    color: #1a1325;
     font-size: 15px;
     font-family: inherit;
     box-sizing: border-box;
@@ -146,8 +134,8 @@
   }
   .form-control:focus {
     outline: none;
-    border-color: #0a0a0a;
-    box-shadow: 0 0 0 1px #0a0a0a;
+    border-color: #1a1325;
+    box-shadow: 0 0 0 1px #1a1325;
   }
   textarea.form-control {
     min-height: 110px;
@@ -156,29 +144,29 @@
   }
 
   .file-upload-box {
-    border: 1.5px dashed #cccccc;
+    border: 1.5px dashed #c4bcd1;
     border-radius: 12px;
     padding: 20px;
     text-align: center;
-    background: #f9f9f9;
+    background: #f5f2f9;
     cursor: pointer;
     transition: background 0.18s, border-color 0.18s;
   }
   .file-upload-box:hover {
-    background: #f3f3f4;
-    border-color: #0a0a0a;
+    background: #f5f2f9;
+    border-color: #1a1325;
   }
   .file-upload-box i {
     font-size: 2rem;
-    color: #0a0a0a;
+    color: #1a1325;
   }
   .file-upload-box p {
     margin: 8px 0 0;
     font-size: 0.84rem;
-    color: #595959;
+    color: #564d66;
   }
   .file-upload-box strong {
-    color: #0a0a0a;
+    color: #1a1325;
     font-weight: 700;
   }
 
@@ -188,17 +176,17 @@
     border-radius: 8px;
     margin-top: 12px;
     display: none;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e3dfea;
   }
 
   .submit-btn {
     width: 100%;
-    background: #0a0a0a;
+    background: #1a1325;
     color: #ffffff;
     font-size: 0.95rem;
     font-weight: 600;
     padding: 14px 20px;
-    border: 1px solid #0a0a0a;
+    border: 1px solid #1a1325;
     border-radius: 9999px;
     cursor: pointer;
     transition: all 0.18s;
@@ -210,8 +198,8 @@
     gap: 8px;
   }
   .submit-btn:hover:not(:disabled) {
-    background: #262626;
-    border-color: #262626;
+    background: #371370;
+    border-color: #371370;
   }
   .submit-btn:disabled {
     opacity: 0.6;
@@ -224,14 +212,14 @@
   }
 
   .coupon-pill {
-    background: #f3f3f4;
-    border: 1px dashed #0a0a0a;
+    background: #f5f2f9;
+    border: 1px dashed #1a1325;
     border-radius: 12px;
     padding: 14px 18px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-sans);
     font-size: 1.25rem;
     font-weight: 700;
-    color: #0a0a0a;
+    color: #1a1325;
     letter-spacing: 1.5px;
     margin: 20px 0;
     display: flex;
@@ -240,9 +228,9 @@
   }
 
   .copy-btn {
-    background: #0a0a0a;
+    background: #1a1325;
     color: #ffffff;
-    border: 1px solid #0a0a0a;
+    border: 1px solid #1a1325;
     border-radius: 9999px;
     padding: 8px 16px;
     font-size: 0.82rem;
@@ -252,7 +240,7 @@
     font-family: inherit;
   }
   .copy-btn:hover {
-    background: #262626;
+    background: #371370;
   }
 
   .btn-return {
@@ -260,7 +248,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background: #0a0a0a;
+    background: #1a1325;
     color: #ffffff;
     padding: 12px 24px;
     border-radius: 9999px;
@@ -270,7 +258,7 @@
     transition: all 0.18s;
   }
   .btn-return:hover {
-    background: #262626;
+    background: #371370;
   }
 
   @media (max-width: 480px) {
@@ -289,7 +277,7 @@
   <div class="global-header-inner">
     <a href="/" class="global-brand">
       <img src="/assets/images/scale-logo-cutout.png" alt="Scale Group Logo" width="24" height="28">
-      <span>SCALE GROUP</span>
+      <span>Scale Group</span>
     </a>
     <nav class="global-nav">
       <a href="/academic-comeback-package" class="global-nav__flagship">
@@ -361,7 +349,7 @@
         <div id="error-msg" style="color: #dc2626; font-size: 0.85rem; margin-bottom: 12px; display: none; text-align: center;"></div>
 
         <button type="submit" class="submit-btn" id="submit-btn">
-          🚀 Submit Review &amp; Unlock 20% Gift
+          Submit Review &amp; Unlock 20% Gift
         </button>
       </form>
     </div>
@@ -371,8 +359,8 @@
       <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(22, 163, 74, 0.08); color: #16a34a; border: 1px solid rgba(22, 163, 74, 0.2); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 16px;">
         <i class="bi bi-patch-check-fill"></i>
       </div>
-      <h2 style="font-family:'Inter',sans-serif; font-size: 1.5rem; font-weight: 800; color:#0a0a0a; margin-bottom: 8px; letter-spacing:-0.03em;">Review Received! Thank You 🎉</h2>
-      <p style="color: #595959; font-size: 0.92rem; line-height: 1.55; margin-bottom: 20px;">
+      <h2 style="font-family:var(--font-sans); font-size: 1.5rem; font-weight: 800; color:#1a1325; margin-bottom: 8px; letter-spacing:-0.03em;">Review Received! Thank You </h2>
+      <p style="color: #564d66; font-size: 0.92rem; line-height: 1.55; margin-bottom: 20px;">
         Your feedback helps build the student community. Here is your unlocked 20% discount coupon code:
       </p>
 
@@ -381,7 +369,7 @@
         <button class="copy-btn" id="copy-coupon-btn" onclick="copyCoupon()">Copy Code</button>
       </div>
 
-      <p style="color: #71717a; font-size: 0.82rem; line-height: 1.5; margin-bottom: 24px;">
+      <p style="color: #746b84; font-size: 0.82rem; line-height: 1.5; margin-bottom: 24px;">
         A copy of this code has also been sent to your email. You can apply it anytime on the masterclass library.
       </p>
 
@@ -489,7 +477,7 @@
       errorMsg.textContent = err.message;
       errorMsg.style.display = 'block';
       submitBtn.disabled = false;
-      submitBtn.textContent = '🚀 Submit Review & Unlock 20% Gift';
+      submitBtn.textContent = 'Submit Review & Unlock 20% Gift';
     }
   });
 

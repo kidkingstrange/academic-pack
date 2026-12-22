@@ -301,7 +301,7 @@ function initViralDiscount() {
       return { active: true, valid: false, emails: [], msg: 'You cannot enter your own email address as one of your 3 friends.', state: 'error' };
     }
 
-    return { active: true, valid: true, emails: emails, msg: `🎉 ₦1,000 viral discount unlocked! You pay only ₦${discountPrice.toLocaleString()}.`, state: 'success' };
+    return { active: true, valid: true, emails: emails, msg: `₦1,000 viral discount unlocked! You pay only ₦${discountPrice.toLocaleString()}.`, state: 'success' };
   }
 
   function updateUI() {
@@ -613,8 +613,8 @@ function showBankDetails(data) {
           <div class="mini-spinner"></div>
           <span id="poll-status-text">Checking for your payment...</span>
         </div>
-        <p class="poll-checking__warning">⚠️ Please don't close this tab or refresh — we're confirming your payment and preparing your library.</p>
-        <p class="poll-checking__tip">📧 Once confirmed, check your inbox — and your spam/junk folder too, just in case — for an email from The Scale Conference (thescaleconference.com).</p>
+        <p class="poll-checking__warning">Please don't close this tab or refresh — we're confirming your payment and preparing your library.</p>
+        <p class="poll-checking__tip">Once confirmed, check your inbox — and your spam/junk folder too, just in case — for an email from The Scale Conference (thescaleconference.com).</p>
       </div>
       <button class="btn btn-primary btn-check-payment" id="btn-check-payment" onclick="startPolling()">
         I have made the transfer ✓

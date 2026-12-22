@@ -8,26 +8,15 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="/css/main.css?v=swiss-20261008">
-<link rel="stylesheet" href="/css/landing.css?v=swiss-20261008">
+<link rel="stylesheet" href="/css/main.css?v=house-20261222">
+<link rel="stylesheet" href="/css/landing.css?v=house-20261222">
 <style>
-  :root {
-    --surface: #f9f9f9;
-    --surface-container-lowest: #ffffff;
-    --border-hairline: #e5e5e5;
-    --border-subtle: #cccccc;
-    --text-primary: #0a0a0a;
-    --text-secondary: #595959;
-    --action-primary: #0a0a0a;
-    --action-hover: #262626;
-  }
-
-  body {
-    background: #f9f9f9;
-    color: #0a0a0a;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+body {
+    background: #f5f2f9;
+    color: #1a1325;
+    font-family: var(--font-sans);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -47,7 +36,7 @@
 
   .auth-card {
     background: #ffffff;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e3dfea;
     border-radius: 16px;
     max-width: 460px;
     width: 100%;
@@ -74,10 +63,10 @@
   }
 
   h1.auth-title {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     font-size: 1.65rem;
     font-weight: 800;
-    color: #0a0a0a;
+    color: #1a1325;
     text-align: center;
     margin: 0 0 8px 0;
     letter-spacing: -0.035em;
@@ -86,7 +75,7 @@
 
   .auth-sub {
     font-size: .92rem;
-    color: #595959;
+    color: #564d66;
     text-align: center;
     line-height: 1.55;
     margin: 0 0 24px 0;
@@ -101,7 +90,7 @@
     display: block;
     font-size: .74rem;
     font-weight: 700;
-    color: #595959;
+    color: #564d66;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin-bottom: 6px;
@@ -118,9 +107,9 @@
     box-sizing: border-box;
     padding: 12px 14px;
     background: #ffffff;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e3dfea;
     border-radius: 10px;
-    color: #0a0a0a;
+    color: #1a1325;
     font-size: 15px;
     font-family: inherit;
     outline: none;
@@ -128,8 +117,8 @@
   }
 
   .input-wrap input:focus {
-    border-color: #0a0a0a;
-    box-shadow: 0 0 0 1px #0a0a0a;
+    border-color: #1a1325;
+    box-shadow: 0 0 0 1px #1a1325;
   }
 
   .toggle-pwd-btn {
@@ -137,7 +126,7 @@
     right: 12px;
     background: none;
     border: none;
-    color: #71717a;
+    color: #746b84;
     cursor: pointer;
     font-size: 1.1rem;
     padding: 4px;
@@ -145,14 +134,14 @@
     align-items: center;
   }
 
-  .toggle-pwd-btn:hover { color: #0a0a0a; }
+  .toggle-pwd-btn:hover { color: #1a1325; }
 
   .btn-submit {
     width: 100%;
     padding: 14px 20px;
-    background: #0a0a0a;
+    background: #1a1325;
     color: #ffffff;
-    border: 1px solid #0a0a0a;
+    border: 1px solid #1a1325;
     border-radius: 9999px;
     font-size: .95rem;
     font-weight: 600;
@@ -167,8 +156,8 @@
   }
 
   .btn-submit:hover:not(:disabled) {
-    background: #262626;
-    border-color: #262626;
+    background: #371370;
+    border-color: #371370;
   }
 
   .btn-submit:disabled {
@@ -204,21 +193,21 @@
   .auth-footer {
     margin-top: 24px;
     padding-top: 20px;
-    border-top: 1px solid #e5e5e5;
+    border-top: 1px solid #e3dfea;
     text-align: center;
     font-size: 0.88rem;
-    color: #595959;
+    color: #564d66;
   }
 
   .auth-footer a {
-    color: #0a0a0a;
+    color: #1a1325;
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
 
   .auth-footer a:hover {
-    color: #262626;
+    color: #371370;
   }
 
   @media (max-width: 480px) {
@@ -235,7 +224,7 @@
   <div class="global-header-inner">
     <a href="/" class="global-brand">
       <img src="/assets/images/scale-logo-cutout.png" alt="Scale Group Logo" width="24" height="28">
-      <span>SCALE GROUP</span>
+      <span>Scale Group</span>
     </a>
     <nav class="global-nav">
       <a href="/academic-comeback-package" class="global-nav__flagship">

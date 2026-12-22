@@ -9,44 +9,39 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap">
-<link rel="stylesheet" href="css/main.css?v=swiss-20261008">
+<link rel="stylesheet" href="css/main.css?v=house-20261222">
 <style>
-  body { background: #f9f9f9; color: #0a0a0a; padding-bottom: 80px; font-family: 'Inter', -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
-  .lib-header { background: #ffffff; color: #0a0a0a; padding: 48px 0; border-bottom: 1px solid #e5e5e5; margin-bottom: 48px; }
-  .lib-header h1 { font-family: 'Inter', sans-serif; font-size: 2.2rem; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.035em; color: #0a0a0a; }
-  .lib-header p { color: #595959; font-size: 0.95rem; }
-  .lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 24px; }
-  .lib-card { background: #ffffff; border: 1px solid #e5e5e5; border-radius: 0; padding: 28px 24px; display: flex; flex-direction: column; transition: border-color 0.15s ease; box-shadow: none; }
-  .lib-card:hover { border-color: #0a0a0a; box-shadow: none; transform: none; }
-  .lib-card__title { font-family: 'Inter', sans-serif; font-size: 1.15rem; font-weight: 600; color: #0a0a0a; margin-bottom: 10px; line-height: 1.3; letter-spacing: -0.02em; }
-  .lib-card__desc { font-size: 0.88rem; color: #595959; line-height: 1.6; margin-bottom: 24px; flex-grow: 1; }
-  .download-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: #0a0a0a; border: 1px solid #0a0a0a; color: #ffffff; padding: 12px 20px; border-radius: 9999px; font-weight: 600; font-size: 0.88rem; font-family: 'Inter', sans-serif; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease; box-shadow: none; }
-  .download-btn:hover { background: #262626; border-color: #262626; color: #ffffff; box-shadow: none; transform: none; }
-  .download-btn:disabled { opacity: 0.6; cursor: default; }
-  .download-btn--ready { background: #0a0a0a; color: #ffffff; border-color: #0a0a0a; box-shadow: none; }
-  .download-btn--ready:hover { background: #262626; border-color: #262626; box-shadow: none; transform: none; }
-  .loader-page { position: fixed; inset: 0; background: #f9f9f9; display: flex; align-items: center; justify-content: center; z-index: 9999; flex-direction: column; }
-  .spinner { width: 40px; height: 40px; border: 3px solid #e5e5e5; border-top-color: #0a0a0a; border-radius: 50%; animation: spin .8s linear infinite; margin-bottom: 16px; }
+  body { background: #ffffff; color: #1a1325; padding-bottom: 80px; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  .lib-header { background: var(--library); padding: clamp(48px, 6vw, 88px) 0; margin-bottom: 64px; }
+  .lib-header h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.7rem, 6vw, 5rem); line-height: 1; letter-spacing: -.035em; color: #fff; margin-bottom: 14px; }
+  .lib-header p { color: rgba(255,255,255,.76); font-size: 1.0625rem; }
+  .container { max-width: 1240px; }
+  .lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 64px 36px; }
+  .lib-card { display: flex; flex-direction: column; }
+  .lib-card__cover { margin-bottom: 22px; }
+  .lib-card--locked .lib-card__cover { opacity: .45; }
+  .lib-card__title { font-size: 1.125rem; font-weight: 700; line-height: 1.35; letter-spacing: -.012em; margin-bottom: 8px; }
+  .lib-card__desc { color: var(--ink-2); font-size: .9375rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1; }
+  .download-btn, .lib-card__unlock { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 50px; padding: 13px 18px; border-radius: var(--radius-btn); font: 600 1rem/1.25 var(--font-sans); text-align: center; text-decoration: none; cursor: pointer; }
+  .download-btn { background: var(--violet); border: 1px solid var(--violet); color: #fff; }
+  .download-btn:hover { background: var(--violet-deep); border-color: var(--violet-deep); }
+  .download-btn:disabled { opacity: .6; cursor: default; }
+  .lib-card__unlock { border: 1px solid var(--line-strong); color: var(--ink); }
+  .lib-card__unlock:hover { border-color: var(--ink); }
+  .loader-page { position: fixed; inset: 0; background: #f5f2f9; display: flex; align-items: center; justify-content: center; z-index: 9999; flex-direction: column; }
+  .spinner { width: 40px; height: 40px; border: 3px solid #e3dfea; border-top-color: #1a1325; border-radius: 50%; animation: spin .8s linear infinite; margin-bottom: 16px; }
   @keyframes spin { to { transform: rotate(360deg); } }
-  .welcome-banner { display: flex; align-items: center; gap: 16px; max-width: 1120px; margin: 0 auto 32px; padding: 20px 24px; background: #ffffff; border: 1px solid #e5e5e5; border-radius: 0; box-shadow: none; }
-  .welcome-banner i { font-size: 1.6rem; color: #0a0a0a; flex-shrink: 0; }
-  .welcome-banner strong { display: block; font-family: 'Inter', sans-serif; font-size: 1.05rem; font-weight: 600; color: #0a0a0a; margin-bottom: 2px; letter-spacing: -0.02em; }
-  .welcome-banner span { font-size: 0.88rem; color: #595959; }
+  .welcome-banner { display: flex; align-items: center; gap: 16px; max-width: 1120px; margin: 0 auto 32px; padding: 20px 24px; background: #ffffff; border: 1px solid #e3dfea; border-radius: 0; box-shadow: none; }
+  .welcome-banner i { font-size: 1.6rem; color: #1a1325; flex-shrink: 0; }
+  .welcome-banner strong { display: block; font-family: var(--font-sans); font-size: 1.05rem; font-weight: 600; color: #1a1325; margin-bottom: 2px; letter-spacing: -0.02em; }
+  .welcome-banner span { font-size: 0.88rem; color: #564d66; }
 
-  /* ── Mobile Responsive Overrides ── */
-  @media (max-width: 768px) {
-    .lib-header { padding: 32px 0; margin-bottom: 24px; }
-    .lib-header h1 { font-size: clamp(24px, 6vw, 32px); }
-    .lib-grid { grid-template-columns: 1fr; gap: 16px; }
-    .lib-card { padding: 20px 16px; }
-    .welcome-banner { padding: 16px; margin-bottom: 24px; }
-  }
-  @media (max-width: 480px) {
-    .lib-header { padding: 24px 0; margin-bottom: 20px; }
-    .lib-card { padding: 18px 14px; }
-    .download-btn { min-height: 44px; padding: 12px 16px; font-size: 0.85rem; }
+  @media (max-width: 600px) {
+    .lib-grid { grid-template-columns: 1fr 1fr; gap: 40px 18px; }
+    .lib-header { margin-bottom: 36px; }
+    .welcome-banner { padding: 18px; }
   }
 </style>
 <!-- Meta Pixel Code -->
@@ -79,7 +74,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
   <div class="global-header-inner">
     <a href="/" class="global-brand">
       <img src="assets/images/scale-logo-cutout.png" alt="Scale Group Logo" width="23" height="28">
-      <span>SCALE GROUP</span>
+      <span>Scale Group</span>
       <span class="global-brand__badge">DIGITAL SYSTEMS</span>
     </a>
 
@@ -91,7 +86,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
       </a>
       <a href="/#masterclasses" class="global-nav__link">Masterclasses</a>
       <a href="/blog/" class="global-nav__link">Campus Guides</a>
-      <a href="/library" class="global-nav__link" style="color:#0f172a; font-weight:700;">My Library</a>
+      <a href="/library" class="global-nav__link" style="color:#1a1325; font-weight:700;">My Library</a>
       <a href="/?support=true" class="global-nav__link">Support</a>
     </nav>
 
@@ -127,23 +122,23 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
     </div>
     
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; width:100%; margin-top:4px;">
-      <div style="background:#ffffff; border:1px solid #e5e5e5; border-radius:0; padding:16px; box-shadow:none;">
-        <div style="color:var(--gold); font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">📍 STEP 1 (STUDY FIRST)</div>
-        <div style="color:#0f172a; font-size:0.9rem; font-weight:700; margin-bottom:4px;">Download <em>Get Good at Hard Things</em></div>
-        <p style="color:#475569; font-size:0.82rem; line-height:1.5; margin:0;">
+      <div style="background:#ffffff; border:1px solid #e3dfea; border-radius:0; padding:16px; box-shadow:none;">
+        <div style="color:var(--gold); font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">Step 1: study first</div>
+        <div style="color:#1a1325; font-size:0.9rem; font-weight:700; margin-bottom:4px;">Download <em>Get Good at Hard Things</em></div>
+        <p style="color:#564d66; font-size:0.82rem; line-height:1.5; margin:0;">
           Read the <strong>20-Minute Quick-Start Guide (Page 4)</strong> before opening any other file to install your active retrieval study system tonight.
         </p>
       </div>
 
-      <div style="background:#ffffff; border:1px solid #e5e5e5; border-radius:0; padding:16px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:none;">
+      <div style="background:#ffffff; border:1px solid #e3dfea; border-radius:0; padding:16px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:none;">
         <div>
-          <div style="color:#16a34a; font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">💸 STEP 2 (GET 150% CASH BACK)</div>
-          <div style="color:#0f172a; font-size:0.9rem; font-weight:700; margin-bottom:4px;">Earn ₦3,000 Per Referral</div>
-          <p style="color:#475569; font-size:0.82rem; line-height:1.5; margin:0 0 10px;">
+          <div style="color:#16a34a; font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">Step 2: get 150% cash back</div>
+          <div style="color:#1a1325; font-size:0.9rem; font-weight:700; margin-bottom:4px;">Earn ₦3,000 Per Referral</div>
+          <p style="color:#564d66; font-size:0.82rem; line-height:1.5; margin:0 0 10px;">
             As a student owner, your Ambassador link is active. Share with 1 friend to pocket ₦3,000 instant direct bank payout.
           </p>
         </div>
-        <a href="/affiliate/dashboard" style="display:inline-flex; align-items:center; justify-content:center; gap:6px; background:#0a0a0a; color:#ffffff; font-size:0.8rem; font-weight:600; padding:8px 16px; border:1px solid #0a0a0a; border-radius:9999px; text-decoration:none; transition:all 0.2s;">
+        <a href="/affiliate/dashboard" style="display:inline-flex; align-items:center; justify-content:center; gap:6px; background:#4b1d95; color:#ffffff; font-size:0.8rem; font-weight:600; padding:8px 16px; border:1px solid #4b1d95; border-radius:6px; text-decoration:none; transition:all 0.2s;">
           <i class="bi bi-wallet2"></i> Open Ambassador Dashboard &rarr;
         </a>
       </div>
@@ -154,6 +149,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
   </div>
 </main>
 
+<script src="/js/editions.js?v=house-20261222"></script>
 <script>
   const urlParams = new URLSearchParams(window.location.search);
   const token = urlParams.get('token');
@@ -191,16 +187,16 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
     const main = document.querySelector('main.container');
     if (main) {
       main.innerHTML = `
-        <div style="max-width: 500px; margin: 80px auto; padding: 40px; background: #ffffff; border: 1px solid #e5e5e5; border-radius: 0; text-align: center; box-shadow: none;">
-          <div style="font-size: 2.5rem; color: #0a0a0a; margin-bottom: 20px;"><i class="bi bi-shield-lock"></i></div>
-          <h2 style="font-family: 'Inter', sans-serif; font-size: 1.8rem; font-weight: 600; color: #0a0a0a; margin-bottom: 16px; letter-spacing: -0.035em;">Access Link Required</h2>
-          <p style="color: #595959; font-size: 0.95rem; line-height: 1.6; margin-bottom: 24px;">Please use the direct library access link sent to your email after purchase. If you just purchased, wait a few seconds and check your inbox (and spam folder) for your welcome email.</p>
-          <a href="/" class="btn" style="display: inline-block; text-decoration: none; width: 100%; text-align: center; margin-bottom: 20px; padding: 12px 20px; font-weight: 600; background: #0a0a0a; color: #ffffff; border-radius: 9999px; border: 1px solid #0a0a0a; font-family: 'Inter', sans-serif;">Go to Homepage</a>
-          <div style="border-top: 1px solid #e5e5e5; padding-top: 20px;">
-            <p style="color: #8c8c8c; font-size: 0.85rem; margin-bottom: 12px;">Lost your access link? Enter the email you purchased with:</p>
+        <div style="max-width: 500px; margin: 80px auto; padding: 40px; background: #ffffff; border: 1px solid #e3dfea; border-radius: 0; text-align: center; box-shadow: none;">
+          <div style="font-size: 2.5rem; color: #1a1325; margin-bottom: 20px;"><i class="bi bi-shield-lock"></i></div>
+          <h2 style="font-family: var(--font-serif); font-size: 2.4rem; font-weight: 400; line-height:1.05; color: #1a1325; margin-bottom: 16px; letter-spacing: -0.035em;">Access Link Required</h2>
+          <p style="color: #564d66; font-size: 0.95rem; line-height: 1.6; margin-bottom: 24px;">Please use the direct library access link sent to your email after purchase. If you just purchased, wait a few seconds and check your inbox (and spam folder) for your welcome email.</p>
+          <a href="/" class="btn" style="display: inline-block; text-decoration: none; width: 100%; text-align: center; margin-bottom: 20px; padding: 12px 20px; font-weight: 600; background: #4b1d95; color: #ffffff; border-radius: 6px; border: 1px solid #4b1d95; font-family: var(--font-sans);">Go to Homepage</a>
+          <div style="border-top: 1px solid #e3dfea; padding-top: 20px;">
+            <p style="color: #746b84; font-size: 0.85rem; margin-bottom: 12px;">Lost your access link? Enter the email you purchased with:</p>
             <form id="resend-link-form" style="display: flex; gap: 8px;">
-              <input type="email" id="resend-link-email" required placeholder="you@example.com" style="flex: 1; padding: 10px 14px; border-radius: 0; border: 1px solid #e5e5e5; background: #ffffff; color: #0a0a0a; font-size: 0.9rem; font-family: 'Inter', sans-serif;">
-              <button type="submit" class="btn" style="white-space: nowrap; padding: 10px 18px; font-weight: 600; background: #0a0a0a; color: #ffffff; border-radius: 9999px; border: 1px solid #0a0a0a; font-family: 'Inter', sans-serif;">Resend</button>
+              <input type="email" id="resend-link-email" required placeholder="you@example.com" style="flex: 1; padding: 10px 14px; border-radius: 0; border: 1px solid #e3dfea; background: #ffffff; color: #1a1325; font-size: 0.9rem; font-family: var(--font-sans);">
+              <button type="submit" class="btn" style="white-space: nowrap; padding: 10px 18px; font-weight: 600; background: #4b1d95; color: #ffffff; border-radius: 6px; border: 1px solid #4b1d95; font-family: var(--font-sans);">Resend</button>
             </form>
             <p id="resend-link-status" style="font-size: 0.85rem; margin-top: 10px; display: none;"></p>
           </div>
@@ -252,23 +248,23 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
 
       const data = await res.json();
       const userFirstName = data.user_name ? data.user_name.split(' ')[0] : 'there';
-      document.getElementById('user-name').innerHTML = `Welcome, ${userFirstName} ${data.is_vip ? '<span style="font-size:11px; vertical-align:middle; background:#0a0a0a; color:#ffffff; padding:4px 10px; border-radius:9999px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin-left:8px;"><i class="bi bi-star-fill"></i> VIP ACCELERATOR</span>' : ''}`;
+      document.getElementById('user-name').innerHTML = `Welcome, ${userFirstName} ${data.is_vip ? '<span style="font-size:11px; vertical-align:middle; background:#4b1d95; color:#ffffff; padding:4px 10px; border-radius:6px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin-left:8px;"><i class="bi bi-star-fill"></i> VIP ACCELERATOR</span>' : ''}`;
       
       // Inject VIP Community banner if user is VIP
       if (data.is_vip && data.whatsapp_community_link) {
         const vipBanner = document.createElement('div');
-        vipBanner.style.cssText = 'background: #ffffff; border: 1px solid #e5e5e5; border-radius: 0; padding: 20px 24px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; box-shadow: none;';
+        vipBanner.style.cssText = 'background: #ffffff; border: 1px solid #e3dfea; border-radius: 0; padding: 20px 24px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; box-shadow: none;';
         vipBanner.innerHTML = `
           <div style="display:flex; align-items:center; gap:14px;">
-            <div style="width:44px; height:44px; border-radius:50%; background:#f3f3f4; color:#0a0a0a; border: 1px solid #e5e5e5; display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:#f5f2f9; color:#1a1325; border: 1px solid #e3dfea; display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">
               <i class="bi bi-broadcast"></i>
             </div>
             <div>
-              <strong style="color:#0a0a0a; font-size:1.05rem; display:block; margin-bottom:2px; font-weight:600; letter-spacing:-0.02em;">VIP Masterclass Community Access</strong>
-              <span style="color:#595959; font-size:0.85rem;">Join the private live Wednesday 8PM sessions with Itoya David & the inner circle.</span>
+              <strong style="color:#1a1325; font-size:1.05rem; display:block; margin-bottom:2px; font-weight:600; letter-spacing:-0.02em;">VIP Masterclass Community Access</strong>
+              <span style="color:#564d66; font-size:0.85rem;">Join the private live Wednesday 8PM sessions with Itoya David & the inner circle.</span>
             </div>
           </div>
-          <a href="${data.whatsapp_community_link}" target="_blank" rel="noopener noreferrer" style="background:#0a0a0a; color:#ffffff; font-weight:600; font-size:0.88rem; padding:10px 20px; border-radius:9999px; border:1px solid #0a0a0a; text-decoration:none; display:inline-flex; align-items:center; gap:8px; box-shadow:none;">
+          <a href="${data.whatsapp_community_link}" target="_blank" rel="noopener noreferrer" style="background:#4b1d95; color:#ffffff; font-weight:600; font-size:0.88rem; padding:10px 20px; border-radius:6px; border:1px solid #4b1d95; text-decoration:none; display:inline-flex; align-items:center; gap:8px; box-shadow:none;">
             <i class="bi bi-whatsapp"></i> Enter VIP WhatsApp Community &rarr;
           </a>
         `;
@@ -276,33 +272,16 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
       }
 
       const grid = document.getElementById('products-grid');
-      grid.innerHTML = data.products.map(p => {
-        if (p.locked) {
-          return `
-            <div class="lib-card" style="opacity: 0.9; border: 1px dashed #e5e5e5; background: #f8f8f8;">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <span style="font-size:11px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#ba1a1a; background:#ffdad6; border:1px solid #c4c7c7; padding:3px 8px; border-radius:9999px; display:inline-flex; align-items:center; gap:4px;">
-                  <i class="bi bi-lock-fill"></i> Complete Pack Exclusive
-                </span>
-              </div>
-              <h3 class="lib-card__title" style="color: #0a0a0a;">${p.title}</h3>
-              <p class="lib-card__desc" style="color: #595959;">${p.description}</p>
-              <a href="/academic-comeback-package.html#pricing" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; background:#0a0a0a; border:1px solid #0a0a0a; color:#ffffff; padding:12px 20px; border-radius:9999px; font-weight:600; font-size:0.88rem; text-decoration:none; transition:background 0.15s ease;">
-                <i class="bi bi-unlock-fill"></i> Upgrade to Unlock
-              </a>
-            </div>
-          `;
-        }
-        return `
-          <div class="lib-card">
-            <h3 class="lib-card__title">${p.title}</h3>
-            <p class="lib-card__desc">${p.description}</p>
-            <button class="download-btn" data-product-id="${p.id}" data-state="idle">
-              <i class="bi bi-download"></i> Download PDF
-            </button>
-          </div>
-        `;
-      }).join('');
+      grid.innerHTML = data.products.map(p => `
+        <article class="lib-card${p.locked ? ' lib-card--locked' : ''}">
+          <div class="lib-card__cover">${Editions.coverFor(p.title)}</div>
+          <h3 class="lib-card__title">${p.title}</h3>
+          <p class="lib-card__desc">${p.description}</p>
+          ${p.locked
+            ? '<a class="lib-card__unlock" href="/academic-comeback-package.html#pricing">Unlock with the full package</a>'
+            : `<button class="download-btn" data-product-id="${p.id}" data-state="idle"><i class="bi bi-download"></i> Download PDF</button>`}
+        </article>
+      `).join('');
 
       document.getElementById('loader').style.display = 'none';
     } catch (err) {
@@ -397,7 +376,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
   <div class="drawer-header">
     <a href="/" class="global-brand" onclick="closeGlobalDrawer()">
       <img src="assets/images/scale-logo-cutout.png" alt="Scale Group Logo" width="22" height="26">
-      <span>SCALE GROUP</span>
+      <span>Scale Group</span>
     </a>
     <button class="drawer-close" onclick="closeGlobalDrawer()" aria-label="Close menu">
       <i class="bi bi-x-lg"></i>

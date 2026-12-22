@@ -27,9 +27,9 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/css/main.css?v=swiss-20261008">
-<link rel="stylesheet" href="/css/landing.css?v=swiss-20261008">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/css/main.css?v=house-20261222">
+<link rel="stylesheet" href="/css/landing.css?v=house-20261222">
 
 <!-- Meta Pixel Code -->
 <script>
@@ -122,12 +122,12 @@ window.PRODUCT_PRICE = 5000;
 }
 
 .chapter-badge {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
-  color: #d97706;
-  background: #fef3c7;
+  color: #4b1d95;
+  background: #f5f2f9;
   padding: 2px 8px;
   border-radius: 4px;
   display: inline-block;
@@ -135,7 +135,7 @@ window.PRODUCT_PRICE = 5000;
 }
 .chapter-card {
   background: #ffffff;
-  border: 1px solid var(--border-hairline, #e2e8f0);
+  border: 1px solid var(--border-hairline, #e3dfea);
   padding: 20px;
   border-radius: 8px;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -147,12 +147,12 @@ window.PRODUCT_PRICE = 5000;
 .chapter-card h4 {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #1a1325;
   margin: 0 0 6px 0;
 }
 .chapter-card p {
   font-size: 0.88rem;
-  color: #475569;
+  color: #564d66;
   line-height: 1.55;
   margin: 0;
 }
@@ -163,12 +163,12 @@ window.PRODUCT_PRICE = 5000;
   margin-bottom: 16px;
 }
 .reframe-arrow-btn:hover {
-  background: #0f172a !important;
-  border-color: #0f172a !important;
+  background: #1a1325 !important;
+  border-color: #1a1325 !important;
   color: #ffffff !important;
 }
 .reframe-dot.active {
-  background: #0f172a !important;
+  background: #1a1325 !important;
 }
 .reframe__pillar-card {
   aspect-ratio: auto !important;
@@ -270,7 +270,7 @@ window.PRODUCT_PRICE = 5000;
     background: rgba(255, 255, 255, 0.97) !important;
     backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
-    border-top: 1px solid var(--border-hairline, #e2e8f0) !important;
+    border-top: 1px solid var(--border-hairline, #e3dfea) !important;
     box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.08) !important;
     z-index: 999 !important;
     justify-content: space-between !important;
@@ -290,7 +290,7 @@ window.PRODUCT_PRICE = 5000;
   .sticky-new {
     font-size: 1.22rem !important;
     font-weight: 800 !important;
-    color: #0f172a !important;
+    color: #1a1325 !important;
   }
   .sticky-cta-bar__btn {
     font-size: 0.88rem !important;
@@ -298,7 +298,7 @@ window.PRODUCT_PRICE = 5000;
     padding: 11px 18px !important;
     min-height: 44px !important;
     border-radius: 9999px !important;
-    background: #0f172a !important;
+    background: #1a1325 !important;
     color: #ffffff !important;
     border: none !important;
     cursor: pointer !important;
@@ -441,7 +441,7 @@ window.PRODUCT_PRICE = 5000;
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid #e3dfea;
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -466,12 +466,12 @@ window.PRODUCT_PRICE = 5000;
 }
 .payment-method-option.active,
 .payment-method-option:has(input:checked) {
-  border-color: #0f172a !important;
-  background: #f8fafc !important;
+  border-color: #1a1325 !important;
+  background: #f5f2f9 !important;
 }
 .payment-method-option.active .payment-method-radio-custom,
 .payment-method-option:has(input:checked) .payment-method-radio-custom {
-  border-color: #0f172a;
+  border-color: #1a1325;
 }
 .payment-method-option.active .payment-method-radio-custom::after,
 .payment-method-option:has(input:checked) .payment-method-radio-custom::after {
@@ -479,7 +479,7 @@ window.PRODUCT_PRICE = 5000;
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #0f172a;
+  background: #1a1325;
 }
 .payment-method-info {
   flex: 1;
@@ -491,11 +491,11 @@ window.PRODUCT_PRICE = 5000;
   gap: 8px;
   font-weight: 700;
   font-size: 0.92rem;
-  color: #0f172a;
+  color: #1a1325;
   margin-bottom: 2px;
 }
 .payment-method-badge {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.65rem;
   background: #dcfce7;
   color: #166534;
@@ -505,18 +505,18 @@ window.PRODUCT_PRICE = 5000;
 }
 .payment-method-desc {
   font-size: 0.76rem;
-  color: #64748b;
+  color: #746b84;
   line-height: 1.35;
 }
 </style>
 </head>
-<body>
+<body class="tone-mindset">
 
 <!-- Urgency Bar -->
 <div class="urgency-bar" id="urgency-bar">
   <div class="urgency-bar__inner">
-    <span class="urgency-bar__text" id="urgency-bar-text">🚨 <strong>LIMITED OFFER:</strong> Complete Digital Edition. Instant Download Active: <strong>₦5,000</strong></span>
-    <button class="urgency-bar__cta" onclick="openCheckout()">GET YOUR COPY — ₦5,000 <i class="bi bi-arrow-right"></i></button>
+    <span class="urgency-bar__text" id="urgency-bar-text"><strong>Limited offer:</strong> Complete Digital Edition. Instant Download Active: <strong>₦5,000</strong></span>
+    <button class="urgency-bar__cta" onclick="openCheckout()">Get your copy for ₦5,000 <i class="bi bi-arrow-right"></i></button>
   </div>
 </div>
 
@@ -525,7 +525,7 @@ window.PRODUCT_PRICE = 5000;
   <div class="global-header-inner">
     <a href="/" class="global-brand">
       <img src="assets/images/scale-logo-cutout.png" alt="Scale Group Logo" width="23" height="28">
-      <span>SCALE GROUP</span>
+      <span>Scale Group</span>
       <span class="global-brand__badge">HEALTH &amp; MINDSET</span>
     </a>
 
@@ -592,26 +592,12 @@ window.PRODUCT_PRICE = 5000;
 
 
 
-      <!-- MOBILE-ONLY HERO VISUAL -->
-      <div class="mobile-visual-flow">
-        <div class="mobile-flagship-cover">
-          <img src="/book-covers/quitting-the-handjob.webp" alt="Quitting The Handjob Cover" onerror="this.src='/book-covers/quitting-the-handjob.png'">
-          <div class="hero__badge">Authoritative Guide</div>
-        </div>
-
-        <div class="mobile-price-badge">
-          <span class="mobile-price-tag">Standard Retail Value: ₦20,000</span>
-          <span class="mobile-price-old">₦20,000</span>
-          <span class="mobile-price-current">Launch Price: ₦5,000</span>
-          <span class="mobile-price-save">Instant 75% Saving</span>
-        </div>
-      </div>
     </div>
 
     <!-- DESKTOP HERO VISUAL -->
     <div class="hero-book-showcase" data-aos="fade-left">
       <div class="hero-book-wrap">
-        <img src="/book-covers/quitting-the-handjob.webp" alt="Quitting The Handjob Cover" class="hero-book-img" onerror="this.src='/book-covers/quitting-the-handjob.png'">
+        <span data-edition="quitting-the-handjob" role="img" aria-label="Quitting The Handjob Cover"></span>
       </div>
     </div>
   </div>
@@ -692,7 +678,7 @@ window.PRODUCT_PRICE = 5000;
                   <div class="reframe__pillar-icon" aria-hidden="true" style="color: #f59e0b;">
                     <i class="bi bi-activity" style="font-size: 1.3rem;"></i>
                   </div>
-                  <span class="reframe__pillar-tag" style="background: #fef3c7; color: #b45309; border: 1px solid rgba(245, 158, 11, 0.25);">PILLAR 01 · NEUROBIOLOGY</span>
+                  <span class="reframe__pillar-tag" style="background: #f5f2f9; color: #4b1d95; border: 1px solid rgba(245, 158, 11, 0.25);">PILLAR 01 · NEUROBIOLOGY</span>
                 </div>
                 <div class="reframe__pillar-main">
                   <h4 class="reframe__pillar-title">Dopamine Receptor Regeneration</h4>
@@ -871,7 +857,7 @@ window.PRODUCT_PRICE = 5000;
 </section>
 
 <!-- Curriculum / What's Inside Section -->
-<section class="value-stack" id="curriculum" style="background: #f8fafc; padding: 70px 0;">
+<section class="value-stack" id="curriculum" style="background: #f5f2f9; padding: 70px 0;">
   <div class="container">
     <div style="text-align: center; max-width: 680px; margin: 0 auto 50px auto;" data-aos="fade-up">
       <span class="section-label">Field Manual Structure</span>
@@ -939,7 +925,7 @@ window.PRODUCT_PRICE = 5000;
 <section class="mid-cta">
   <div class="container" data-aos="fade-up">
     <div class="mid-cta__glow"></div>
-    <div class="mid-cta__badge price-urgency-badge">⚡ LIMITED LAUNCH WINDOW — 75% OFF</div>
+    <div class="mid-cta__badge price-urgency-badge">Launch price: 75% off</div>
     <h2 class="mid-cta__headline">Your Sovereign Freedom<br><em>Starts Right Here.</em></h2>
     <p class="mid-cta__sub">Stop fighting a losing battle against your own biology. Get your instant digital copy of the complete manual today for just ₦5,000.</p>
     <div class="mid-cta__price-row">
@@ -948,7 +934,7 @@ window.PRODUCT_PRICE = 5000;
       <span class="mid-cta__new">₦5,000</span>
     </div>
     <button class="btn btn--gold btn--mega" onclick="openCheckout()">
-      <span class="btn-mega__text">CLAIM THE BOOK NOW FOR ₦5,000 <i class="bi bi-arrow-right"></i></span>
+      <span class="btn-mega__text">Claim the book now for ₦5,000 <i class="bi bi-arrow-right"></i></span>
     </button>
     <div class="mid-cta__trust">
       <span><i class="bi bi-shield-lock-fill"></i> Secure Checkout</span>
@@ -1071,7 +1057,7 @@ window.PRODUCT_PRICE = 5000;
       <a href="/affiliate-register.html" style="color: var(--gray-l); text-decoration: none;">Affiliate Program (60% Commission)</a>
       <a href="javascript:void(0)" onclick="openRefundModal()" style="color: var(--gray-l); text-decoration: none;">Check Order Status / Support</a>
     </div>
-    <p class="footer__copy" style="font-size: 0.8rem; color: #64748b; margin: 6px 0 0 0;">
+    <p class="footer__copy" style="font-size: 0.8rem; color: #746b84; margin: 6px 0 0 0;">
       &copy; 2026 Scale Group Digital Systems. All rights reserved. Built for masculine excellence, mental clarity, and sovereign performance.
     </p>
   </div>
@@ -1094,7 +1080,7 @@ window.PRODUCT_PRICE = 5000;
   <div class="drawer-header">
     <a href="/" class="global-brand" onclick="closeGlobalDrawer()">
       <img src="assets/images/scale-logo-cutout.png" alt="Scale Group Logo" width="22" height="26">
-      <span>SCALE GROUP</span>
+      <span>Scale Group</span>
     </a>
     <button class="drawer-close" onclick="closeGlobalDrawer()" aria-label="Close menu">
       <i class="bi bi-x-lg"></i>
@@ -1226,8 +1212,8 @@ window.PRODUCT_PRICE = 5000;
         <p class="modal__sub">Transfer the exact amount to the dedicated Paystack virtual account below.</p>
 
         <div id="payment-spinner" style="display: none; text-align: center; padding: 24px;">
-          <div class="spinner-border" role="status" style="width: 3rem; height: 3rem; color: #d97706;"></div>
-          <p style="margin-top: 12px; color: #475569; font-weight: 600;">Redirecting to secure gateway...</p>
+          <div class="spinner-border" role="status" style="width: 3rem; height: 3rem; color: #4b1d95;"></div>
+          <p style="margin-top: 12px; color: #564d66; font-weight: 600;">Redirecting to secure gateway...</p>
         </div>
 
         <div class="bank-details" id="bank-details" style="display: none;">
@@ -1238,7 +1224,7 @@ window.PRODUCT_PRICE = 5000;
           <div class="bank-details__row">
             <span>Account Number:</span>
             <div style="display: flex; align-items: center; gap: 8px;">
-              <strong id="account-number" style="font-size: 1.25rem; letter-spacing: 1px; font-family: 'JetBrains Mono', monospace;">—</strong>
+              <strong id="account-number" style="font-size: 1.25rem; letter-spacing: 1px; font-family: var(--font-sans);">—</strong>
               <button type="button" class="btn-copy" onclick="copyAccount()"><i class="bi bi-clipboard"></i> Copy</button>
             </div>
           </div>
@@ -1248,8 +1234,8 @@ window.PRODUCT_PRICE = 5000;
           </div>
         </div>
 
-        <div id="poll-indicator" style="display:none; text-align:center; padding: 16px 0; color: #475569; font-size: 0.88rem;">
-          <i class="bi bi-arrow-repeat spin" style="display: inline-block; font-size: 1.1rem; color: #d97706;"></i>
+        <div id="poll-indicator" style="display:none; text-align:center; padding: 16px 0; color: #564d66; font-size: 0.88rem;">
+          <i class="bi bi-arrow-repeat spin" style="display: inline-block; font-size: 1.1rem; color: #4b1d95;"></i>
           Waiting for your bank transfer to confirm... (typically 5–30 seconds)
         </div>
 
@@ -1298,6 +1284,7 @@ window.PRODUCT_PRICE = 5000;
   </div>
 </div>
 
+<script src="/js/editions.js?v=house-20261222"></script>
 <script src="https://unpkg.com/aos@3.0.0-beta.6/dist/aos.js"></script>
 <script src="/js/checkout.js?v=12"></script>
 <script>

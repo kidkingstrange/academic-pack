@@ -16,103 +16,13 @@
     style.id = 'affiliate-modal-styles';
     style.textContent = `
       /* ── Floating Affiliate Trigger Pill (Swiss Minimalist Editorial) ── */
-      .aff-floating-trigger {
-        position: fixed;
-        bottom: 24px;
-        left: 20px;
-        z-index: 9998;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: #0a0a0a;
-        color: #ffffff;
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        border-radius: 9999px;
-        padding: 7px 14px 7px 12px;
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        font-size: 12.5px;
-        font-weight: 600;
-        letter-spacing: -0.01em;
-        line-height: 1;
-        cursor: pointer;
-        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        text-decoration: none;
-        user-select: none;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16), 0 1px 3px rgba(0, 0, 0, 0.08);
-      }
-      .aff-floating-trigger:hover {
-        background: #1c1c1c;
-        transform: translateY(-2px);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
-        border-color: rgba(255, 255, 255, 0.32);
-      }
-      .aff-floating-trigger__icon {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        color: #f59e0b;
-        font-size: 13px;
-        line-height: 1;
-      }
-      .aff-floating-trigger__label {
-        color: #ffffff;
-      }
-      .aff-floating-trigger__sep {
-        color: rgba(255, 255, 255, 0.35);
-        font-weight: 400;
-      }
-      .aff-floating-trigger__reward {
-        color: #f59e0b;
-        font-weight: 700;
-      }
-      .aff-floating-trigger__arrow {
-        font-size: 12px;
-        color: rgba(255, 255, 255, 0.7);
-        transition: transform 0.18s ease;
-      }
-      .aff-floating-trigger:hover .aff-floating-trigger__arrow {
-        transform: translate(2px, -2px);
-        color: #ffffff;
-      }
-      .aff-floating-trigger__dismiss {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 18px;
-        height: 18px;
-        margin-left: 2px;
-        border-radius: 50%;
-        background: transparent;
-        color: rgba(255, 255, 255, 0.4);
-        font-size: 14px;
-        line-height: 1;
-        border: none;
-        cursor: pointer;
-        padding: 0;
-        transition: color 0.15s, background 0.15s;
-      }
-      .aff-floating-trigger__dismiss:hover {
-        color: #ffffff;
-        background: rgba(255, 255, 255, 0.15);
-      }
-
-      /* Mobile adjustment to avoid sticky checkout bars */
-      @media (max-width: 640px) {
-        .aff-floating-trigger {
-          bottom: 74px;
-          left: 14px;
-          padding: 6px 12px 6px 10px;
-          font-size: 12px;
-        }
-      }
-
       /* ── Modal Overlay & Backdrop ── */
       .aff-modal-overlay {
         position: fixed;
         inset: 0;
         width: 100vw;
         height: 100vh;
-        background: rgba(10, 10, 10, 0.6);
+        background: rgba(27, 17, 41, 0.62);
         backdrop-filter: blur(4px);
         -webkit-backdrop-filter: blur(4px);
         display: flex;
@@ -133,8 +43,8 @@
       /* ── Modal Card (Swiss Clean Editorial) ── */
       .aff-modal-card {
         background: #ffffff;
-        color: #0a0a0a;
-        border: 1px solid #e5e5e5;
+        color: #1a1325;
+        border: 1px solid #e3dfea;
         border-radius: 16px;
         max-width: 480px;
         width: 100%;
@@ -145,7 +55,7 @@
         position: relative;
         transform: translateY(14px) scale(0.98);
         transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: var(--font-sans);
         box-sizing: border-box;
       }
       .aff-modal-overlay.is-open .aff-modal-card {
@@ -155,7 +65,7 @@
       /* Dark Theme Support for Blog */
       [data-theme="dark"] .aff-modal-card {
         background: #11141d;
-        color: #f8fafc;
+        color: #f5f2f9;
         border-color: rgba(255, 255, 255, 0.12);
         box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
       }
@@ -167,10 +77,10 @@
         right: 18px;
         width: 32px;
         height: 32px;
-        background: #f4f4f5;
-        border: 1px solid #e4e4e7;
+        background: #f5f2f9;
+        border: 1px solid #e3dfea;
         border-radius: 50%;
-        color: #09090b;
+        color: #1a1325;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -180,7 +90,7 @@
         padding: 0;
       }
       .aff-modal-close:hover {
-        background: #e4e4e7;
+        background: #e3dfea;
         color: #000;
       }
       [data-theme="dark"] .aff-modal-close {
@@ -207,7 +117,7 @@
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: #b45309;
+        color: #4b1d95;
         background: rgba(245, 158, 11, 0.12);
         border: 1px solid rgba(245, 158, 11, 0.25);
         padding: 3px 10px;
@@ -219,10 +129,10 @@
         background: rgba(245, 158, 11, 0.15);
       }
       .aff-modal-title {
-        font-family: 'Inter', sans-serif;
+        font-family: var(--font-sans);
         font-size: 1.35rem;
         font-weight: 700;
-        color: #0a0a0a;
+        color: #1a1325;
         letter-spacing: -0.035em;
         margin: 0 0 6px 0;
         line-height: 1.25;
@@ -232,7 +142,7 @@
       }
       .aff-modal-sub {
         font-size: 0.88rem;
-        color: #595959;
+        color: #564d66;
         line-height: 1.5;
         margin: 0;
       }
@@ -250,7 +160,7 @@
         display: block;
         font-size: 0.78rem;
         font-weight: 600;
-        color: #595959;
+        color: #564d66;
         text-transform: uppercase;
         letter-spacing: 0.04em;
         margin-bottom: 6px;
@@ -262,8 +172,8 @@
         width: 100%;
         box-sizing: border-box;
         background: #ffffff;
-        border: 1px solid #e5e5e5;
-        color: #0a0a0a;
+        border: 1px solid #e3dfea;
+        color: #1a1325;
         padding: 11px 14px;
         border-radius: 8px;
         font-size: 15px; /* avoids iOS zoom */
@@ -272,8 +182,8 @@
         transition: border-color 0.18s, box-shadow 0.18s;
       }
       .aff-form-input:focus {
-        border-color: #0a0a0a;
-        box-shadow: 0 0 0 1px #0a0a0a;
+        border-color: #1a1325;
+        box-shadow: 0 0 0 1px #1a1325;
       }
       [data-theme="dark"] .aff-form-input {
         background: rgba(255, 255, 255, 0.05);
@@ -289,10 +199,10 @@
         margin: 18px 0 12px;
         font-size: 0.72rem;
         font-weight: 700;
-        color: #71717a;
+        color: #746b84;
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        border-bottom: 1px solid #e5e5e5;
+        border-bottom: 1px solid #e3dfea;
         padding-bottom: 6px;
       }
       [data-theme="dark"] .aff-form-divider {
@@ -308,7 +218,7 @@
         right: 0;
         z-index: 30;
         background: #ffffff;
-        border: 1px solid #e5e5e5;
+        border: 1px solid #e3dfea;
         border-radius: 8px;
         max-height: 200px;
         overflow-y: auto;
@@ -322,15 +232,15 @@
       .aff-bank-option {
         padding: 9px 14px;
         cursor: pointer;
-        color: #0a0a0a;
+        color: #1a1325;
         font-size: 0.86rem;
         transition: background 0.12s;
       }
       .aff-bank-option:hover {
-        background: #f4f4f5;
+        background: #f5f2f9;
       }
       [data-theme="dark"] .aff-bank-option {
-        color: #f1f5f9;
+        color: #f5f2f9;
       }
       [data-theme="dark"] .aff-bank-option:hover {
         background: rgba(255, 255, 255, 0.08);
@@ -347,9 +257,9 @@
 
       .aff-submit-btn {
         width: 100%;
-        background: #0a0a0a;
+        background: #1a1325;
         color: #ffffff;
-        border: 1px solid #0a0a0a;
+        border: 1px solid #1a1325;
         padding: 13px 20px;
         border-radius: 9999px;
         font-size: 0.92rem;
@@ -364,8 +274,8 @@
         gap: 6px;
       }
       .aff-submit-btn:hover {
-        background: #262626;
-        border-color: #262626;
+        background: #371370;
+        border-color: #371370;
       }
       .aff-submit-btn:disabled {
         opacity: 0.55;
@@ -373,11 +283,11 @@
       }
       [data-theme="dark"] .aff-submit-btn {
         background: #ffffff;
-        color: #0a0a0a;
+        color: #1a1325;
         border-color: #ffffff;
       }
       [data-theme="dark"] .aff-submit-btn:hover {
-        background: #f1f5f9;
+        background: #f5f2f9;
       }
 
       .aff-err-text {
@@ -415,8 +325,8 @@
       .aff-link-box {
         display: flex;
         align-items: center;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: #f5f2f9;
+        border: 1px solid #e3dfea;
         border-radius: 8px;
         padding: 9px 12px;
         margin: 6px 0 14px;
@@ -432,17 +342,17 @@
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
-        font-family: 'JetBrains Mono', monospace, sans-serif;
+        font-family: var(--font-sans), sans-serif;
         font-size: 0.82rem;
-        color: #0a0a0a;
+        color: #1a1325;
         text-align: left;
       }
       [data-theme="dark"] .aff-link-box-val {
-        color: #f59e0b;
+        color: #4b1d95;
       }
       .aff-copy-btn {
-        background: #0a0a0a;
-        border: 1px solid #0a0a0a;
+        background: #1a1325;
+        border: 1px solid #1a1325;
         color: #ffffff;
         padding: 5px 12px;
         border-radius: 9999px;
@@ -453,12 +363,12 @@
         flex-shrink: 0;
       }
       .aff-copy-btn:hover {
-        background: #262626;
+        background: #371370;
       }
       [data-theme="dark"] .aff-copy-btn {
         background: rgba(245, 158, 11, 0.15);
         border-color: rgba(245, 158, 11, 0.3);
-        color: #f59e0b;
+        color: #4b1d95;
       }
       [data-theme="dark"] .aff-copy-btn:hover {
         background: rgba(245, 158, 11, 0.28);
@@ -494,7 +404,7 @@
           <div class="aff-modal-header">
             <span class="aff-modal-badge"><i class="bi bi-award-fill"></i> AMBASSADOR PROGRAM</span>
             <h2 class="aff-modal-title" id="aff-modal-title">Become an Official Ambassador</h2>
-            <p class="aff-modal-sub">Earn <strong style="color:#0a0a0a;">60% (₦3,000)</strong> on every ₦5,000 package sale. Direct automated bank payouts + <strong style="color:#15803d;">₦10,000 cash bonus</strong> on your first 10 sales.</p>
+            <p class="aff-modal-sub">Earn <strong style="color:#1a1325;">60% (₦3,000)</strong> on every ₦5,000 package sale. Direct automated bank payouts + <strong style="color:#15803d;">₦10,000 cash bonus</strong> on your first 10 sales.</p>
           </div>
 
           <form id="aff-modal-register-form" autocomplete="off">
@@ -540,8 +450,8 @@
             </button>
             <p class="aff-err-text" id="aff-m-err"></p>
 
-            <div style="margin-top:16px; text-align:center; font-size:0.82rem; color:#71717a;">
-              Already registered? <a href="/affiliate/login" style="color:#0a0a0a; font-weight:600; text-decoration:underline;">Log In</a>
+            <div style="margin-top:16px; text-align:center; font-size:0.82rem; color:#746b84;">
+              Already registered? <a href="/affiliate/login" style="color:#1a1325; font-weight:600; text-decoration:underline;">Log In</a>
             </div>
           </form>
         </div>
@@ -552,7 +462,7 @@
           <h2 class="aff-modal-title">You're an Official Ambassador!</h2>
           <p class="aff-modal-sub" style="margin-bottom:18px;">Your personal referral link is live right now. Share it with students to start earning ₦3,000 on every sale.</p>
 
-          <div style="text-align:left; font-size:0.75rem; color:#71717a; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">
+          <div style="text-align:left; font-size:0.75rem; color:#746b84; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">
             Your Sales Link (Takes students to ₦5,000 package)
           </div>
           <div class="aff-link-box">
@@ -574,7 +484,7 @@
             </a>
           </div>
 
-          <p style="font-size:0.78rem; color:#71717a; line-height:1.45; margin:10px 0 0;">
+          <p style="font-size:0.78rem; color:#746b84; line-height:1.45; margin:10px 0 0;">
             Tip: Copy your links and save them in your WhatsApp starred notes.
           </p>
         </div>
@@ -582,39 +492,21 @@
     `;
     document.body.appendChild(overlay);
 
-    // ── Floating Action Trigger Pill (Swiss Minimalist Editorial) ──
-    var existingTrigger = document.getElementById('aff-floating-trigger');
-    if (existingTrigger) existingTrigger.remove();
-
-    try {
-      if (!sessionStorage.getItem('aff_pill_dismissed')) {
-        var trigger = document.createElement('div');
-        trigger.id = 'aff-floating-trigger';
-        trigger.className = 'aff-floating-trigger';
-        trigger.setAttribute('role', 'button');
-        trigger.setAttribute('tabindex', '0');
-        trigger.setAttribute('aria-label', 'Open Ambassador Registration Modal');
-        trigger.innerHTML = `
-          <span class="aff-floating-trigger__icon"><i class="bi bi-gift-fill"></i></span>
-          <span class="aff-floating-trigger__label">Become an Affiliate</span>
-          <span class="aff-floating-trigger__sep">·</span>
-          <span class="aff-floating-trigger__reward">Earn 60%</span>
-          <span class="aff-floating-trigger__arrow">↗</span>
-          <button type="button" class="aff-floating-trigger__dismiss" id="aff-trigger-dismiss" title="Dismiss" aria-label="Dismiss"><i class="bi bi-x"></i></button>
-        `;
-        document.body.appendChild(trigger);
-
-        trigger.addEventListener('click', function(e) {
-          if (e.target.closest('#aff-trigger-dismiss')) {
-            e.stopPropagation();
-            trigger.style.display = 'none';
-            try { sessionStorage.setItem('aff_pill_dismissed', '1'); } catch (_) {}
-            return;
-          }
-          openAffiliateRegisterModal();
-        });
-      }
-    } catch (_) {}
+    // Invitation band: sits above the footer so it never covers page content
+    var footer = document.querySelector('.site-footer, .blog-footer, .footer, body > footer');
+    if (footer && !document.getElementById('aff-invite')) {
+      var invite = document.createElement('aside');
+      invite.id = 'aff-invite';
+      invite.className = 'aff-invite';
+      invite.innerHTML = `
+        <div class="aff-invite__inner">
+          <p>Recommend our books and earn 60% of every sale.</p>
+          <button type="button">Become an affiliate</button>
+        </div>
+      `;
+      invite.querySelector('button').addEventListener('click', openAffiliateRegisterModal);
+      footer.parentNode.insertBefore(invite, footer);
+    }
 
     bindModalEvents();
   }
@@ -833,7 +725,7 @@
 
       statusDiv.style.display = 'block';
       statusDiv.style.background = '#fffbeb';
-      statusDiv.style.color = '#b45309';
+      statusDiv.style.color = '#4b1d95';
       statusDiv.style.border = '1px solid #fde68a';
       statusDiv.innerHTML = 'Verifying account with NIBSS...';
 

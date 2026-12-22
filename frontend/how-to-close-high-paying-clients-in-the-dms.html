@@ -27,9 +27,9 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/css/main.css?v=swiss-20261008">
-<link rel="stylesheet" href="/css/landing.css?v=swiss-20261008">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/css/main.css?v=house-20261222">
+<link rel="stylesheet" href="/css/landing.css?v=house-20261222">
 
 <!-- Meta Pixel Code -->
 <script>
@@ -104,7 +104,7 @@ window.PRODUCT_PRICE = 5000;
 }
 .pill-module {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e3dfea;
   border-radius: 12px;
   padding: 24px;
   margin-bottom: 16px;
@@ -116,38 +116,38 @@ window.PRODUCT_PRICE = 5000;
   transform: translateY(-2px);
 }
 .pill-module__num {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.85rem;
   font-weight: 700;
-  color: #d97706;
+  color: #4b1d95;
   text-transform: uppercase;
   margin-bottom: 6px;
 }
 .pill-module__title {
   font-size: 1.15rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #1a1325;
   margin-bottom: 8px;
 }
 .pill-module__desc {
   font-size: 0.95rem;
-  color: #475569;
+  color: #564d66;
   line-height: 1.6;
 }
 .dm-bubble {
-  background: #f1f5f9;
-  border-left: 3px solid #d97706;
+  background: #f5f2f9;
+  border-left: 3px solid #4b1d95;
   padding: 14px 18px;
   border-radius: 0 10px 10px 0;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.88rem;
-  color: #1e293b;
+  color: #371370;
   margin: 12px 0;
   line-height: 1.5;
 }
 </style>
 </head>
-<body>
+<body class="tone-sales">
 
 <!-- Backdrop Filter Overlay for Mobile Nav -->
 <div class="global-drawer-backdrop" onclick="closeGlobalDrawer()"></div>
@@ -193,7 +193,7 @@ window.PRODUCT_PRICE = 5000;
   <div class="global-header-inner">
     <a href="/" class="global-brand">
       <img src="assets/images/scale-logo-cutout.png" alt="Scale Group Logo" width="23" height="28">
-      <span>SCALE GROUP</span>
+      <span>Scale Group</span>
       <span class="global-brand__badge">EXECUTIVE PLAYBOOK</span>
     </a>
 
@@ -254,25 +254,12 @@ window.PRODUCT_PRICE = 5000;
         </a>
       </div>
 
-      <!-- Mobile Hero Visual -->
-      <div class="mobile-visual-flow">
-        <div class="mobile-flagship-cover">
-          <img src="/book-covers/how-to-close-high-paying-clients-in-the-dms.webp" alt="How to Close High-Paying Clients in the DMs" onerror="this.src='/book-covers/how-to-close-high-paying-clients-in-the-dms.png'">
-          <div class="hero__badge">Executive Playbook</div>
-        </div>
-        <div class="mobile-price-badge">
-          <span class="mobile-price-tag">Standard Retail Value: ₦25,000</span>
-          <span class="mobile-price-old">₦25,000</span>
-          <span class="mobile-price-current">Launch Price: ₦5,000</span>
-          <span class="mobile-price-save">Instant 80% Saving</span>
-        </div>
-      </div>
     </div>
 
     <!-- Desktop Hero Visual -->
     <div class="hero-book-showcase" data-aos="fade-left">
       <div class="hero-book-wrap">
-        <img src="/book-covers/how-to-close-high-paying-clients-in-the-dms.webp" alt="How to Close High-Paying Clients in the DMs" class="hero-book-img" onerror="this.src='/book-covers/how-to-close-high-paying-clients-in-the-dms.png'">
+        <span data-edition="how-to-close-high-paying-clients-in-the-dms" role="img" aria-label="How to Close High-Paying Clients in the DMs"></span>
       </div>
     </div>
   </div>
@@ -316,7 +303,7 @@ window.PRODUCT_PRICE = 5000;
 </section>
 
 <!-- Strategic Framework Section -->
-<section class="reframe" id="framework" style="background:#f8fafc; padding:70px 0;">
+<section class="reframe" id="framework" style="background:#f5f2f9; padding:70px 0;">
   <div class="container">
     <div class="reframe__header" data-aos="fade-up" style="text-align:center; max-width:720px; margin:0 auto 40px auto;">
       <span class="section-label">THE HIGH-TICKET BLUEPRINT</span>
@@ -416,7 +403,7 @@ window.PRODUCT_PRICE = 5000;
 </section>
 
 <!-- Author Section -->
-<section class="author" style="background:#f8fafc; padding:70px 0;">
+<section class="author" style="background:#f5f2f9; padding:70px 0;">
   <div class="container container--sm author__inner" data-aos="fade-up">
     <div class="author__img-wrap">
       <img src="/assets/images/profileimg.webp" alt="David Itoya" class="author__photo" loading="lazy">
@@ -424,8 +411,8 @@ window.PRODUCT_PRICE = 5000;
     <div>
       <span class="section-label" style="display:inline-block; margin-bottom:4px;">ABOUT THE AUTHOR</span>
       <h2 class="author__name" style="margin-top:0;">David Itoya</h2>
-      <p class="author__role" style="color:#d97706; font-weight:600; margin-bottom:14px;">Founder, Scale Group Publishing &amp; The Scale Conference</p>
-      <div style="line-height:1.7; color:#334155;">
+      <p class="author__role" style="color:#4b1d95; font-weight:600; margin-bottom:14px;">Founder, Scale Group Publishing &amp; The Scale Conference</p>
+      <div style="line-height:1.7; color:#564d66;">
         <p style="margin-bottom:12px;">
           David Itoya is an executive strategist, founder, and author specializing in high-performance career systems, corporate positioning, and commercial execution. He has built outbound communication architectures that negotiate eight-figure commercial engagements and advised founders across Africa, the UK, and North America.
         </p>
@@ -448,18 +435,18 @@ window.PRODUCT_PRICE = 5000;
     <p class="section-sub" style="margin-bottom:30px;">Stop losing high-value deals to weak messaging. Master the closing framework today.</p>
     <div style="margin-bottom:24px;">
       <span style="text-decoration:line-through; color:#94a3b8; font-size:1.3rem; margin-right:12px;">₦25,000</span>
-      <span style="font-size:2.2rem; font-weight:800; color:#0f172a;">₦5,000</span>
-      <span style="font-size:0.95rem; color:#d97706; font-weight:600; margin-left:8px;">(80% Launch Discount)</span>
+      <span style="font-size:2.2rem; font-weight:800; color:#1a1325;">₦5,000</span>
+      <span style="font-size:0.95rem; color:#4b1d95; font-weight:600; margin-left:8px;">(80% Launch Discount)</span>
     </div>
     <button class="hero-pill-btn hero-pill-btn--primary" onclick="openCheckout()" style="padding:16px 36px; font-size:1.1rem;">
       Get The Book Now for ₦5,000 <span class="hero-pill-arrow">↗</span>
     </button>
-    <p style="font-size:0.85rem; color:#64748b; margin-top:12px;"><i class="bi bi-shield-check"></i> 100% Secure Checkout via Paystack · Instant PDF &amp; EPUB Download</p>
+    <p style="font-size:0.85rem; color:#746b84; margin-top:12px;"><i class="bi bi-shield-check"></i> 100% Secure Checkout via Paystack · Instant PDF &amp; EPUB Download</p>
   </div>
 </section>
 
 <!-- FAQ Section -->
-<section class="faq-section" id="faq" style="background:#f8fafc; padding:70px 0;">
+<section class="faq-section" id="faq" style="background:#f5f2f9; padding:70px 0;">
   <div class="container container--sm">
     <div style="text-align:center; margin-bottom:40px;" data-aos="fade-up">
       <span class="section-label">FREQUENTLY ASKED QUESTIONS</span>
@@ -473,7 +460,7 @@ window.PRODUCT_PRICE = 5000;
 
     <div class="pill-module" data-aos="fade-up">
       <div class="pill-module__title">How do I access the book after paying?</div>
-      <div class="pill-module__desc">Immediately upon payment confirmation, your download link is displayed right on your screen, and an access token is automatically emailed to your inbox. You can also view and re-download it anytime at <a href="/library" style="color:#d97706; font-weight:600;">/library</a>.</div>
+      <div class="pill-module__desc">Immediately upon payment confirmation, your download link is displayed right on your screen, and an access token is automatically emailed to your inbox. You can also view and re-download it anytime at <a href="/library" style="color:#4b1d95; font-weight:600;">/library</a>.</div>
     </div>
 
     <div class="pill-module" data-aos="fade-up">
@@ -489,7 +476,7 @@ window.PRODUCT_PRICE = 5000;
 </section>
 
 <!-- Final CTA Section -->
-<section class="final-cta" style="padding:80px 0; background:#0f172a; color:#ffffff; text-align:center;">
+<section class="final-cta" style="padding:80px 0; background:#1a1325; color:#ffffff; text-align:center;">
   <div class="container container--sm" data-aos="fade-up">
     <h2 style="font-size:clamp(2rem, 4vw, 3rem); font-weight:800; margin-bottom:16px; color:#ffffff;">
       Turn Your DMs into High-Paying Retainers
@@ -497,14 +484,14 @@ window.PRODUCT_PRICE = 5000;
     <p style="font-size:1.1rem; color:#94a3b8; max-width:600px; margin:0 auto 30px auto;">
       Get immediate access to the complete manual, word-for-word objection scripts, and diagnostic frameworks.
     </p>
-    <button class="hero-pill-btn hero-pill-btn--primary" onclick="openCheckout()" style="padding:16px 36px; font-size:1.15rem; background:#d97706; color:#ffffff; border:none;">
+    <button class="hero-pill-btn hero-pill-btn--primary" onclick="openCheckout()">
       Get Instant Access Now — ₦5,000 <span class="hero-pill-arrow">↗</span>
     </button>
   </div>
 </section>
 
 <!-- Footer -->
-<footer class="footer" style="padding:40px 0; background:#020617; color:#64748b; text-align:center; font-size:0.9rem;">
+<footer class="footer" style="padding:40px 0; background:#1a1325; color:#746b84; text-align:center; font-size:0.9rem;">
   <div class="container">
     <p style="margin-bottom:8px;">© 2026 Scale Group Publishing. All rights reserved.</p>
     <p>Authored by David Itoya · Secured by Paystack</p>
@@ -518,10 +505,10 @@ window.PRODUCT_PRICE = 5000;
 </footer>
 
 <!-- Mobile Sticky Bar -->
-<div class="mobile-sticky-bar" style="position:fixed; bottom:0; left:0; right:0; background:#ffffff; border-top:1px solid #e2e8f0; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; z-index:99; box-shadow:0 -4px 12px rgba(0,0,0,0.08);">
+<div class="mobile-sticky-bar" style="position:fixed; bottom:0; left:0; right:0; background:#ffffff; border-top:1px solid #e3dfea; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; z-index:99; box-shadow:0 -4px 12px rgba(0,0,0,0.08);">
   <div>
-    <div style="font-size:0.75rem; color:#64748b; text-transform:uppercase; font-weight:700;">Special Price</div>
-    <div style="font-size:1.25rem; font-weight:800; color:#0f172a;">₦5,000</div>
+    <div style="font-size:0.75rem; color:#746b84; text-transform:uppercase; font-weight:700;">Special Price</div>
+    <div style="font-size:1.25rem; font-weight:800; color:#1a1325;">₦5,000</div>
   </div>
   <button class="hero-pill-btn hero-pill-btn--primary" onclick="openCheckout()" style="padding:10px 20px; font-size:0.95rem;">
     Get the Book <i class="bi bi-arrow-right"></i>
@@ -598,8 +585,8 @@ window.PRODUCT_PRICE = 5000;
         <p class="modal__sub">Transfer the exact amount to the dedicated Paystack virtual account below.</p>
 
         <div id="payment-spinner" style="display: none; text-align: center; padding: 24px;">
-          <div class="spinner-border" role="status" style="width: 3rem; height: 3rem; color: #d97706;"></div>
-          <p style="margin-top: 12px; color: #475569; font-weight: 600;">Redirecting to secure gateway...</p>
+          <div class="spinner-border" role="status" style="width: 3rem; height: 3rem; color: #4b1d95;"></div>
+          <p style="margin-top: 12px; color: #564d66; font-weight: 600;">Redirecting to secure gateway...</p>
         </div>
 
         <div class="bank-details" id="bank-details" style="display: none;">
@@ -610,7 +597,7 @@ window.PRODUCT_PRICE = 5000;
           <div class="bank-details__row">
             <span>Account Number:</span>
             <div style="display: flex; align-items: center; gap: 8px;">
-              <strong id="account-number" style="font-size: 1.3rem; letter-spacing: 1px; color: #0f172a;">—</strong>
+              <strong id="account-number" style="font-size: 1.3rem; letter-spacing: 1px; color: #1a1325;">—</strong>
               <button type="button" class="btn-copy" onclick="copyAccountNumber()" title="Copy Account Number">
                 <i class="bi bi-clipboard"></i> Copy
               </button>
@@ -618,11 +605,11 @@ window.PRODUCT_PRICE = 5000;
           </div>
           <div class="bank-details__row">
             <span>Amount:</span>
-            <strong id="transfer-amount" style="color: #d97706; font-size: 1.2rem;">₦5,000</strong>
+            <strong id="transfer-amount" style="color: #4b1d95; font-size: 1.2rem;">₦5,000</strong>
           </div>
           <div class="bank-details__row">
             <span>Reference:</span>
-            <span id="transfer-ref" style="font-family: monospace; font-size: 0.85rem; color: #64748b;">—</span>
+            <span id="transfer-ref" style="font-family: monospace; font-size: 0.85rem; color: #746b84;">—</span>
           </div>
         </div>
 
@@ -633,11 +620,11 @@ window.PRODUCT_PRICE = 5000;
         <div id="payment-success" style="display: none; text-align: center; padding: 24px;">
           <i class="bi bi-check-circle-fill" style="font-size: 3rem; color: #16a34a;"></i>
           <h4 style="margin: 12px 0 6px 0;">Payment Verified!</h4>
-          <p style="color: #475569; font-size: 0.9rem;">Redirecting to your digital library...</p>
+          <p style="color: #564d66; font-size: 0.9rem;">Redirecting to your digital library...</p>
         </div>
 
-        <div id="poll-indicator" style="display:none; text-align:center; padding: 16px 0; color: #475569; font-size: 0.88rem;">
-          <i class="bi bi-arrow-repeat spin" style="display: inline-block; font-size: 1.1rem; color: #d97706;"></i>
+        <div id="poll-indicator" style="display:none; text-align:center; padding: 16px 0; color: #564d66; font-size: 0.88rem;">
+          <i class="bi bi-arrow-repeat spin" style="display: inline-block; font-size: 1.1rem; color: #4b1d95;"></i>
           Waiting for your bank transfer to confirm... (typically 5–30 seconds)
         </div>
 
@@ -686,6 +673,7 @@ window.PRODUCT_PRICE = 5000;
   </div>
 </div>
 
+<script src="/js/editions.js?v=house-20261222"></script>
 <script src="https://unpkg.com/aos@3.0.0-beta.6/dist/aos.js"></script>
 <script src="/js/checkout.js?v=12"></script>
 <script>
