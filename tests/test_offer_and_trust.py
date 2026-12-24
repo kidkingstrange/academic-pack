@@ -73,14 +73,62 @@ async def test_every_book_on_sale_opens_right_after_payment(client, test_db, pay
     assert pdf.status_code == 200 and pdf.content[:4] == b"%PDF"
 
 
+DEAR = ["how-to-close-high-paying-clients-in-the-dms", "how-to-do-your-ideas", "what-to-do-after-a-breakup"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("books,price", [
+    (["book1", "book2", "book3"], 12000.0),
+    (["book1", "book2", DEAR[0]], 16000.0),
+    (["book1", *DEAR[:2]], 20000.0),
+    (DEAR, 24000.0),
+])
+async def test_three_books_cost_20_percent_less_at_both_checkouts(client, test_db, paystack, monkeypatch, books, price):
+    monkeypatch.setattr("backend.routes.preorders.initialize_transaction", paystack)
+    main = await order(client, product_slugs=books)
+    second = await client.post("/api/payments/preorder/initialize", json={
+        "name": "Test Buyer", "email": "a@example.com", "book_id": "bundle_3_" + "_".join(books), "book_title": "Three"})
+    assert main.json()["amount"] == second.json()["amount"] == price
+    assert [c.kwargs["amount_naira"] for c in paystack.await_args_list] == [price, price]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("books", [["book1"], ["book1", "book1", "book2"], ["book1", "book2", "book3", "book4"]])
+async def test_bundle_discount_needs_three_different_books(client, test_db, paystack, monkeypatch, books):
+    monkeypatch.setattr("backend.routes.preorders.initialize_transaction", paystack)
+    assert (await order(client, product_slugs=books)).status_code == 400
+    second = await client.post("/api/payments/preorder/initialize", json={
+        "name": "Test Buyer", "email": "a@example.com", "book_id": "bundle_3_" + "_".join(books), "book_title": "Three"})
+    assert second.status_code == 400
+    paystack.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_waiting_bundle_emails_get_the_new_subject(test_db):
+    from backend.routes.lead_magnet import BUNDLE_EMAIL_SUBJECT, correct_waiting_bundle_subjects
+    old = {"kind": "lead_sequence", "template": "lead_sequence_04.html", "subject": "old"}
+    await test_db.email_queue.insert_many([{"_id": s, "status": s, **old} for s in ("pending", "retry", "sent")] + [
+        {"_id": "other", "status": "pending", **old, "template": "lead_sequence_03.html"}])
+    await correct_waiting_bundle_subjects(test_db)
+    rows = {r["_id"]: r["subject"] async for r in test_db.email_queue.find({})}
+    assert rows == {"pending": BUNDLE_EMAIL_SUBJECT, "retry": BUNDLE_EMAIL_SUBJECT, "sent": "old", "other": "old"}
+
+
+def test_nothing_still_promises_three_books_for_12000():
+    index = (ROOT / "frontend/index.html").read_text(encoding="utf-8")
+    discount = get_settings().BUNDLE_3_DISCOUNT_PERCENT
+    assert f"BUNDLE_DISCOUNT_PERCENT = {discount};" in HOME_JS and f"Any three books, {discount}% off" in index
+    assert "12000" not in HOME_JS and "12,000" not in HOME_JS + index
+
+
 @pytest.mark.asyncio
 async def test_bundle_opens_the_three_chosen_books(client, test_db, paystack):
     await seed_products(test_db)
     res = await order(client, product_slugs=["book1", "how-to-do-your-ideas", "what-to-do-after-a-breakup"])
     assert res.status_code == 200, res.text
-    assert res.json()["amount"] == 12000.0
+    assert res.json()["amount"] == 20000.0
     pending = await test_db.pending_payments.find_one({"reference": res.json()["reference"]})
-    assert round(sum(i["total_price"] for i in pending["items"]), 2) == 12000.0
+    assert [i["total_price"] for i in pending["items"]] == [4000.0, 8000.0, 8000.0]
     await pay(test_db, res)
     _, books = await unlocked(client, test_db)
     assert len(books) == 3

@@ -16,6 +16,18 @@ router = APIRouter(prefix="/api/lead-magnet", tags=["lead-magnet"])
 # Fallback memory store for testing when db is None
 _memory_subscribers = {}
 
+BUNDLE_EMAIL_SUBJECT = "Pick any three books and pay 20% less"
+
+
+async def correct_waiting_bundle_subjects(db) -> None:
+    """Copies queued before 24 December 2026 still promise any three books for ₦12,000."""
+    if db is not None:
+        await db.email_queue.update_many(
+            {"kind": "lead_sequence", "template": "lead_sequence_04.html", "status": {"$ne": "sent"}},
+            {"$set": {"subject": BUNDLE_EMAIL_SUBJECT}},
+        )
+
+
 class LeadOptInRequest(BaseModel):
     name: str
     email: EmailStr
@@ -83,7 +95,7 @@ async def lead_magnet_opt_in(payload: LeadOptInRequest, db=Depends(get_db)):
             (1, "Why sending your price early is costing you ₦500k/month", "lead_sequence_01.html"),
             (2, "How Chidi closed a ₦750,000 retainer in 4 messages", "lead_sequence_02.html"),
             (3, "The complete DM closing playbook (Available now)", "lead_sequence_03.html"),
-            (4, "Pick Any 3 Execution Playbooks for ₦12,000", "lead_sequence_04.html"),
+            (4, BUNDLE_EMAIL_SUBJECT, "lead_sequence_04.html"),
         ]
 
         for days_delay, subject, template in sequence_schedule:

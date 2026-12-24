@@ -18,6 +18,12 @@ const READY_BOOKS = new Set([
 // Must match price_naira in backend/utils/canonical_products.py. The study books (book1 to book7) are ₦5,000.
 const bookPrice = id => (/^book\d+$/.test(id) ? 5000 : 10000);
 
+// Any three books. Must match BUNDLE_3_DISCOUNT_PERCENT in backend/config.py.
+const BUNDLE_DISCOUNT_PERCENT = 20;
+const bundleIds = () => [1, 2, 3].map(n => document.getElementById(`bundle-book-${n}`).value);
+const bundleTotal = ids => ids.reduce((sum, id) => sum + bookPrice(id), 0);
+const bundlePrice = ids => bundleTotal(ids) * (100 - BUNDLE_DISCOUNT_PERCENT) / 100;
+
 const ALL_BOOKS = [
   {
     id: "quitting-the-handjob",
@@ -902,6 +908,21 @@ function updateBundlePreviews() {
   if (t1 && b1) t1.innerHTML = Editions.cover(b1.id);
   if (t2 && b2) t2.innerHTML = Editions.cover(b2.id);
   if (t3 && b3) t3.innerHTML = Editions.cover(b3.id);
+
+  if (selectedBook?.id === 'bundle_3') {
+    selectedBook.amount = bundlePrice(bundleIds());
+    showModalPrice();
+  }
+}
+
+function showModalPrice() {
+  const amount = `₦${(selectedBook.amount || 5000).toLocaleString()}`;
+  document.getElementById('modal-book-price-display').textContent = amount;
+  document.getElementById('submit-preorder-btn').textContent = `Pay ${amount}`;
+  if (selectedBook.id === 'bundle_3') {
+    document.getElementById('modal-book-desc').textContent =
+      `Choose your three books below. Bought one by one they cost ₦${bundleTotal(bundleIds()).toLocaleString()}; together you pay ${BUNDLE_DISCOUNT_PERCENT}% less.`;
+  }
 }
 
 function openPreorderModal(bookId) {
@@ -913,11 +934,10 @@ function openPreorderModal(bookId) {
       id: 'bundle_3',
       title: '3-Book Masterclass Bundle (Pick Any 3)',
       cover: '/assets/covers/how-to-close-high-paying-clients-in-the-dms.webp',
-      description: 'Choose your three books below. You pay less than buying them one by one and get instant access to all of them.',
-      amount: 12000,
+      description: '',
       bullets: [
         "Pick any 3 books from the collection",
-        "Costs less than buying three books one by one",
+        "Pay 20% less than buying them one by one",
         "Instant delivery & lifetime updates"
       ]
     };
@@ -956,8 +976,7 @@ function openPreorderModal(bookId) {
 
   document.getElementById('modal-book-title').textContent = selectedBook.title;
   document.getElementById('modal-book-desc').textContent = selectedBook.description;
-  document.getElementById('modal-book-price-display').innerHTML = `₦${(selectedBook.amount || 5000).toLocaleString()}`;
-  document.getElementById('submit-preorder-btn').innerHTML = `Pay ₦${(selectedBook.amount || 5000).toLocaleString()}`;
+  showModalPrice();
 
   const bulletsContainer = document.getElementById('modal-book-bullets');
   if (bulletsContainer && selectedBook.bullets) {
@@ -995,10 +1014,10 @@ async function handlePreorderSubmit(e) {
 
   try {
     // Paid books open in the library straight away, so tell the server exactly which ones
-    let bundleIds = null;
+    let chosenIds = null;
     if (selectedBook.id === 'bundle_3') {
-      bundleIds = [1, 2, 3].map(n => document.getElementById(`bundle-book-${n}`).value);
-      if (new Set(bundleIds).size !== 3) throw new Error('Please choose three different books.');
+      chosenIds = bundleIds();
+      if (new Set(chosenIds).size !== 3) throw new Error('Please choose three different books.');
     }
 
     const referralCode = localStorage.getItem('ac_referral_code');
@@ -1008,8 +1027,8 @@ async function handlePreorderSubmit(e) {
       body: JSON.stringify({
         name,
         email,
-        product_slug: bundleIds ? null : selectedBook.id,
-        product_slugs: bundleIds,
+        product_slug: chosenIds ? null : selectedBook.id,
+        product_slugs: chosenIds,
         coupon_code: document.getElementById('preorder-coupon').value.trim().toUpperCase() || null,
         payment_method: paymentMethod,
         referral_code: referralCode || null,

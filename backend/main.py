@@ -616,6 +616,10 @@ async def startup():
             await correct_waiting_price_notices(main_db)
         except Exception as notice_err:
             print(f"[Warning] Affiliate price notice not corrected: {notice_err}")
+        try:
+            await lead_magnet.correct_waiting_bundle_subjects(main_db)
+        except Exception as subject_err:
+            print(f"[Warning] Waiting bundle emails not corrected: {subject_err}")
         print("[Schedulers] Background schedulers started")
     else:
         print("[Schedulers] Background schedulers disabled (RUN_SCHEDULERS=false)")

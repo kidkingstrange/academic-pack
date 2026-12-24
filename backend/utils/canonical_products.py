@@ -202,6 +202,14 @@ def get_deliverable_book(book_id: Optional[str]) -> Optional[Dict[str, Any]]:
     return get_canonical_product(slug=CATALOGUE_ID_ALIASES.get(clean, clean))
 
 
+def get_bundle_price(books: List[Dict[str, Any]]) -> float:
+    """Naira price of three different books: their total less the bundle discount."""
+    if len(books) != 3 or len({b["slug"] for b in books}) != 3:
+        raise ValueError("Please choose three different books.")
+    total = sum(b["price_naira"] for b in books)
+    return round(total * (100 - get_settings().BUNDLE_3_DISCOUNT_PERCENT) / 100.0, 2)
+
+
 def get_canonical_price(slug: Optional[str] = None, title: Optional[str] = None, currency: str = "NGN") -> float:
     """Return canonical authoritative price in NGN or USD, defaulting strictly to 5,000 NGN / 15.0 USD."""
     prod = get_canonical_product(slug=slug, title=title)

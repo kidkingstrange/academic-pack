@@ -273,7 +273,7 @@ async def test_scenario_6_multi_page_entry_points_pricing(client, test_db, monke
     """
     Multi-page pricing inventory audit:
     - Homepage pre-order of a ₦10,000 book
-    - Homepage 3-book bundle pre-order: strictly ₦12,000
+    - Homepage 3-book bundle pre-order: 20% off, ₦12,000 for three ₦5,000 books
     - Academic Comeback Package: ₦10,000
     - US landing page: $15
     - Sales offer checkout (Business Consultation): ₦100,000

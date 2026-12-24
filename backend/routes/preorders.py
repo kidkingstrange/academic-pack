@@ -13,7 +13,7 @@ from ..config import get_settings
 from ..services.paystack import initialize_transaction, verify_transaction
 from ..services.payment_completion import is_valid_paid_amount
 from ..middleware.auth import require_admin
-from ..utils.canonical_products import get_deliverable_book
+from ..utils.canonical_products import get_bundle_price, get_deliverable_book
 from ..utils.rate_limit import limiter, get_real_client_ip
 
 router = APIRouter(prefix="/api", tags=["preorders"])
@@ -58,9 +58,12 @@ async def init_preorder_payment(body: PreorderInitRequest, request: Request, db=
     if not wanted or any(get_deliverable_book(b) is None for b in wanted):
         raise HTTPException(status_code=409, detail="This book is not on sale yet. Please choose another.")
 
-    # Authoritative server-side pricing: enforce the book's own price or bundle (₦12,000)
-    if body.book_id and str(body.book_id).startswith("bundle_3"):
-        expected_amount = float(settings.PREORDER_BUNDLE_3_PRICE_NAIRA)
+    # Authoritative server-side pricing: the book's own price, or three books less the bundle discount
+    if book_id.startswith("bundle_3"):
+        try:
+            expected_amount = get_bundle_price([get_deliverable_book(b) for b in wanted])
+        except ValueError as bundle_err:
+            raise HTTPException(status_code=400, detail=str(bundle_err))
     else:
         expected_amount = float(get_deliverable_book(book_id)["price_naira"])
     amount = expected_amount
@@ -160,11 +163,16 @@ async def verify_preorder_payment(body: PreorderVerifyRequest, request: Request,
     customer_name = body.name or (pending.get("name") if pending else "Customer")
 
     # Authoritative server-side price verification
-    expected_amount = float(pending.get("amount", 0) or 0) if pending else (
-        float(settings.PREORDER_BUNDLE_3_PRICE_NAIRA)
-        if (str(book_id).startswith("bundle_3"))
-        else float((get_deliverable_book(book_id) or {}).get("price_naira", settings.PREORDER_BOOK_PRICE_NAIRA))
-    )
+    if pending:
+        expected_amount = float(pending.get("amount", 0) or 0)
+    elif str(book_id).startswith("bundle_3"):
+        books = [get_deliverable_book(b) for b in str(book_id).split("_")[2:]]
+        try:
+            expected_amount = get_bundle_price([b for b in books if b])
+        except ValueError:
+            return {"success": False, "message": "We could not match this payment to an order. Please contact support."}
+    else:
+        expected_amount = float((get_deliverable_book(book_id) or {}).get("price_naira", settings.PREORDER_BOOK_PRICE_NAIRA))
     if expected_amount > 0 and not is_valid_paid_amount(amount_paid, expected_amount, fee_paid):
         return {
             "success": False,
@@ -250,11 +258,7 @@ async def preorder_callback(request: Request, trxref: str = "", reference: str =
         if result.get("status") and data.get("status") == "success":
             amount_paid = data.get("amount", 0) / 100.0
             fee_paid = float((data.get("fees") or 0) / 100.0)
-            expected_amount = float(pending.get("amount", 0) or 0) if pending else (
-                float(settings.PREORDER_BUNDLE_3_PRICE_NAIRA)
-                if (pending and str(pending.get("book_id", "")).startswith("bundle_3"))
-                else float(settings.PREORDER_BOOK_PRICE_NAIRA)
-            )
+            expected_amount = float(pending.get("amount", 0) or 0) if pending else float(settings.PREORDER_BOOK_PRICE_NAIRA)
             if expected_amount > 0 and not is_valid_paid_amount(amount_paid, expected_amount, fee_paid):
                 print(f"⚠️ Preorder callback: amount mismatch for {ref}. Expected {expected_amount}, got {amount_paid}")
                 return RedirectResponse(f"/?preorder_failed=1&ref={ref}&error=amount_mismatch")

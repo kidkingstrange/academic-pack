@@ -45,7 +45,7 @@ class Settings(BaseSettings):
     PACKAGE_REGULAR_PRICE_USD: float = 40.0
     USD_TO_NGN_RATE: float = 1600.0     # Exchange rate for Paystack NGN fallback (1 USD = 1600 NGN)
     PREORDER_BOOK_PRICE_NAIRA: int = 5000       # Single Masterclass book price
-    PREORDER_BUNDLE_3_PRICE_NAIRA: int = 12000  # 3-Book Masterclass bundle price (₦12,000)
+    BUNDLE_3_DISCOUNT_PERCENT: int = 20         # Any three books: this much off their total (also in frontend/js/home.js)
 
     # ── Viral Referral Discount & Affiliate Commission ───────────────
     DEFAULT_AFFILIATE_COMMISSION_PERCENT: float = 60.0

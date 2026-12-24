@@ -18,7 +18,7 @@ Direct Link: {{ product.product_url }}
 
 --------------------------------------------------
 🎁 SPECIAL BUNDLE OFFER
-Claim any 3 masterclasses for just ₦ 12,000 (Save ₦ 3,000):
+Pick any 3 books and pay 20% less than buying them one by one:
 https://edgepack.thescaleconference.com/#bundle
 
 ==================================================

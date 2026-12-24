@@ -25,6 +25,7 @@ from ..utils.security import create_access_token
 from ..utils.canonical_products import (
     get_canonical_product,
     get_canonical_price,
+    get_bundle_price,
     is_academic_comeback_promo_active,
     get_package_price,
     build_order_items,
@@ -102,8 +103,10 @@ async def init_payment(body: PaymentInitRequest, request: Request, db=Depends(ge
         bundle_books = [get_deliverable_book(s) for s in body.product_slugs]
         if any(b is None for b in bundle_books):
             raise HTTPException(status_code=409, detail="One of those books is not on sale yet. Please choose another.")
-        if len(bundle_books) != 3 or len({b["slug"] for b in bundle_books}) != 3:
-            raise HTTPException(status_code=400, detail="Please choose three different books.")
+        try:
+            bundle_price = get_bundle_price(bundle_books)
+        except ValueError as bundle_err:
+            raise HTTPException(status_code=400, detail=str(bundle_err))
         product_slug = ""
         product_title = "3-Book Bundle: " + " + ".join(b["title"] for b in bundle_books)
 
@@ -182,7 +185,7 @@ async def init_payment(body: PaymentInitRequest, request: Request, db=Depends(ge
             db, body.email, body.client_expiry, body.referral_code, currency=currency, tier=tier_requested
         )
         if bundle_books:
-            amount = float(settings.PREORDER_BUNDLE_3_PRICE_NAIRA)
+            amount = bundle_price
     base_price_before_discount = float(amount)
     friend_discount_applied = False
     valid_friend_emails = []
@@ -338,7 +341,7 @@ async def init_payment(body: PaymentInitRequest, request: Request, db=Depends(ge
                 "product_id": b["slug"],
                 "sku": b["sku"],
                 "name": b["title"],
-                "unit_price": round(amount / 3, 2),
+                "unit_price": round(amount * b["price_naira"] / sum(x["price_naira"] for x in bundle_books), 2),
             }
             for b in bundle_books
         ] or None,
