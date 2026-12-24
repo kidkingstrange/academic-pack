@@ -238,7 +238,6 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="flex items-center justify-between pt-2">
             <div>
               <span className="text-xl font-black text-[#d4af37]">₦5,000</span>
-              <span className="text-xs text-slate-400 line-through ml-2">₦20,000</span>
             </div>
             <Link
               href="/products/academic-comeback-package"

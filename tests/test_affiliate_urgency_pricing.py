@@ -3,10 +3,10 @@ Unit and integration tests for the 48-hour affiliate urgency and price jump syst
 
 Validates:
 1. Affiliate referrals within the 48-hour window receive the locked-in ₦5,000 rate.
-2. Affiliate referrals past the 48-hour window receive the full retail ₦20,000 rate.
-3. Existing affiliate leads registered > 48 hours ago receive the ₦20,000 rate.
+2. Affiliate referrals past the 48-hour window receive the full retail ₦10,000 rate.
+3. Existing affiliate leads registered > 48 hours ago receive the ₦10,000 rate.
 4. Direct / organic traffic continues receiving ₦2,000 (within 24h) and ₦5,000 (after 24h).
-5. Affiliate commission correctly computes on both ₦5,000 (₦3,000 at 60%) and ₦20,000 (₦12,000 at 60%).
+5. Affiliate commission correctly computes on both ₦5,000 (₦3,000 at 60%) and ₦10,000 (₦6,000 at 60%).
 """
 import pytest
 from datetime import datetime, timedelta, timezone
@@ -43,11 +43,11 @@ async def test_affiliate_referral_during_promo_gets_5000(test_db):
     )
 
     assert referred_by == aff_code
-    assert amount == settings.PACKAGE_PROMO_PRICE_NAIRA  # ₦5,000
+    assert amount == settings.PACKAGE_PRICE_NAIRA  # ₦10,000
 
 
 @pytest.mark.asyncio
-async def test_affiliate_referral_after_promo_date_gets_20000(test_db, monkeypatch):
+async def test_affiliate_referral_after_promo_date_gets_10000(test_db, monkeypatch):
     aff_code = "EXPIREDPROMO"
     await test_db.affiliates.insert_one({
         "code": aff_code,
@@ -77,7 +77,7 @@ async def test_affiliate_referral_after_promo_date_gets_20000(test_db, monkeypat
     )
 
     assert referred_by == aff_code
-    assert amount == settings.PACKAGE_REGULAR_PRICE_NAIRA  # ₦20,000
+    assert amount == settings.PACKAGE_PRICE_NAIRA  # ₦10,000
 
 
 @pytest.mark.asyncio
@@ -110,7 +110,7 @@ async def test_affiliate_existing_lead_during_promo_retains_5000(test_db):
     )
 
     assert referred_by == aff_code
-    assert amount == settings.PACKAGE_PROMO_PRICE_NAIRA  # ₦5,000
+    assert amount == settings.PACKAGE_PRICE_NAIRA  # ₦10,000
 
 
 @pytest.mark.asyncio
@@ -123,14 +123,14 @@ async def test_direct_traffic_during_promo_gets_5000(test_db):
         currency="NGN"
     )
     assert ref_direct is None
-    assert amount_direct == settings.PACKAGE_PROMO_PRICE_NAIRA  # ₦5,000
+    assert amount_direct == settings.PACKAGE_PRICE_NAIRA  # ₦10,000
 
 
 @pytest.mark.asyncio
 async def test_affiliate_commission_on_retail_price_jump(test_db, monkeypatch):
     """
-    Verifies that if a customer purchases at the ₦20,000 retail price after expiration,
-    the affiliate receives the proper 60% commission (₦12,000).
+    Verifies that if a customer purchases at the ₦10,000 retail price after expiration,
+    the affiliate receives the proper 60% commission (₦6,000).
     """
     monkeypatch.setattr("backend.services.email_service.send_email", AsyncMock(return_value=(True, None)))
     monkeypatch.setattr("backend.services.meta_capi.send_purchase_event", AsyncMock(return_value={"sent": True}))
@@ -149,11 +149,11 @@ async def test_affiliate_commission_on_retail_price_jump(test_db, monkeypatch):
     ref = "ACP-URGENCY-20K"
     await test_db.pending_payments.insert_one({
         "reference": ref,
-        "charge_id": "CHG_20000",
+        "charge_id": "CHG_10000",
         "email": "buyer20k@example.com",
         "name": "Late Buyer",
-        "base_price": 20000.0,
-        "amount": 20000.0,
+        "base_price": 10000.0,
+        "amount": 10000.0,
         "currency": "NGN",
         "payment_method": "card",
         "referred_by": aff_code,
@@ -166,9 +166,9 @@ async def test_affiliate_commission_on_retail_price_jump(test_db, monkeypatch):
         reference=ref,
         email="buyer20k@example.com",
         name="Late Buyer",
-        amount=20000.0,
-        charge_id="CHG_20000",
-        gateway_response={"status": "success", "amount": 2000000},
+        amount=10000.0,
+        charge_id="CHG_10000",
+        gateway_response={"status": "success", "amount": 1000000},
         completed_via="webhook",
         payment_method="card",
     )
@@ -176,4 +176,4 @@ async def test_affiliate_commission_on_retail_price_jump(test_db, monkeypatch):
     assert result["already_completed"] is False
     referral = await test_db.referrals.find_one({"reference": ref})
     assert referral is not None
-    assert referral["commission_amount"] == 12000.0  # 60% of ₦20,000
+    assert referral["commission_amount"] == 6000.0  # 60% of ₦10,000

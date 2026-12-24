@@ -18,6 +18,7 @@ from ..config import get_settings
 from ..utils.security import create_access_token
 from ..utils.canonical_products import build_order_items, resolve_payment_items
 from ..workers.email_scheduler import enqueue_sequence_for_subscriber, process_email_queue
+from .coupon_service import mark_coupon_used
 from .meta_capi import send_purchase_event
 
 settings = get_settings()
@@ -126,6 +127,8 @@ async def complete_payment(
         # Fallback if pending record is somehow missing
         if currency == "USD":
             resolved_base_price = float(settings.USD_PRICE)
+        elif 9000 <= amount_charged < 11500:
+            resolved_base_price = float(settings.PACKAGE_PRICE_NAIRA)
         elif amount_charged >= 4500:
             resolved_base_price = float(settings.PRODUCT_PRICE_LATE_NAIRA)
         else:
@@ -204,7 +207,11 @@ async def complete_payment(
     current_products = user.get("purchased_products", []) if user else []
     already_has_all = "all" in current_products
     
-    if product_slug:
+    bundle_slugs = (pending.get("product_slugs") if pending else None) or []
+    if bundle_slugs:
+        new_products = current_products if already_has_all else list(set(current_products + bundle_slugs))
+        user_tier = user.get("tier", "single_book") if user else "single_book"
+    elif product_slug:
         matched_prod = await db.products.find_one({
             "$or": [
                 {"slug": product_slug},
@@ -263,6 +270,7 @@ async def complete_payment(
 
     if claimed:
         await db.payments.update_one({"reference": reference}, {"$set": {"user_id": user_id}})
+        await mark_coupon_used(db, pending.get("coupon_code") if pending else None, reference)
         await db.leads.update_one(
             {"email": email},
             {"$set": {"converted": True, "conversion_date": now}},

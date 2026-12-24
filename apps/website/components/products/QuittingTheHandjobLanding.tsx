@@ -114,7 +114,7 @@ export default function QuittingTheHandjobLanding({ onOpenCheckout }: QuittingTh
     },
     {
       q: 'Why is it priced at only ₦5,000?',
-      a: 'The normal retail value of this book is ₦20,000. We intentionally priced this launch copy at ₦5,000 so that every young man, university student, and professional who needs this freedom can afford it today without financial hardship.'
+      a: 'We priced it at ₦5,000 so that every young man, university student, and professional who needs this freedom can afford it today without financial hardship.'
     },
     {
       q: 'What if I buy it and it doesn’t work for me?',

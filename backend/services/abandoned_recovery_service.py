@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from typing import Optional, Dict, Any
 
 from ..config import get_settings
+from ..utils.canonical_products import get_package_price
 from ..services.email_service import send_email, render_template
 
 settings = get_settings()
@@ -134,20 +135,6 @@ async def mark_transaction_recovered(
 
     query["status"] = {"$in": ["pending", "sequence_active", "daily_drip_active", "abandoned"]}
 
-    # Identify any active bonuses based on current sequence step before recovering
-    abandoned_tx = await db.abandoned_transactions.find_one(query)
-    earned_bonuses = []
-    if abandoned_tx:
-        step = abandoned_tx.get("sequence_step", 1)
-        if step <= 2:
-            earned_bonuses.append("The 3.0 to 4.5 GPA Active Retrieval Audio Cram Protocol")
-        if step <= 7:
-            earned_bonuses.append("72-Hour Semester Exam Survival Template + Emergency Worksheets")
-        if step <= 9:
-            earned_bonuses.append("Priority VIP WhatsApp Strategy Pass")
-        if step >= 10:
-            earned_bonuses.append("Emergency Comeback Flashcard Vault")
-
     res = await db.abandoned_transactions.update_many(
         query,
         {
@@ -155,17 +142,10 @@ async def mark_transaction_recovered(
                 "status": "recovered",
                 "recovered_at": now,
                 "recovered_reference": recovered_reference or reference,
-                "earned_bonuses": earned_bonuses,
                 "updated_at": now,
             }
         },
     )
-
-    if earned_bonuses and email:
-        await db.users.update_one(
-            {"email": email.strip().lower()},
-            {"$addToSet": {"earned_bonuses": {"$each": earned_bonuses}}},
-        )
 
     return res.modified_count
 
@@ -181,7 +161,7 @@ DAILY_TOPICS = [
         "subject": "How to study 3 hours and outperform 10-hour crammers, {name}",
         "subtitle": "The cognitive difference between active extraction and passive absorption.",
         "headline": "Why top students never study until 4:00 AM.",
-        "body": "<p>Have you ever noticed that the top student in your department often looks relaxed, plays sports, and sleeps early before exam days?</p><p>They aren't genetically superior. They use <strong>Spaced High-Yield Encoding</strong>. Rather than rereading 300-page textbooks, they use structured concept maps and self-testing matrices.</p><p>You can start using this exact framework tonight for less than the cost of a plate of food.</p>",
+        "body": "<p>Have you ever noticed that the top student in your department often looks relaxed, plays sports, and sleeps early before exam days?</p><p>They aren't genetically superior. They use <strong>Spaced High-Yield Encoding</strong>. Rather than rereading 300-page textbooks, they use structured concept maps and self-testing matrices.</p><p>You can start using this exact framework tonight.</p>",
     },
     {
         "subject": "The 10-minute cure for exam room blank-outs, {name}",
@@ -222,11 +202,22 @@ async def send_recovery_email_step(db, tx: dict, step: int) -> bool:
 
     currency_symbol = "$" if currency == "USD" else "₦"
     is_usd = currency == "USD"
-    starter_amount = float(settings.TIER_STARTER_PRICE_USD if is_usd else settings.TIER_STARTER_PRICE_NAIRA)
-    complete_amount = float(settings.TIER_COMPLETE_PRICE_USD if is_usd else settings.TIER_COMPLETE_PRICE_NAIRA)
+    # Quote the price the payment page will really charge
+    complete_amount = get_package_price(currency=currency)
+    order_title = "the Academic Comeback Package"
+    order = await db.pending_payments.find_one({"reference": reference}) or {}
+    if order.get("product_slug") or order.get("product_slugs"):
+        # Only the first two emails fit a single-book order. The rest sell the package.
+        if step > 2:
+            await db.abandoned_transactions.update_one(
+                {"reference": reference},
+                {"$set": {"status": "sequence_complete", "updated_at": datetime.now(timezone.utc)}},
+            )
+            return False
+        complete_amount = float(order.get("amount") or tx.get("amount") or complete_amount)
+        order_title = order.get("product_title") or "your book"
     vip_amount = float(settings.TIER_VIP_PRICE_USD if is_usd else settings.TIER_VIP_PRICE_NAIRA)
 
-    starter_url = f"{settings.APP_URL}/api/payments/recovery-redirect?ref={reference}&tier=starter"
     complete_url = f"{settings.APP_URL}/api/payments/recovery-redirect?ref={reference}&tier=complete"
     vip_url = f"{settings.APP_URL}/api/payments/recovery-redirect?ref={reference}&tier=vip"
     recovery_url = complete_url
@@ -235,10 +226,9 @@ async def send_recovery_email_step(db, tx: dict, step: int) -> bool:
     context = {
         "name": name,
         "amount": complete_amount,
-        "starter_amount": starter_amount,
+        "order_title": order_title,
         "complete_amount": complete_amount,
         "vip_amount": vip_amount,
-        "starter_url": starter_url,
         "complete_url": complete_url,
         "vip_url": vip_url,
         "currency": currency,
@@ -250,15 +240,15 @@ async def send_recovery_email_step(db, tx: dict, step: int) -> bool:
     }
 
     subjects = {
-        1: f"Did your payment get stuck, {name}? (+ 2-Hour Audio Cram Bonus)",
-        2: f"⏰ [Final 30 Mins] Your 2-Hour Audio Cram Bonus is expiring, {name}",
+        1: f"Did your payment get stuck, {name}?",
+        2: f"Your order is still open, {name}",
         3: f"Is this what's holding you back, {name}? (Honest question)",
         4: f"Tonight before you sleep, {name}...",
-        5: f"🎁 [New Day 2 Bonus Unlocked] 72-Hour Exam Survival Template, {name}",
+        5: f"What is inside the Academic Comeback Package, {name}",
         6: f"The brutal math of carrying over one course (Read this, {name})",
-        7: f"Midnight Deadline: Day 2 Bonus Vault is closing, {name}",
-        8: f"Releasing your cart reservation to the waitlist, {name}",
-        9: f"Final Notice: VIP Strategy Pass added for tonight only, {name}",
+        7: f"For the week before your exams, {name}",
+        8: f"Should I stop writing, {name}?",
+        9: f"Any question before you decide, {name}?",
     }
 
     if step <= 9:

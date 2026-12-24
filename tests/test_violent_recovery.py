@@ -25,17 +25,17 @@ settings = get_settings()
 
 @pytest.mark.asyncio
 async def test_main_sales_page_preserves_standard_price(test_db):
-    """Confirm that organic/direct checkouts without tier continue to use ₦5,000 base student price."""
+    """Confirm that organic/direct checkouts without tier continue to use the ₦10,000 package price."""
     email = "new_visitor@example.com"
     amount_ngn, _ = await compute_price_and_referral(test_db, email, currency="NGN", tier=None)
-    assert amount_ngn == float(settings.PRODUCT_PRICE_NAIRA)  # 5,000 NGN
+    assert amount_ngn == float(settings.PACKAGE_PRICE_NAIRA)  # 10,000 NGN
 
     amount_usd, _ = await compute_price_and_referral(test_db, email, currency="USD", tier=None)
     assert amount_usd == float(settings.PRODUCT_PRICE_USD)  # $15 USD
 
 @pytest.mark.asyncio
-async def test_affiliate_checkout_preserves_5000_naira(test_db):
-    """Confirm that visitors coming via affiliate links receive the exact ₦5,000 partner price."""
+async def test_affiliate_checkout_charges_package_price(test_db):
+    """Confirm that visitors coming via affiliate links receive the same ₦10,000 price."""
     from backend.schemas.schemas import PaymentInitRequest
     
     # Verify PaymentInitRequest does not force tier="complete"
@@ -49,16 +49,16 @@ async def test_affiliate_checkout_preserves_5000_naira(test_db):
         test_db, "aff_buyer@example.com", referral_code="PARTNER123", currency="NGN", tier=req.tier
     )
     assert ref_by == "PARTNER123"
-    assert amount_ngn == float(settings.PRODUCT_PRICE_LATE_NAIRA)  # Exactly ₦5,000 NGN!
+    assert amount_ngn == float(settings.PACKAGE_PRICE_NAIRA)  # ₦10,000
 @pytest.mark.asyncio
 async def test_recovery_tier_pricing(test_db):
-    """Confirm that recovery checkouts with explicit tiers resolve to ₦5,000 / ₦6,000 / ₦12,500."""
+    """Confirm that recovery checkouts with explicit tiers resolve to ₦5,000 / ₦10,000 / ₦12,500."""
     email = "abandoned_lead@example.com"
     starter, _ = await compute_price_and_referral(test_db, email, currency="NGN", tier="starter")
     assert starter == 5000.0
 
     complete, _ = await compute_price_and_referral(test_db, email, currency="NGN", tier="complete")
-    assert complete == 6000.0
+    assert complete == 10000.0
 
     vip, _ = await compute_price_and_referral(test_db, email, currency="NGN", tier="vip")
     assert vip == 12500.0
@@ -104,8 +104,8 @@ async def test_recovery_email_steps_render_and_send(test_db, monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_mark_transaction_recovered_halts_and_awards_bonuses(test_db):
-    """Test that paying immediately marks transaction recovered and attaches earned bonuses."""
+async def test_mark_transaction_recovered_halts_and_promises_no_bonuses(test_db):
+    """Test that paying immediately marks the transaction recovered, and records no bonus that has no file behind it."""
     email = "bonus_earner@example.com"
     ref = "ACP-TEST-BONUS-01"
 
@@ -138,11 +138,10 @@ async def test_mark_transaction_recovered_halts_and_awards_bonuses(test_db):
     # Verify abandoned status is now 'recovered'
     abandoned = await test_db.abandoned_transactions.find_one({"reference": ref})
     assert abandoned["status"] == "recovered"
-    assert "The 3.0 to 4.5 GPA Active Retrieval Audio Cram Protocol" in abandoned["earned_bonuses"]
+    assert not abandoned.get("earned_bonuses")
 
-    # Verify user received the bonus
     user = await test_db.users.find_one({"email": email})
-    assert "The 3.0 to 4.5 GPA Active Retrieval Audio Cram Protocol" in user["earned_bonuses"]
+    assert not user.get("earned_bonuses")
 
 
 @pytest.mark.asyncio

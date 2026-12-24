@@ -33,6 +33,8 @@ class PaymentInitRequest(BaseModel):
     is_recovery: Optional[bool] = False
     product_slug: Optional[str] = None  # e.g. "quitting-the-handjob"
     product_title: Optional[str] = None  # e.g. "Quitting The Handjob"
+    product_slugs: Optional[List[str]] = None  # exactly 3 different books, for the 3-book bundle
+    coupon_code: Optional[str] = None  # SCALEVIP or a single-use REV20-XXXXXX review code
 
 
 class PaymentInitResponse(BaseModel):

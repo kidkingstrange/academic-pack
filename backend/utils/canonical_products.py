@@ -174,6 +174,34 @@ def get_canonical_product(slug: Optional[str] = None, title: Optional[str] = Non
     return None
 
 
+# Ids the homepage catalogue has used for books that go by another slug here.
+CATALOGUE_ID_ALIASES: Dict[str, str] = {
+    "book1": "balance-academics-and-business",
+    "book2": "how-to-score-high-in-any-exam",
+    "book3": "result-oriented-learning",
+    "book4": "get-good-at-hard-things",
+    "book5": "30-day-study-tracker",
+    "book6": "focus-template",
+    "book7": "exam-survival-guide",
+    "how-to-turn-your-boss-into-your-biggest": "what-to-do-when-your-boss-is-angry-with-you",
+}
+
+# Books that have their own sales page; everything else sells from the homepage.
+STANDALONE_PAGE_SLUGS = {
+    "quitting-the-handjob",
+    "how-to-close-high-paying-clients-in-the-dms",
+    "how-to-do-your-ideas",
+    "what-to-do-after-a-breakup",
+    "what-to-do-when-your-boss-is-angry-with-you",
+}
+
+
+def get_deliverable_book(book_id: Optional[str]) -> Optional[Dict[str, Any]]:
+    """Return the book for a catalogue id or slug, or None if we have no file to deliver."""
+    clean = (book_id or "").strip().lower()
+    return get_canonical_product(slug=CATALOGUE_ID_ALIASES.get(clean, clean))
+
+
 def get_canonical_price(slug: Optional[str] = None, title: Optional[str] = None, currency: str = "NGN") -> float:
     """Return canonical authoritative price in NGN or USD, defaulting strictly to 5,000 NGN / 15.0 USD."""
     prod = get_canonical_product(slug=slug, title=title)
@@ -204,7 +232,7 @@ def parse_iso_datetime(dt_str: Optional[str]) -> Optional[datetime]:
 
 def is_academic_comeback_promo_active(now_dt: Optional[datetime] = None) -> bool:
     """
-    Returns True if the Academic Comeback Package promotional pricing (₦5,000)
+    Returns True if the Academic Comeback Package US promotional price ($15)
     is active. Ends strictly on 1st of January 2027 (or configured end date).
     """
     settings = get_settings()
@@ -221,13 +249,13 @@ def is_academic_comeback_promo_active(now_dt: Optional[datetime] = None) -> bool
 
 
 def get_package_price(currency: str = "NGN", now_dt: Optional[datetime] = None) -> float:
-    """Return authoritative Academic Comeback Package price (₦5,000 promo / ₦20,000 regular)."""
+    """Return the package price: ₦10,000 in naira; $15 until the US promo ends, then $40."""
     settings = get_settings()
-    is_usd = (currency or "").strip().upper() == "USD"
+    if (currency or "").strip().upper() != "USD":
+        return float(settings.PACKAGE_PRICE_NAIRA)
     if is_academic_comeback_promo_active(now_dt):
-        return float(getattr(settings, "PACKAGE_PROMO_PRICE_USD", 15.0) if is_usd else getattr(settings, "PACKAGE_PROMO_PRICE_NAIRA", 5000))
-    else:
-        return float(getattr(settings, "PACKAGE_REGULAR_PRICE_USD", 40.0) if is_usd else getattr(settings, "PACKAGE_REGULAR_PRICE_NAIRA", 20000))
+        return float(settings.PACKAGE_PROMO_PRICE_USD)
+    return float(settings.PACKAGE_REGULAR_PRICE_USD)
 
 
 def build_order_items(

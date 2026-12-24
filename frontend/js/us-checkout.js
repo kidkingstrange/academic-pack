@@ -1,39 +1,33 @@
 // Dedicated US Checkout & Urgency Script — Brand Theme Compatible
 (function() {
   const API_BASE = '/api';
-  const EXPIRY_KEY = 'us_ac_expiry';
   const PURCHASED_KEY = 'us_ac_purchased';
 
-  // ── 24-Hour Urgency Countdown Timer ──────────────────────────────────────────
-  function initCountdown() {
-    let expiry = localStorage.getItem(EXPIRY_KEY);
-    if (!expiry) {
-      expiry = Date.now() + 24 * 60 * 60 * 1000; // 24 hours from first visit
-      localStorage.setItem(EXPIRY_KEY, expiry);
-    } else {
-      expiry = Number(expiry);
-    }
+  // ── Countdown to the real end of the $15 price (same moment for everyone) ─────
+  const PROMO_END_MS = new Date('2027-01-01T00:00:00+01:00').getTime();
+  const currentPrice = () => (Date.now() < PROMO_END_MS ? '$15' : '$40');
 
-    const timerEl = document.getElementById('us-countdown') || document.getElementById('countdown');
+  function initCountdown() {
+    let timer = null;
     const update = () => {
-      const remaining = expiry - Date.now();
-      if (remaining <= 0) {
-        if (timerEl) timerEl.textContent = "00:00:00 (Price Expired)";
-        // Update price displays to late price $30
-        document.querySelectorAll('.us-price-current, .price-current').forEach(el => el.textContent = '$30');
-        document.querySelectorAll('.us-price-savings').forEach(el => el.textContent = '(Save $142)');
+      const left = PROMO_END_MS - Date.now();
+      if (left <= 0) {
+        clearInterval(timer);
+        document.querySelectorAll('.us-price-current, .price-current').forEach(el => { el.textContent = '$40'; });
+        document.querySelectorAll('.urgency-bar, .price-urgency-badge, .price-warning-notice, .showcase__pill-badge, .showcase__price-pill .old, .mid-cta__old, .mid-cta__arrow, .sticky-old, .value-table__row--total')
+          .forEach(el => { el.style.display = 'none'; });
         return;
       }
-
-      const hrs = String(Math.floor(remaining / 3600000)).padStart(2, '0');
-      const mins = String(Math.floor((remaining % 3600000) / 60000)).padStart(2, '0');
-      const secs = String(Math.floor((remaining % 60000) / 1000)).padStart(2, '0');
-
-      if (timerEl) timerEl.textContent = `${hrs}:${mins}:${secs}`;
+      const timerEl = document.getElementById('us-countdown');
+      if (!timerEl) return;
+      const pad = n => String(n).padStart(2, '0');
+      const sec = Math.floor(left / 1000);
+      const days = Math.floor(sec / 86400);
+      const clock = `${pad(Math.floor(sec % 86400 / 3600))}:${pad(Math.floor(sec % 3600 / 60))}:${pad(sec % 60)}`;
+      timerEl.textContent = days ? `${days} day${days === 1 ? '' : 's'} ${clock}` : clock;
     };
-
+    timer = setInterval(update, 1000);
     update();
-    setInterval(update, 1000);
   }
 
   // ── Modal State Control ──────────────────────────────────────────────────────
@@ -97,9 +91,6 @@
 
       try {
         const ref = new URLSearchParams(window.location.search).get('ref') || localStorage.getItem('ac_referral_code');
-        const clientExpiry = ref 
-          ? (localStorage.getItem('ac_aff_expiry') || localStorage.getItem(EXPIRY_KEY))
-          : localStorage.getItem(EXPIRY_KEY);
 
         const res = await fetch(`${API_BASE}/payments/initialize`, {
           method: 'POST',
@@ -107,7 +98,6 @@
           body: JSON.stringify({
             name: name,
             email: email,
-            client_expiry: clientExpiry ? Number(clientExpiry) : null,
             country: 'US',
             currency: 'USD',
             payment_method: 'card',
@@ -132,7 +122,7 @@
         }
         if (btn) {
           btn.disabled = false;
-          btn.innerHTML = 'Complete Instant Access — <span class="price-current">$15</span> <i class="bi bi-arrow-right"></i>';
+          btn.innerHTML = `Complete Instant Access — <span class="price-current">${currentPrice()}</span> <i class="bi bi-arrow-right"></i>`;
         }
       }
     });

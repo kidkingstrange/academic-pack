@@ -28,10 +28,10 @@ async def test_compute_price_and_referral_tiers(test_db):
 
     # Complete tier
     amount_complete_ngn, _ = await compute_price_and_referral(test_db, email, currency="NGN", tier="complete")
-    assert amount_complete_ngn == 6000.0
+    assert amount_complete_ngn == 10000.0  # same price as the sales page
 
     amount_complete_usd, _ = await compute_price_and_referral(test_db, email, currency="USD", tier="complete")
-    assert amount_complete_usd == 35.0
+    assert amount_complete_usd == 15.0
 
     # VIP tier
     amount_vip_ngn, _ = await compute_price_and_referral(test_db, email, currency="NGN", tier="vip")
@@ -42,10 +42,10 @@ async def test_compute_price_and_referral_tiers(test_db):
 
     # Default fallback (unspecified or unrecognized tier preserves standard sales page pricing)
     amount_default_ngn, _ = await compute_price_and_referral(test_db, email, currency="NGN", tier=None)
-    assert amount_default_ngn == float(settings.PRODUCT_PRICE_NAIRA)  # ₦5,000
+    assert amount_default_ngn == float(settings.PACKAGE_PRICE_NAIRA)  # ₦10,000
 
     amount_unknown_ngn, _ = await compute_price_and_referral(test_db, email, currency="NGN", tier="unknown")
-    assert amount_unknown_ngn == float(settings.PRODUCT_PRICE_NAIRA)  # ₦5,000
+    assert amount_unknown_ngn == float(settings.PACKAGE_PRICE_NAIRA)  # ₦10,000
 
 
 @pytest.mark.asyncio

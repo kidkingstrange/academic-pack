@@ -7,7 +7,7 @@ import hmac
 import hashlib
 import json
 from datetime import datetime, timezone, timedelta
-from unittest.mock import AsyncMock
+from unittest.mock import ANY, AsyncMock
 import pytest
 from bson import ObjectId
 
@@ -32,7 +32,7 @@ def reset_rate_limiter():
 async def test_scenario_1_regular_price_initialization(client, test_db, monkeypatch):
     """
     Organic visitor sees regular early-bird price:
-    NGN = ₦5,000 (PRODUCT_PRICE_NAIRA)
+    NGN = ₦10,000 (PRODUCT_PRICE_NAIRA)
     USD = $15 (PRODUCT_PRICE_USD)
     """
     mock_init = AsyncMock(return_value={
@@ -49,12 +49,12 @@ async def test_scenario_1_regular_price_initialization(client, test_db, monkeypa
     })
     assert res_ngn.status_code == 200
     data_ngn = res_ngn.json()
-    assert data_ngn["amount"] == 5000.0
+    assert data_ngn["amount"] == 10000.0
 
-    # Verify Paystack was called with exact 5000 naira
+    # Verify Paystack was called with exact 10000 naira
     mock_init.assert_called_with(
         email="regular.student@example.com",
-        amount_naira=5000.0,
+        amount_naira=10000.0,
         reference=data_ngn["reference"],
         callback_url=f"{settings.APP_URL}/api/payments/callback",
         metadata={
@@ -63,8 +63,12 @@ async def test_scenario_1_regular_price_initialization(client, test_db, monkeypa
             "currency": "NGN",
             "friend_discount_applied": False,
             "friend_emails": [],
-            "commission_base_price": 5000.0,
-            "amount_paid": 5000.0,
+            "commission_base_price": 10000.0,
+            "amount_paid": 10000.0,
+            "product_name": "The Academic Comeback Package",
+            "product_sku": "ACP-BUNDLE",
+            "product_title": "The Academic Comeback Package",
+            "items": ANY,
         },
         channels=["bank_transfer", "bank", "card", "ussd", "qr"],
         currency=None,
@@ -94,9 +98,8 @@ async def test_scenario_1_regular_price_initialization(client, test_db, monkeypa
 @pytest.mark.asyncio
 async def test_scenario_2_urgency_price_change_transition(client, test_db, monkeypatch):
     """
-    When the urgency countdown expires:
-    Organic NGN is ₦5,000 (PRODUCT_PRICE_LATE_NAIRA)
-    Organic USD jumps from $15 to $30 (PRODUCT_PRICE_LATE_USD)
+    An old countdown saved in the browser never changes the price.
+    Only the real deadline (1 January 2027) does.
     """
     mock_init = AsyncMock(return_value={
         "authorization_url": "https://checkout.paystack.com/auth-late",
@@ -114,7 +117,7 @@ async def test_scenario_2_urgency_price_change_transition(client, test_db, monke
         "client_expiry": past_timestamp_ms,
     })
     assert res_ngn.status_code == 200
-    assert res_ngn.json()["amount"] == 5000.0
+    assert res_ngn.json()["amount"] == 10000.0
 
     res_usd = await client.post("/api/payments/initialize", json={
         "name": "Expired US",
@@ -124,7 +127,7 @@ async def test_scenario_2_urgency_price_change_transition(client, test_db, monke
         "currency": "USD",
     })
     assert res_usd.status_code == 200
-    assert res_usd.json()["amount"] == 30.0
+    assert res_usd.json()["amount"] == 15.0
 
 
 # ── Scenario 3: A product with an active discount (viral referral) ──────────
@@ -133,7 +136,7 @@ async def test_scenario_3_active_discount_viral_referral(client, test_db, monkey
     """
     Viral referral discount of ₦1,000 applies when exactly 3 distinct,
     valid, unpurchased friends' emails are provided.
-    Base ₦5,000 - ₦1,000 = ₦4,000.
+    Base ₦10,000 - ₦1,000 = ₦9,000.
     Invalid friends (fewer than 3, duplicates, buyer's own email) are rejected.
     """
     mock_init = AsyncMock(return_value={
@@ -150,7 +153,7 @@ async def test_scenario_3_active_discount_viral_referral(client, test_db, monkey
         "friend_emails": ["friend1@example.com", "friend2@example.com", "friend3@example.com"]
     })
     assert res_valid.status_code == 200
-    assert res_valid.json()["amount"] == 4000.0
+    assert res_valid.json()["amount"] == 9000.0
 
     # Invalid: only 2 friends provided
     res_two = await client.post("/api/payments/initialize", json={
@@ -189,9 +192,8 @@ async def test_scenario_3_active_discount_viral_referral(client, test_db, monkey
 @pytest.mark.asyncio
 async def test_scenario_4_expired_promotional_offer_affiliate(client, test_db, monkeypatch):
     """
-    Affiliate 48-hour promotional window expires:
-    Active window: ₦5,000 / $30.
-    Expired window (> 48 hrs): jumps to full retail ₦20,000 / $100.
+    There is no private 48-hour window: a referred lead from 50 hours ago
+    pays the same price as everyone else until the real deadline.
     """
     mock_init = AsyncMock(return_value={
         "authorization_url": "https://checkout.paystack.com/auth-aff-exp",
@@ -222,7 +224,7 @@ async def test_scenario_4_expired_promotional_offer_affiliate(client, test_db, m
         "referral_code": "PROMO48",
     })
     assert res_exp.status_code == 200
-    assert res_exp.json()["amount"] == 20000.0
+    assert res_exp.json()["amount"] == 10000.0
 
 
 # ── Scenario 5: Customer using an affiliate or referral link ────────────────
@@ -230,7 +232,7 @@ async def test_scenario_4_expired_promotional_offer_affiliate(client, test_db, m
 async def test_scenario_5_affiliate_referral_link_commission_split(client, test_db, monkeypatch):
     """
     Active affiliate referral link:
-    Price is ₦5,000.
+    Price is ₦10,000.
     Affiliate subaccount code is attached.
     Commission is computed as 60% of base price (₦3,000).
     """
@@ -255,14 +257,14 @@ async def test_scenario_5_affiliate_referral_link_commission_split(client, test_
         "referral_code": "ACTIVE60",
     })
     assert res.status_code == 200
-    assert res.json()["amount"] == 5000.0
+    assert res.json()["amount"] == 10000.0
 
     # Check pending_payments record
     pending = await test_db.pending_payments.find_one({"reference": res.json()["reference"]})
     assert pending["referred_by"] == "ACTIVE60"
     assert pending["split_applied"] is True
-    assert pending["commission_base_price"] == 5000.0
-    assert pending["affiliate_commission_override"] == 3000.0
+    assert pending["commission_base_price"] == 10000.0
+    assert pending["affiliate_commission_override"] == 6000.0
 
 
 # ── Scenario 6: Customer accessing a product from different pages ───────────
@@ -272,7 +274,7 @@ async def test_scenario_6_multi_page_entry_points_pricing(client, test_db, monke
     Multi-page pricing inventory audit:
     - Homepage single book pre-order: strictly ₦5,000
     - Homepage 3-book bundle pre-order: strictly ₦12,000
-    - Academic Comeback Package: ₦5,000
+    - Academic Comeback Package: ₦10,000
     - US landing page: $15
     - Sales offer checkout (Business Consultation): ₦100,000
     """
@@ -299,7 +301,7 @@ async def test_scenario_6_multi_page_entry_points_pricing(client, test_db, monke
     res_bundle = await client.post("/api/payments/preorder/initialize", json={
         "name": "Bundle Buyer",
         "email": "bundle@example.com",
-        "book_id": "bundle_3_b1_b2_b3",
+        "book_id": "bundle_3_book1_book2_book3",
         "book_title": "3-Book Masterclass Bundle",
     })
     assert res_bundle.status_code == 200
@@ -311,7 +313,7 @@ async def test_scenario_6_multi_page_entry_points_pricing(client, test_db, monke
         "email": "main.funnel@example.com",
     })
     assert res_main.status_code == 200
-    assert res_main.json()["amount"] == 5000.0
+    assert res_main.json()["amount"] == 10000.0
 
     # 4. US Landing Page
     res_us = await client.post("/api/payments/initialize", json={
@@ -368,8 +370,8 @@ async def test_scenario_7_stale_cached_checkout_session(client, test_db, monkeyp
         "client_expiry": stale_timestamp,
     })
     assert res.status_code == 200
-    # Price is updated to late price ₦5,000, not stale ₦2,000
-    assert res.json()["amount"] == 5000.0
+    # Price is updated to ₦10,000, not stale ₦2,000
+    assert res.json()["amount"] == 10000.0
 
 
 # ── Scenario 8: Customer attempting to tamper with the amount in browser ────
@@ -402,7 +404,7 @@ async def test_scenario_8_client_side_amount_tampering_prevented(client, test_db
     res_b3 = await client.post("/api/payments/preorder/initialize", json={
         "name": "Hacker Bundle",
         "email": "hacker2@example.com",
-        "book_id": "bundle_3_b1_b2_b3",
+        "book_id": "bundle_3_book1_book2_book3",
         "book_title": "3-Book Bundle",
         "amount": 100.0,
     })

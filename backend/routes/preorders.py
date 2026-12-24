@@ -13,6 +13,7 @@ from ..config import get_settings
 from ..services.paystack import initialize_transaction, verify_transaction
 from ..services.payment_completion import is_valid_paid_amount
 from ..middleware.auth import require_admin
+from ..utils.canonical_products import get_deliverable_book
 from ..utils.rate_limit import limiter, get_real_client_ip
 
 router = APIRouter(prefix="/api", tags=["preorders"])
@@ -50,6 +51,13 @@ async def init_preorder_payment(body: PreorderInitRequest, request: Request, db=
     reference = f"ACP-PRE-{uuid.uuid4().hex[:12].upper()}"
     now = datetime.now(timezone.utc)
     email_clean = body.email.lower().strip()
+
+    # Never take money for a book we have no file for.
+    book_id = str(body.book_id or "")
+    wanted = book_id.split("_")[2:] if book_id.startswith("bundle_3") else [book_id]
+    if not wanted or any(get_deliverable_book(b) is None for b in wanted):
+        raise HTTPException(status_code=409, detail="This book is not on sale yet. Please choose another.")
+
     # Authoritative server-side pricing: enforce single book (₦5,000) or bundle (₦12,000)
     if body.book_id and str(body.book_id).startswith("bundle_3"):
         expected_amount = float(settings.PREORDER_BUNDLE_3_PRICE_NAIRA)

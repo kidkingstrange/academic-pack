@@ -93,7 +93,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
     <!-- Mobile Action Items -->
     <div class="global-header-mobile-actions">
       <a href="/academic-comeback-package" class="global-nav__mobile-flagship">
-        <i class="bi bi-mortarboard-fill"></i> Flagship (₦5,000)
+        <i class="bi bi-mortarboard-fill"></i> Flagship (<span data-pack-price>₦10,000</span>)
       </a>
       <button class="global-nav__toggle" onclick="openGlobalDrawer()" aria-label="Open Navigation Menu">
         <i class="bi bi-list"></i>
@@ -116,14 +116,14 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
         <i class="bi bi-check-circle-fill"></i>
       </div>
       <div>
-        <strong style="font-size:1.15rem;">Payment Confirmed! Complete These 2 Action Steps:</strong>
-        <span style="color:var(--gray-l); font-size:0.88rem;">Your package access is fully unlocked below. Follow this quick roadmap for maximum results:</span>
+        <strong style="font-size:1.15rem;">Payment confirmed. Your books are below.</strong>
+        <span style="color:var(--gray-l); font-size:0.88rem;">Download them now, or come back any time with the link in your email.</span>
       </div>
     </div>
     
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; width:100%; margin-top:4px;">
-      <div style="background:#ffffff; border:1px solid #e3dfea; border-radius:0; padding:16px; box-shadow:none;">
-        <div style="color:var(--gold); font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">Step 1: study first</div>
+      <div id="quick-start-step" style="background:#ffffff; border:1px solid #e3dfea; border-radius:0; padding:16px; box-shadow:none;">
+        <div style="color:var(--gold); font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">Start here</div>
         <div style="color:#1a1325; font-size:0.9rem; font-weight:700; margin-bottom:4px;">Download <em>Get Good at Hard Things</em></div>
         <p style="color:#564d66; font-size:0.82rem; line-height:1.5; margin:0;">
           Read the <strong>20-Minute Quick-Start Guide (Page 4)</strong> before opening any other file to install your active retrieval study system tonight.
@@ -132,10 +132,10 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
 
       <div style="background:#ffffff; border:1px solid #e3dfea; border-radius:0; padding:16px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:none;">
         <div>
-          <div style="color:#16a34a; font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">Step 2: get 150% cash back</div>
-          <div style="color:#1a1325; font-size:0.9rem; font-weight:700; margin-bottom:4px;">Earn ₦3,000 Per Referral</div>
+          <div style="color:#16a34a; font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">Share and earn</div>
+          <div style="color:#1a1325; font-size:0.9rem; font-weight:700; margin-bottom:4px;">Earn ₦6,000 Per Referral</div>
           <p style="color:#564d66; font-size:0.82rem; line-height:1.5; margin:0 0 10px;">
-            As a student owner, your Ambassador link is active. Share with 1 friend to pocket ₦3,000 instant direct bank payout.
+            As a student owner, your Ambassador link is active. Share with 1 friend to pocket ₦6,000 instant direct bank payout.
           </p>
         </div>
         <a href="/affiliate/dashboard" style="display:inline-flex; align-items:center; justify-content:center; gap:6px; background:#4b1d95; color:#ffffff; font-size:0.8rem; font-weight:600; padding:8px 16px; border:1px solid #4b1d95; border-radius:6px; text-decoration:none; transition:all 0.2s;">
@@ -143,6 +143,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
         </a>
       </div>
     </div>
+    <p style="margin:0; color:#564d66; font-size:0.9rem;">Want another book? Use the code <strong style="display:inline; color:#1a1325;">SCALEVIP</strong> with this same email address for 20% off.</p>
   </div>
   <div class="lib-grid" id="products-grid">
     <!-- Injected via JS -->
@@ -271,6 +272,11 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
         document.querySelector('main.container').insertBefore(vipBanner, document.getElementById('products-grid'));
       }
 
+      // The quick-start step is about one book, so show it only to people who own it
+      if (!data.products.some(p => !p.locked && p.title.startsWith('Get Good at Hard Things'))) {
+        document.getElementById('quick-start-step')?.remove();
+      }
+
       const grid = document.getElementById('products-grid');
       grid.innerHTML = data.products.map(p => `
         <article class="lib-card${p.locked ? ' lib-card--locked' : ''}">
@@ -391,9 +397,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
     <div class="drawer-flagship-title">Academic Comeback Package</div>
     <div class="drawer-flagship-desc">7-Part complete study, memory &amp; CGPA turnaround system for Nigerian students.</div>
     <div class="drawer-flagship-price">
-      <span class="drawer-flagship-old">₦20,000</span>
-      <span class="drawer-flagship-new">₦5,000</span>
-      <span class="drawer-flagship-discount">SAVE 75%</span>
+      <span class="drawer-flagship-new" data-pack-price>₦10,000</span>
     </div>
     <a href="/academic-comeback-package" class="drawer-flagship-btn" onclick="closeGlobalDrawer()">
       Claim Flagship Package &rarr;
@@ -407,7 +411,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
       <i class="bi bi-house-door-fill"></i> <span>Home (All Products)</span>
     </a>
     <a href="/academic-comeback-package" class="drawer-nav-item drawer-nav-item--highlight" onclick="closeGlobalDrawer()">
-      <i class="bi bi-mortarboard-fill"></i> <span>Academic Comeback Package (₦5,000)</span>
+      <i class="bi bi-mortarboard-fill"></i> <span>Academic Comeback Package (<span data-pack-price>₦10,000</span>)</span>
     </a>
     <a href="/#masterclasses" class="drawer-nav-item" onclick="closeGlobalDrawer()">
       <i class="bi bi-collection-play-fill"></i> <span>Masterclasses</span>
@@ -426,7 +430,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
       <i class="bi bi-gift-fill" style="color:var(--gold,#f59e0b);"></i> <span>Become an Affiliate (Earn 60%)</span>
     </a>
     <a href="/affiliate/dashboard" class="drawer-nav-item" onclick="closeGlobalDrawer()">
-      <i class="bi bi-wallet2" style="color:#4ade80;"></i> <span>Ambassador Program (Earn ₦3,000)</span>
+      <i class="bi bi-wallet2" style="color:#4ade80;"></i> <span>Ambassador Program (Earn ₦6,000)</span>
     </a>
     <a href="javascript:void(0)" onclick="openSupportModalFromDrawer()" class="drawer-nav-item">
       <i class="bi bi-headset"></i> <span>Order Lookup &amp; Support</span>
@@ -434,7 +438,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
   </div>
 
   <div class="drawer-footer">
-    ⭐ 4.9/5 Rating · 4,200+ Readers · Paystack Secured<br>© 2026 Scale Group
+    Payments secured by Paystack<br>© 2026 Scale Group
   </div>
 </aside>
 

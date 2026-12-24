@@ -29,7 +29,10 @@ from ..utils.canonical_products import (
     get_package_price,
     build_order_items,
     resolve_payment_items,
+    get_deliverable_book,
+    STANDALONE_PAGE_SLUGS,
 )
+from ..services.coupon_service import resolve_coupon_percent
 from ..database import get_db
 from ..config import get_settings
 from ..utils.rate_limit import limiter, get_real_client_ip
@@ -67,8 +70,8 @@ async def compute_price_and_referral(
         return amount, referred_by
 
     # ── The Academic Comeback Package (Flagship Bundle) ────────────────
-    # Promotional price ₦5,000 (USD $15.0) active through 1st of January 2027.
-    # Regular price ₦20,000 (USD $40.0) automatically applies thereafter.
+    # ₦10,000 in naira. USD is $15 until 1 January 2027, then $40.
+    # Regular price ₦10,000 (USD $40.0) automatically applies thereafter.
     amount = get_package_price(currency=currency, now_dt=now)
     return amount, referred_by
 
@@ -83,6 +86,26 @@ async def init_payment(body: PaymentInitRequest, request: Request, db=Depends(ge
     product_slug = (getattr(body, "product_slug", None) or "").strip().lower()
     product_title = (getattr(body, "product_title", None) or "").strip()
     product_doc = None
+    if product_slug in ("academic-comeback-package", "academic-comeback", "acp"):
+        product_slug = ""  # the package is the default order below
+    listed_book = get_deliverable_book(product_slug)
+    if listed_book:
+        # The homepage lists some books under a short id such as "book1"
+        product_slug = listed_book["slug"]
+        product_title = product_title or listed_book["title"]
+
+    # ── 3-book bundle: only books we can deliver, each different ──────
+    bundle_books = []
+    if body.product_slugs:
+        if (body.currency or "NGN").strip().upper() == "USD":
+            raise HTTPException(status_code=400, detail="The 3-book bundle is only sold in naira.")
+        bundle_books = [get_deliverable_book(s) for s in body.product_slugs]
+        if any(b is None for b in bundle_books):
+            raise HTTPException(status_code=409, detail="One of those books is not on sale yet. Please choose another.")
+        if len(bundle_books) != 3 or len({b["slug"] for b in bundle_books}) != 3:
+            raise HTTPException(status_code=400, detail="Please choose three different books.")
+        product_slug = ""
+        product_title = "3-Book Bundle: " + " + ".join(b["title"] for b in bundle_books)
 
     if product_slug:
         canonical_prod = get_canonical_product(slug=product_slug, title=product_title)
@@ -92,6 +115,8 @@ async def init_payment(body: PaymentInitRequest, request: Request, db=Depends(ge
                 {"title": {"$regex": f"^{re.escape(product_slug)}$", "$options": "i"}},
             ]
         })
+        if not canonical_prod and not product_doc:
+            raise HTTPException(status_code=409, detail="This book is not on sale yet. Please choose another.")
         prefix_map = {
             "quitting-the-handjob": "QTH",
             "how-to-close-high-paying-clients-in-the-dms": "DMS",
@@ -109,6 +134,8 @@ async def init_payment(body: PaymentInitRequest, request: Request, db=Depends(ge
             product_title = product_doc.get("title")
         elif not product_title and canonical_prod:
             product_title = canonical_prod.get("title")
+    elif bundle_books:
+        reference = f"ACP-SET3-{uuid.uuid4().hex[:12].upper()}"
     else:
         reference = f"ACP-{uuid.uuid4().hex[:12].upper()}"
         product_title = "The Academic Comeback Package"
@@ -154,6 +181,8 @@ async def init_payment(body: PaymentInitRequest, request: Request, db=Depends(ge
         amount, referred_by = await compute_price_and_referral(
             db, body.email, body.client_expiry, body.referral_code, currency=currency, tier=tier_requested
         )
+        if bundle_books:
+            amount = float(settings.PREORDER_BUNDLE_3_PRICE_NAIRA)
     base_price_before_discount = float(amount)
     friend_discount_applied = False
     valid_friend_emails = []
@@ -230,6 +259,17 @@ async def init_payment(body: PaymentInitRequest, request: Request, db=Depends(ge
             # Never allow price to drop below ₦4,000 under any circumstances.
             amount = max(4000.0, base_price_before_discount - discount_naira)
 
+    # ── Discount code (SCALEVIP or a review code) ─────────────────────
+    coupon_code = (body.coupon_code or "").strip().upper() or None
+    if coupon_code:
+        if friend_discount_applied:
+            raise HTTPException(status_code=400, detail="Please use either a discount code or the friends discount, not both.")
+        try:
+            coupon_percent = await resolve_coupon_percent(db, coupon_code, email_clean)
+        except ValueError as coupon_err:
+            raise HTTPException(status_code=400, detail=str(coupon_err))
+        amount = round(base_price_before_discount * (100 - coupon_percent) / 100.0, 2)
+
     # ── Instant affiliate split & Commission Override ──────────────────
     subaccount_code = None
     affiliate_commission_override = None
@@ -249,7 +289,7 @@ async def init_payment(body: PaymentInitRequest, request: Request, db=Depends(ge
     # Splits settle to an NGN bank account — not meaningful for a USD charge.
     split_applied = bool(subaccount_code) and currency != "USD"
     if split_applied:
-        if friend_discount_applied and affiliate_commission_override is not None:
+        if (friend_discount_applied or coupon_code) and affiliate_commission_override is not None:
             # Paystack routes transaction_charge (kobo) to MAIN account, remainder to subaccount.
             # We want affiliate subaccount to receive their full affiliate_commission_override (₦3,000).
             # Seller keeps: amount - affiliate_commission_override (e.g. 4,000 - 3,000 = 1,000).
@@ -293,7 +333,21 @@ async def init_payment(body: PaymentInitRequest, request: Request, db=Depends(ge
         tier=tier,
         unit_price=amount,
         quantity=1,
+        items=[
+            {
+                "product_id": b["slug"],
+                "sku": b["sku"],
+                "name": b["title"],
+                "unit_price": round(amount / 3, 2),
+            }
+            for b in bundle_books
+        ] or None,
     )
+    if bundle_books:
+        # Order lines carry the split price; the order itself is one bundle.
+        order_items[-1]["unit_price"] = order_items[-1]["total_price"] = round(
+            amount - sum(i["total_price"] for i in order_items[:-1]), 2
+        )
     primary_product_name = order_items[0]["name"] if order_items else (product_title or "The Academic Comeback Package")
     primary_product_sku = order_items[0]["product_sku"] if order_items else "ACP-BUNDLE"
 
@@ -377,6 +431,8 @@ async def init_payment(body: PaymentInitRequest, request: Request, db=Depends(ge
             "email":                      body.email.lower(),
             "name":                       body.name,
             "product_slug":               product_slug or None,
+            "product_slugs":              [b["slug"] for b in bundle_books] or None,
+            "coupon_code":                coupon_code,
             "product_title":              product_title or None,
             "book_title":                 product_title or None,
             "product_name":               primary_product_name,
@@ -542,7 +598,12 @@ async def payment_callback(
 
     ref = trxref or reference
     pending = await db.pending_payments.find_one({"reference": ref}) if ref else None
-    error_base = f"/{pending.get('product_slug')}" if (pending and pending.get("product_slug")) else "/academic-comeback-package"
+    if pending and pending.get("product_slug") in STANDALONE_PAGE_SLUGS:
+        error_base = f"/{pending['product_slug']}"
+    elif pending and (pending.get("product_slug") or pending.get("product_slugs")):
+        error_base = "/"
+    else:
+        error_base = "/academic-comeback-package"
 
     if not ref:
         return RedirectResponse(f"{error_base}?error=missing_reference")
@@ -931,7 +992,18 @@ async def recovery_redirect(
     elif tier_selected == "vip":
         amount = float(settings.TIER_VIP_PRICE_USD if is_usd else settings.TIER_VIP_PRICE_NAIRA)
     else:
-        amount = float(settings.TIER_COMPLETE_PRICE_USD if is_usd else settings.TIER_COMPLETE_PRICE_NAIRA)
+        amount = get_package_price(currency=currency)
+
+    # Send people back to the order they left, not to a different product.
+    original = await db.pending_payments.find_one({"reference": ref}) or {}
+    order_fields = {}
+    if original.get("product_slug") or original.get("product_slugs"):
+        amount = float(original.get("amount") or amount)
+        order_fields = {
+            k: original.get(k)
+            for k in ("product_slug", "product_slugs", "product_title", "book_title",
+                      "product_name", "product_sku", "items", "coupon_code")
+        }
 
     tier = tier_selected
     payment_method = tx.get("payment_method") or "pay_with_bank"
@@ -977,6 +1049,7 @@ async def recovery_redirect(
                 "split_applied": False,
                 "original_reference": ref,
                 "tier": tier,
+                **order_fields,
             }},
             upsert=True,
         )

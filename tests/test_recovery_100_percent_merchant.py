@@ -75,9 +75,9 @@ async def test_recovery_redirect_bypasses_affiliate_and_split(client, test_db, m
         reference=pending["reference"],
         email=email,
         name="Recovered Student",
-        amount=5000.0,
+        amount=10000.0,
         charge_id="acc_rec_123",
-        gateway_response={"status": "success", "amount": 500000},
+        gateway_response={"status": "success", "amount": 1000000},
         completed_via="webhook",
         payment_method="bank_transfer",
     )
@@ -99,7 +99,7 @@ async def test_recovery_redirect_bypasses_affiliate_and_split(client, test_db, m
     # Verify payment recorded as recovery and 100% merchant
     payment = await test_db.payments.find_one({"reference": pending["reference"]})
     assert payment["is_recovery"] is True
-    assert payment["amount"] == 6000.0
+    assert payment["amount"] == 10000.0
 
 
 @pytest.mark.asyncio

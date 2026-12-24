@@ -71,7 +71,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
   <div class="wrap library__copy">
     <h1 class="display library__title">Books that take you to the next level.</h1>
     <div class="library__aside">
-      <p>Thirty-three practical books on studying, selling, work and money. Download instantly, keep them for life.</p>
+      <p>Twelve practical books on studying, selling, work and the things that hold you back. Download instantly, keep them for life.</p>
       <a href="#masterclasses" class="btn btn--foil">Browse the collection</a>
     </div>
   </div>
@@ -95,7 +95,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
     <div class="flagship__stage">
       <div class="boxset" data-boxset aria-hidden="true"></div>
       <div class="flagship__buy">
-        <p class="price">₦5,000</p>
+        <p class="price" data-pack-price>₦10,000</p>
         <p>One payment for all seven. Yours for life.</p>
         <a href="/academic-comeback-package" class="btn btn--primary">Get the set</a>
         <a href="/academic-comeback-package#testimonials" class="textlink">Read student reviews</a>
@@ -109,9 +109,9 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
   <div class="wrap">
     <h2 class="goals__lead">I want</h2>
     <a class="goal" href="#masterclasses" onclick="filterCategory('education')"><span>better grades</span><small>Active recall, exam technique and a calmer semester</small></a>
-    <a class="goal" href="#masterclasses" onclick="filterCategory('career')"><span>the promotion</span><small>Get seen by the people who decide, then ask well</small></a>
-    <a class="goal" href="#masterclasses" onclick="filterCategory('sales')"><span>better clients</span><small>Close in the DMs and sell to the whole world</small></a>
-    <a class="goal" href="#masterclasses" onclick="filterCategory('mindset')"><span>a quieter mind</span><small>Stress, boundaries, heartbreak and hard decisions</small></a>
+    <a class="goal" href="#masterclasses" onclick="filterCategory('career')"><span>peace at work</span><small>Calm an angry boss and win back trust</small></a>
+    <a class="goal" href="#masterclasses" onclick="filterCategory('sales')"><span>better clients</span><small>Close high-paying clients in the DMs</small></a>
+    <a class="goal" href="#masterclasses" onclick="filterCategory('mindset')"><span>a quieter mind</span><small>Heartbreak, and habits you want to quit</small></a>
   </div>
 </section>
 
@@ -131,10 +131,9 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
 
     <div class="filter-tabs">
       <button class="filter-tab active" data-category="all" onclick="filterCategory('all', this)">All books</button>
-      <button class="filter-tab" data-category="sales" onclick="filterCategory('sales', this)">Sales and marketing</button>
-      <button class="filter-tab" data-category="business" onclick="filterCategory('business', this)">Business and wealth</button>
+      <button class="filter-tab" data-category="sales" onclick="filterCategory('sales', this)">Sales</button>
       <button class="filter-tab" data-category="career" onclick="filterCategory('career', this)">Career</button>
-      <button class="filter-tab" data-category="mindset" onclick="filterCategory('mindset', this)">Mindset and health</button>
+      <button class="filter-tab" data-category="mindset" onclick="filterCategory('mindset', this)">Mindset</button>
       <button class="filter-tab" data-category="education" onclick="filterCategory('education', this)">Education</button>
     </div>
 
@@ -230,9 +229,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
     <div class="drawer-flagship-title">Academic Comeback Package</div>
     <div class="drawer-flagship-desc">7-Part complete study, memory &amp; CGPA turnaround system for Nigerian students.</div>
     <div class="drawer-flagship-price">
-      <span class="drawer-flagship-old">₦20,000</span>
-      <span class="drawer-flagship-new">₦5,000</span>
-      <span class="drawer-flagship-discount">SAVE 75%</span>
+      <span class="drawer-flagship-new" data-pack-price>₦10,000</span>
     </div>
     <a href="/academic-comeback-package" class="drawer-flagship-btn" onclick="closeGlobalDrawer()">
       Claim Flagship Package &rarr;
@@ -246,7 +243,7 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
       <i class="bi bi-house-door-fill"></i> <span>Home (All Products)</span>
     </a>
     <a href="/academic-comeback-package" class="drawer-nav-item drawer-nav-item--highlight" onclick="closeGlobalDrawer()">
-      <i class="bi bi-mortarboard-fill"></i> <span>Academic Comeback Package (₦5,000)</span>
+      <i class="bi bi-mortarboard-fill"></i> <span>Academic Comeback Package (<span data-pack-price>₦10,000</span>)</span>
     </a>
     <a href="#masterclasses" class="drawer-nav-item" onclick="closeGlobalDrawer()">
       <i class="bi bi-collection-play-fill"></i> <span>Tactical Masterclasses</span>
@@ -287,7 +284,6 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
       <div>
         <span id="details-book-category" class="details__meta"></span>
         <h2 id="details-book-title"></h2>
-        <p class="details__meta" id="details-rating-line"><span id="details-book-rating"></span> out of 5 <span id="details-book-reviews"></span></p>
       </div>
     </div>
 
@@ -375,6 +371,11 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
             <span>Debit card</span>
           </label>
         </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="preorder-coupon">Discount code (optional)</label>
+        <input type="text" id="preorder-coupon" class="form-input" maxlength="40" autocomplete="off" autocapitalize="characters" placeholder="e.g. SCALEVIP">
       </div>
 
       <div id="preorder-error" class="status-msg status-msg--error"></div>
@@ -521,10 +522,10 @@ src="https://www.facebook.com/tr?id=1033231049261122&ev=PageView&noscript=1"
     <!-- Viral Milestone Referral Card (SparkLoop Model) -->
     <div style="background: var(--surface-container-low); border: 1px solid var(--border-hairline); border-radius: 0; padding: 20px; text-align: left; margin-bottom: 20px;">
       <div style="display: flex; gap: 8px; align-items: center; font-weight: 600; color: var(--text-primary); font-size: 0.92rem; margin-bottom: 8px;">
-        <i class="bi bi-gift-fill" style="font-size: 1.1rem;"></i> WANT TO UNLOCK A FREE EXECUTION PLAYBOOK?
+        <i class="bi bi-gift-fill" style="font-size: 1.1rem;"></i> KNOW SOMEONE WHO SELLS IN THE DMS?
       </div>
       <p style="font-size: 0.83rem; color: #564d66; margin-bottom: 14px; line-height: 1.4;">
-        Share your personal invite link below with 2 friends. When they claim their free cheat sheet, you instantly unlock <strong>The Naira Ads Setup Guide</strong> for free!
+        Send them your link so they can get the free cheat sheet too.
       </p>
 
       <div style="display: flex; gap: 8px; margin-bottom: 12px;">

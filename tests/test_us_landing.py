@@ -31,7 +31,7 @@ async def test_us_aliases_redirect_to_us(client):
 async def test_nigerian_landing_remains_intact(client):
     res = await client.get("/")
     assert res.status_code == 200
-    assert "SCALE GROUP" in res.text
+    assert "Scale Group" in res.text
     assert "Digital Masterclasses" in res.text
 
 

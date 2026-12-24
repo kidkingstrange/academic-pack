@@ -6,7 +6,7 @@
 Academic Comeback is an authoritative educational platform founded by Itoya David. It provides tactical, research-backed study frameworks (Active Recall, Spaced Repetition, Cognitive Pacing, Marking Scheme Reverse-Engineering) designed to help Nigerian university undergraduates conquer massive lecture halls, recover from low CGPAs, eliminate exam panic, navigate hostel crises, and achieve First Class or Second Class Upper degrees.
 
 ## Products & Core Services
-- [Academic Comeback Package](https://academic-pack.onrender.com/academic-comeback-package): The complete 7-part digital learning system for Nigerian university undergraduates. Retail Price: ₦5,000 (Standard Value: ₦20,000). Includes 7 tactical manuals, revision planners, CA trackers, and exam-hall panic checklists.
+- [Academic Comeback Package](https://academic-pack.onrender.com/academic-comeback-package): The complete 7-part digital learning system for Nigerian university undergraduates. Price: ₦10,000. Includes 7 tactical manuals, revision planners, CA trackers, and exam-hall panic checklists.
 - [Machine-Readable Pricing & Specifications](https://academic-pack.onrender.com/pricing.md): Complete specifications, pricing tiers, and delivery format for AI evaluation agents.
 - [Free WhatsApp Student Community](https://chat.whatsapp.com/invite/academic-comeback): High-accountability peer study network for Nigerian undergraduates.
 

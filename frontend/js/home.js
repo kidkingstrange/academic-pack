@@ -3,14 +3,24 @@
  */
 const API_BASE = '/api';
 
-const BOOKS = [
+// Books with a finished file in the library. Only these can be shown or sold.
+// To put another book on sale: add its PDF and its entry in
+// backend/utils/canonical_products.py, then add its id here.
+const READY_BOOKS = new Set([
+  'how-to-close-high-paying-clients-in-the-dms',
+  'how-to-do-your-ideas',
+  'how-to-turn-your-boss-into-your-biggest',
+  'what-to-do-after-a-breakup',
+  'quitting-the-handjob',
+  'book1', 'book2', 'book3', 'book4', 'book5', 'book6', 'book7',
+]);
+
+const ALL_BOOKS = [
   {
     id: "quitting-the-handjob",
     title: "Quitting The Handjob: How to Stop Masturbation and Pornography Addiction Forever",
     cover: "/book-covers/quitting-the-handjob.webp",
     category: "Mindset & Health",
-    rating: 5.0,
-    reviews: 0,
     salesPage: "/quitting-the-handjob",
     description: "The definitive neuroscience-grounded blueprint to break free from compulsive masturbation, heal dopamine receptors, eliminate brain fog, and reclaim masculine energy and self-command.",
     painPoints: [
@@ -32,8 +42,6 @@ const BOOKS = [
     title: "How to Close High-Paying Clients in the DMs",
     cover: "/assets/covers/how-to-close-high-paying-clients-in-the-dms.webp",
     category: "Sales & Marketing",
-    rating: 4.9,
-    reviews: 214,
     salesPage: "/how-to-close-high-paying-clients-in-the-dms",
     description: "The complete script, objection handling, and conversation framework to close high-ticket deals inside social media DMs.",
     painPoints: [
@@ -55,8 +63,6 @@ const BOOKS = [
     title: "How to Do Your Ideas",
     cover: "/book-covers/how-to-do-your-ideas.webp",
     category: "Career Acceleration",
-    rating: 4.9,
-    reviews: 182,
     salesPage: "/how-to-do-your-ideas",
     description: "The definitive action guide to stop overthinking, break inertia, and turn your best inspiration into real-world execution.",
     painPoints: [
@@ -78,8 +84,6 @@ const BOOKS = [
     title: "What to Do After a Breakup",
     cover: "/book-covers/what-to-do-after-a-breakup.webp",
     category: "Mindset & Health",
-    rating: 5.0,
-    reviews: 196,
     salesPage: "/what-to-do-after-a-breakup",
     description: "How to be genuinely happy without your ex. A psychology-grounded roadmap to process heartbreak, break emotional dependence, and rebuild self-respect.",
     painPoints: [
@@ -101,8 +105,6 @@ const BOOKS = [
     title: "How to Build a High-Converting WhatsApp Sales Funnel",
     cover: "/assets/covers/how-to-build-a-high-converting-whatsapp.webp",
     category: "Sales & Marketing",
-    rating: 4.9,
-    reviews: 189,
     description: "Turn your WhatsApp broadcast and status into an automated sales machine that converts cold leads into eager buyers.",
     painPoints: [
       "Posting WhatsApp status updates daily with zero sales or replies",
@@ -123,8 +125,6 @@ const BOOKS = [
     title: "How to Sell Digital Products Globally",
     cover: "/assets/covers/how-to-sell-digital-products-globally.webp",
     category: "Sales & Marketing",
-    rating: 4.8,
-    reviews: 165,
     description: "Frameworks for building, pricing, and distributing digital products to international buyers from Nigeria.",
     painPoints: [
       "Stuck earning only local currency while inflation erodes your profit margins",
@@ -145,8 +145,6 @@ const BOOKS = [
     title: "Naira Ads Masterclass: Scale Your Business with Meta Ads",
     cover: "/assets/covers/naira-ads.webp",
     category: "Sales & Marketing",
-    rating: 4.9,
-    reviews: 310,
     description: "Run profitable Facebook and Instagram ads using Naira accounts without ban risks or payment failures.",
     painPoints: [
       "Constant Meta ad account bans, disabled payment methods, and dollar card declines",
@@ -167,8 +165,6 @@ const BOOKS = [
     title: "How to Land High-Paying Corporate Clients",
     cover: "/assets/covers/how-to-land-high-paying-corporate-clients.webp",
     category: "Sales & Marketing",
-    rating: 4.9,
-    reviews: 142,
     description: "Position yourself, pitch decision-makers, and win high-retainer B2B corporate contracts.",
     painPoints: [
       "Stuck pitching small businesses with tight budgets and endless demands",
@@ -189,8 +185,6 @@ const BOOKS = [
     title: "How to Build a Business That Functions Without You",
     cover: "/assets/covers/how-to-build-a-business-that-functions-without.webp",
     category: "Business & Scale",
-    rating: 4.9,
-    reviews: 178,
     description: "Systematize operations, delegate responsibilities, and create SOPs so your business runs smoothly when you step away.",
     painPoints: [
       "Working 14-hour days because your team cannot execute without your constant supervision",
@@ -211,8 +205,6 @@ const BOOKS = [
     title: "How to Fund Your Business with Upfront Client Cash",
     cover: "/assets/covers/how-to-fund-your-business-with-upfront.webp",
     category: "Business & Scale",
-    rating: 4.8,
-    reviews: 129,
     description: "Bootstrapping playbook to pre-sell services and fund expansion using upfront client payments instead of debt.",
     painPoints: [
       "Turning down high-value projects due to lack of working capital",
@@ -233,8 +225,6 @@ const BOOKS = [
     title: "How to Maintain Positive Cash Flow Under Pressure",
     cover: "/assets/covers/how-to-maintain-positive-cash-flow-under.webp",
     category: "Business & Scale",
-    rating: 4.8,
-    reviews: 115,
     description: "Cash flow management strategies for volatile markets, inflation, and unpredictable revenue cycles.",
     painPoints: [
       "Monthly panic over payroll, rent, and vendor bills during slow sales cycles",
@@ -255,8 +245,6 @@ const BOOKS = [
     title: "How to Qualify and Filter Out Low-Paying Clients",
     cover: "/assets/covers/how-to-qualify-and-filter-out-low.webp",
     category: "Business & Scale",
-    rating: 4.9,
-    reviews: 154,
     description: "Stop wasting time on budget-constrained clients and establish qualifying filters that attract premium buyers.",
     painPoints: [
       "Dealing with demanding, low-paying clients who take up 90% of your energy",
@@ -277,8 +265,6 @@ const BOOKS = [
     title: "How to Stop Worrying About Money & Build Security",
     cover: "/assets/covers/how-to-stop-worrying-about-money.webp",
     category: "Business & Wealth",
-    rating: 4.9,
-    reviews: 201,
     description: "Psychological principles and tactical money management systems to eliminate financial anxiety.",
     painPoints: [
       "Constant knot in your stomach about monthly bills and future stability",
@@ -299,8 +285,6 @@ const BOOKS = [
     title: "How to Transition from a Side Hustle to Full-Time Enterprise",
     cover: "/assets/covers/how-to-transition-from-a-side-hustle-to.webp",
     category: "Business & Scale",
-    rating: 4.9,
-    reviews: 167,
     description: "Risk-calculated roadmap for quitting your 9-to-5 safely and scaling your business full-time.",
     painPoints: [
       "Exhausted from working a 9-to-5 while trying to build a business after hours",
@@ -321,8 +305,6 @@ const BOOKS = [
     title: "How to Ask for the Promotion and Get It",
     cover: "/assets/covers/how-to-ask-for-the-promotion-and.webp",
     category: "Career Acceleration",
-    rating: 4.9,
-    reviews: 143,
     description: "Proven corporate negotiation scripts and performance proof frameworks to secure salary increases and titles.",
     painPoints: [
       "Passed over for promotions while less experienced colleagues advance",
@@ -343,8 +325,6 @@ const BOOKS = [
     title: "How to Get Seen by the People Who Actually Decide Your Promotion",
     cover: "/assets/covers/how-to-get-seen-by-the-people-who-actually-decide.webp",
     category: "Career Acceleration",
-    rating: 4.8,
-    reviews: 138,
     description: "Strategic executive visibility tactics to make your work noticeable to senior leadership and key stakeholders.",
     painPoints: [
       "Doing great work in silence while senior leadership doesn't know who you are",
@@ -365,8 +345,6 @@ const BOOKS = [
     title: "How to Expand Your Role Before Anyone Asks",
     cover: "/assets/covers/how-to-expand-your-role-before-anyone.webp",
     category: "Career Acceleration",
-    rating: 4.8,
-    reviews: 119,
     description: "Proactive career ownership techniques to carve out high-impact responsibilities and fast-track advancement.",
     painPoints: [
       "Feeling trapped in a narrow, uninspiring job description",
@@ -387,8 +365,6 @@ const BOOKS = [
     title: "How to Master Your Role So Well You Become Irreplaceable",
     cover: "/assets/covers/how-to-master-your-role-so-well.webp",
     category: "Career Acceleration",
-    rating: 4.9,
-    reviews: 182,
     description: "Operational excellence and skill stack building to become an essential key player in any organization.",
     painPoints: [
       "Anxiety about corporate downsizing, restructuring, or job insecurity",
@@ -409,8 +385,6 @@ const BOOKS = [
     title: "How to Navigate the Unspoken Rules of Workplace Politics",
     cover: "/assets/covers/how-to-navigate-the-unspoken-rules-and.webp",
     category: "Career Acceleration",
-    rating: 4.9,
-    reviews: 176,
     description: "Corporate dynamics, alliance building, and self-preservation in competitive office environments.",
     painPoints: [
       "Blindsided by office drama, hidden agendas, and toxic department rivalries",
@@ -431,8 +405,6 @@ const BOOKS = [
     title: "How to Think Like a Leader Before You Have the Title",
     cover: "/assets/covers/how-to-think-like-a-leader-before-you-have.webp",
     category: "Career Acceleration",
-    rating: 4.9,
-    reviews: 160,
     description: "Strategic leadership mindset, decision-making frameworks, and influence building for aspiring executives.",
     painPoints: [
       "Stuck in a task-completion mindset instead of strategic business thinking",
@@ -453,8 +425,6 @@ const BOOKS = [
     title: "What To Do When Your Boss Is Angry With You",
     cover: "/assets/covers/how-to-turn-your-boss-into-your-biggest.webp",
     category: "Career Acceleration",
-    rating: 4.8,
-    reviews: 145,
     salesPage: "/what-to-do-when-your-boss-is-angry-with-you",
     description: "The workplace survival and advancement playbook: defuse managerial conflict, restore trust, and turn friction into your next promotion.",
     painPoints: [
@@ -476,8 +446,6 @@ const BOOKS = [
     title: "How to Heal Your Body from Chronic Stress & Burnout",
     cover: "/assets/covers/how-to-heal-your-body-from-stress.webp",
     category: "Mindset & Health",
-    rating: 4.9,
-    reviews: 210,
     description: "Somatic recovery techniques and energy management for high achievers facing burnout.",
     painPoints: [
       "Waking up exhausted, relying on caffeine, and feeling physically drained daily",
@@ -498,8 +466,6 @@ const BOOKS = [
     title: "How to Overcome Decision Paralysis and Take Action",
     cover: "/assets/covers/how-to-overcome-decision-paralysis.webp",
     category: "Mindset & Health",
-    rating: 4.9,
-    reviews: 194,
     description: "Frameworks to eliminate overthinking, reduce analysis paralysis, and execute with confidence.",
     painPoints: [
       "Spending weeks overanalyzing decisions without taking concrete action",
@@ -520,8 +486,6 @@ const BOOKS = [
     title: "How to Set Boundaries with Family, Money, and Time",
     cover: "/assets/covers/how-to-set-boundaries-with-family.webp",
     category: "Mindset & Health",
-    rating: 4.9,
-    reviews: 228,
     description: "Assertive communication and emotional boundary setting to protect your focus, energy, and finances.",
     painPoints: [
       "Feeling guilty saying NO to financial demands from family and friends",
@@ -542,8 +506,6 @@ const BOOKS = [
     title: "How to Stay Calm in Chaos and High-Pressure Environments",
     cover: "/assets/covers/how-to-stay-calm-in-chaos.webp",
     category: "Mindset & Health",
-    rating: 4.8,
-    reviews: 165,
     description: "Stoic mental models and emotional regulation techniques for high-stakes pressure situations.",
     painPoints: [
       "Panicking or losing emotional control when sudden crises hit",
@@ -564,8 +526,6 @@ const BOOKS = [
     title: "How to Stop Learning and Start Executing Today",
     cover: "/assets/covers/how-to-stop-learning-and-start-executing.webp",
     category: "Mindset & Health",
-    rating: 4.9,
-    reviews: 245,
     description: "Break the cycle of endless tutorials and course hoarding — switch to active output and real-world results.",
     painPoints: [
       "Buying dozens of courses and books without applying what you read",
@@ -586,8 +546,6 @@ const BOOKS = [
     title: "How to Balance Your Academics and Your Business",
     cover: "/assets/covers/book1.webp",
     category: "Education & Mastery",
-    rating: 4.9,
-    reviews: 580,
     description: "A practical guide to excelling in school, growing your business, and building the life you want without burnout.",
     painPoints: [
       "Failing coursework because business operations consume all your time",
@@ -608,8 +566,6 @@ const BOOKS = [
     title: "How to Score High in Any Exam",
     cover: "/assets/covers/book2.webp",
     category: "Education & Mastery",
-    rating: 4.9,
-    reviews: 310,
     description: "Proven strategies, smart study techniques, and practical exam preparation protocols to achieve top results.",
     painPoints: [
       "Studying for 10 hours a day only to blank out inside the examination hall",
@@ -630,8 +586,6 @@ const BOOKS = [
     title: "Result-Oriented Learning",
     cover: "/assets/covers/book3.webp",
     category: "Education & Mastery",
-    rating: 4.9,
-    reviews: 275,
     description: "Know exactly what to study for exams. Eliminate wasted effort and focus on high-yield topic mastery.",
     painPoints: [
       "Wasting effort reading entire textbooks cover-to-cover without knowing what examiners test",
@@ -652,8 +606,6 @@ const BOOKS = [
     title: "Get Good at Hard Things",
     cover: "/assets/covers/book4.webp",
     category: "Education & Mastery",
-    rating: 4.8,
-    reviews: 190,
     description: "A system for academic and skill excellence through discipline, mental depth, and deliberate effort.",
     painPoints: [
       "Giving up on complex subjects (Math, Coding, Science, Finance) because they feel too hard",
@@ -674,8 +626,6 @@ const BOOKS = [
     title: "30-Day Study Tracker",
     cover: "/assets/covers/book5.webp",
     category: "Education & Mastery",
-    rating: 4.9,
-    reviews: 230,
     description: "Daily progress & discipline system to build consistent study habits, track syllabus coverage, and stay accountable.",
     painPoints: [
       "Procrastinating until 3 days before major exams",
@@ -696,8 +646,6 @@ const BOOKS = [
     title: "Focus Template: Deep Work Protocol",
     cover: "/assets/covers/book6.webp",
     category: "Mindset & Health",
-    rating: 4.9,
-    reviews: 215,
     description: "Deep work & distraction elimination system to block out digital noise, build focus stamina, and double study output.",
     painPoints: [
       "Constantly checking Instagram, WhatsApp, and TikTok every 5 minutes while working",
@@ -718,8 +666,6 @@ const BOOKS = [
     title: "Exam Survival Guide",
     cover: "/assets/covers/book7.webp",
     category: "Education & Mastery",
-    rating: 4.9,
-    reviews: 340,
     description: "High-stakes preparation & tactical performance protocol for final exams, professional certifications, and tests.",
     painPoints: [
       "Panic and severe anxiety in the 48 hours leading up to an exam",
@@ -736,6 +682,7 @@ const BOOKS = [
     ]
   }
 ];
+const BOOKS = ALL_BOOKS.filter(b => READY_BOOKS.has(b.id));
 
 let selectedBook = null;
 let currentCategory = 'all';
@@ -882,10 +829,6 @@ function openBookDetailsModal(bookId) {
   document.getElementById('details-book-cover').innerHTML = Editions.cover(book.id);
   document.getElementById('details-book-title').textContent = book.title;
   document.getElementById('details-book-category').textContent = book.category;
-  document.getElementById('details-book-rating').textContent = book.rating;
-  document.getElementById('details-book-reviews').textContent = book.reviews ? `from ${book.reviews}+ readers` : '';
-  // A book with no reviews yet has no rating to show
-  document.getElementById('details-rating-line').style.display = book.reviews ? '' : 'none';
 
   // Render Pain Points
   const painEl = document.getElementById('details-pain-points');
@@ -969,7 +912,7 @@ function openPreorderModal(bookId) {
       description: 'Choose your three books below. You save ₦3,000 and get instant access to all of them.',
       amount: 12000,
       bullets: [
-        "Pick any 3 masterclasses from the catalog",
+        "Pick any 3 books from the collection",
         "Save ₦ 3,000 instantly vs single purchase",
         "Instant delivery & lifetime updates"
       ]
@@ -990,8 +933,8 @@ function openPreorderModal(bookId) {
       s3.innerHTML = optionsHtml;
 
       s1.value = 'how-to-close-high-paying-clients-in-the-dms';
-      s2.value = 'how-to-build-a-high-converting-whatsapp';
-      s3.value = 'naira-ads';
+      s2.value = 'how-to-do-your-ideas';
+      s3.value = 'book2';
 
       updateBundlePreviews();
     }
@@ -1047,46 +990,30 @@ async function handlePreorderSubmit(e) {
   btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Processing...';
 
   try {
-    let bookTitleToSubmit = selectedBook.title;
-    let bookIdToSubmit = selectedBook.id;
-
+    // Paid books open in the library straight away, so tell the server exactly which ones
+    let bundleIds = null;
     if (selectedBook.id === 'bundle_3') {
-      const b1Id = document.getElementById('bundle-book-1')?.value;
-      const b2Id = document.getElementById('bundle-book-2')?.value;
-      const b3Id = document.getElementById('bundle-book-3')?.value;
-
-      const b1 = BOOKS.find(b => b.id === b1Id);
-      const b2 = BOOKS.find(b => b.id === b2Id);
-      const b3 = BOOKS.find(b => b.id === b3Id);
-
-      const titleList = [b1?.title, b2?.title, b3?.title].filter(Boolean).join(' + ');
-      bookTitleToSubmit = `3-Book Bundle: ${titleList}`;
-      bookIdToSubmit = `bundle_3_${b1Id || 'b1'}_${b2Id || 'b2'}_${b3Id || 'b3'}`;
-
-      // Save pending bundle IDs to local storage so they are automatically added to library on success
-      try {
-        localStorage.setItem('scale_pending_bundle_ids', JSON.stringify([b1Id, b2Id, b3Id]));
-      } catch(err){}
+      bundleIds = [1, 2, 3].map(n => document.getElementById(`bundle-book-${n}`).value);
+      if (new Set(bundleIds).size !== 3) throw new Error('Please choose three different books.');
     }
 
     const referralCode = localStorage.getItem('ac_referral_code');
-    const amountToCharge = selectedBook.amount || 5000;
-    const res = await fetch(`${API_BASE}/payments/preorder/initialize`, {
+    const res = await fetch(`${API_BASE}/payments/initialize`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         name,
         email,
-        book_id: bookIdToSubmit,
-        book_title: bookTitleToSubmit,
-        amount: amountToCharge,
+        product_slug: bundleIds ? null : selectedBook.id,
+        product_slugs: bundleIds,
+        coupon_code: document.getElementById('preorder-coupon').value.trim().toUpperCase() || null,
         payment_method: paymentMethod,
         referral_code: referralCode || null,
       }),
     });
 
     const data = await res.json();
-    if (!res.ok) throw new Error(data.detail || 'Initialization failed');
+    if (!res.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Please check your name and email address, then try again.');
 
     if (data.action === 'redirect' && data.redirect_url) {
       window.location.href = data.redirect_url;
@@ -1104,7 +1031,7 @@ async function handlePreorderSubmit(e) {
 // Check Success & Refund Request Modals
 function checkSuccessState() {
   const params = new URLSearchParams(window.location.search);
-  if (params.get('preorder_failed') === '1') {
+  if (params.get('preorder_failed') === '1' || params.get('error')) {
     alert("Payment could not be confirmed or an amount mismatch occurred. If you were debited, please contact support with your payment receipt.");
     window.history.replaceState({}, document.title, window.location.pathname);
     return;
@@ -1318,13 +1245,13 @@ function initShelf() {
     v.addEventListener('click', () => (v.dataset.id === openId ? openBookDetailsModal(openId) : open(v.dataset.id)));
   });
   document.getElementById('caption-open').addEventListener('click', () => openBookDetailsModal(openId));
-  open('how-to-think-like-a-leader-before-you-have');
+  open('book2');
   if (shelf.scrollWidth > shelf.clientWidth) {
     const v = shelf.querySelector('.is-open');
     shelf.scrollLeft = v.offsetLeft - 60;
   }
 
   document.getElementById('bundle-books').innerHTML =
-    ['how-to-stay-calm-in-chaos', 'naira-ads', 'how-to-get-seen-by-the-people-who-actually-decide'].map(Editions.cover).join('');
+    ['how-to-close-high-paying-clients-in-the-dms', 'how-to-do-your-ideas', 'book2'].map(Editions.cover).join('');
 }
 initShelf();

@@ -1,6 +1,6 @@
 """
 Comprehensive automated tests for:
-1. Product pricing and promotional lifecycle (₦5,000 promo until 1 Jan 2027 -> ₦20,000 regular).
+1. Product pricing and promotional lifecycle (₦5,000 promo until 1 Jan 2027 -> ₦10,000 regular).
 2. Backend price validation and anti-tampering enforcement.
 3. Single books pricing retention (₦5,000).
 4. Sales identification with exact product names, SKUs, quantities, and line items.
@@ -31,17 +31,17 @@ settings = get_settings()
 # ── PRICING SCENARIOS ─────────────────────────────────────────────────────────
 
 def test_promo_active_before_2027():
-    """Verify promo is active today (2026) and ends on 1st of January 2027."""
+    """Naira is ₦10,000 already; the $15 price is active and ends on 1st of January 2027."""
     assert is_academic_comeback_promo_active() is True
-    assert get_package_price("NGN") == 5000.0
+    assert get_package_price("NGN") == 10000.0
     assert get_package_price("USD") == 15.0
 
 
-def test_promo_transitions_to_20000_after_jan_1_2027():
-    """Verify package automatically transitions to ₦20,000 after 1 Jan 2027."""
+def test_promo_transitions_to_10000_after_jan_1_2027():
+    """Verify package automatically transitions to ₦10,000 after 1 Jan 2027."""
     after_date = datetime(2027, 1, 1, 0, 0, 1, tzinfo=timezone.utc)
     assert is_academic_comeback_promo_active(after_date) is False
-    assert get_package_price("NGN", after_date) == 20000.0
+    assert get_package_price("NGN", after_date) == 10000.0
     assert get_package_price("USD", after_date) == 40.0
 
 
@@ -56,8 +56,8 @@ def test_canonical_books_retain_exact_price():
 
 
 @pytest.mark.asyncio
-async def test_bundle_initialization_charges_5000(client, test_db, monkeypatch):
-    """Verify checkout initializes the Academic Comeback Package at ₦5,000."""
+async def test_bundle_initialization_charges_10000(client, test_db, monkeypatch):
+    """Verify checkout initializes the Academic Comeback Package at ₦10,000."""
     monkeypatch.setattr(
         "backend.routes.payments.initialize_transaction",
         AsyncMock(return_value={"authorization_url": "https://checkout.paystack.com/test", "access_code": "code_123"})
@@ -73,7 +73,7 @@ async def test_bundle_initialization_charges_5000(client, test_db, monkeypatch):
     )
     assert resp.status_code == 200
     data = resp.json()
-    assert data["amount"] == 5000.0
+    assert data["amount"] == 10000.0
     assert data["reference"].startswith("ACP-")
 
     # Verify pending payment stored structured item snapshot
@@ -81,12 +81,12 @@ async def test_bundle_initialization_charges_5000(client, test_db, monkeypatch):
     assert pending is not None
     assert pending["product_name"] == "The Academic Comeback Package"
     assert pending["product_sku"] == "ACP-BUNDLE"
-    assert pending["amount"] == 5000.0
+    assert pending["amount"] == 10000.0
     assert len(pending["items"]) == 1
     assert pending["items"][0]["name"] == "The Academic Comeback Package"
     assert pending["items"][0]["product_sku"] == "ACP-BUNDLE"
     assert pending["items"][0]["quantity"] == 1
-    assert pending["items"][0]["unit_price"] == 5000.0
+    assert pending["items"][0]["unit_price"] == 10000.0
 
 
 @pytest.mark.asyncio
@@ -112,9 +112,9 @@ async def test_backend_price_tampering_protection(client, test_db, monkeypatch):
         }
     )
     assert resp.status_code == 200
-    # Backend strictly enforced ₦5,000, completely overriding attempted tampering
-    assert resp.json()["amount"] == 5000.0
-    assert captured_init_amount == 5000.0
+    # Backend strictly enforced ₦10,000, completely overriding attempted tampering
+    assert resp.json()["amount"] == 10000.0
+    assert captured_init_amount == 10000.0
 
 
 # ── SALES DASHBOARD IDENTIFICATION SCENARIOS ─────────────────────────────────

@@ -65,7 +65,6 @@ export default function HomePage() {
               </div>
               <div className="text-right">
                 <span className="text-3xl font-black text-[#d4af37]">₦5,000</span>
-                <span className="text-xs text-slate-500 line-through block">₦20,000</span>
               </div>
             </div>
 

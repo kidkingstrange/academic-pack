@@ -404,7 +404,7 @@
           <div class="aff-modal-header">
             <span class="aff-modal-badge"><i class="bi bi-award-fill"></i> AMBASSADOR PROGRAM</span>
             <h2 class="aff-modal-title" id="aff-modal-title">Become an Official Ambassador</h2>
-            <p class="aff-modal-sub">Earn <strong style="color:#1a1325;">60% (₦3,000)</strong> on every ₦5,000 package sale. Direct automated bank payouts + <strong style="color:#15803d;">₦10,000 cash bonus</strong> on your first 10 sales.</p>
+            <p class="aff-modal-sub">Earn <strong style="color:#1a1325;">60%</strong> on every package sale. Direct automated bank payouts + <strong style="color:#15803d;">₦10,000 cash bonus</strong> on your first 10 sales.</p>
           </div>
 
           <form id="aff-modal-register-form" autocomplete="off">
@@ -460,10 +460,10 @@
         <div id="aff-modal-success-view" class="aff-success-state">
           <div class="aff-success-icon"><i class="bi bi-check-lg"></i></div>
           <h2 class="aff-modal-title">You're an Official Ambassador!</h2>
-          <p class="aff-modal-sub" style="margin-bottom:18px;">Your personal referral link is live right now. Share it with students to start earning ₦3,000 on every sale.</p>
+          <p class="aff-modal-sub" style="margin-bottom:18px;">Your personal referral link is live right now. Share it with students to start earning ₦6,000 on every package.</p>
 
           <div style="text-align:left; font-size:0.75rem; color:#746b84; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">
-            Your Sales Link (Takes students to ₦5,000 package)
+            Your Sales Link (Takes students to the ₦10,000 package)
           </div>
           <div class="aff-link-box">
             <span class="aff-link-box-val" id="aff-m-sales-link"></span>

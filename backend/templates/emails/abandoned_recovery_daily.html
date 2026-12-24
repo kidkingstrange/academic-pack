@@ -20,14 +20,6 @@
   <p style="margin:0 0 12px;font-weight:800;color:#111827;font-size:15px;">Your digital comeback package is ready for 1-click download:</p>
   
   <div style="display:flex;flex-direction:column;gap:10px;">
-    <!-- Starter -->
-    <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-      <div>
-        <strong style="color:#111827;font-size:14px;">Starter Pack:</strong>
-        <span style="color:#6b7280;font-size:13px;"> 2 Core Guides ({{ currency_symbol }}{{ "%.2f"|format(starter_amount) }})</span>
-      </div>
-      <a href="{{ starter_url }}" style="background:#374151;color:#ffffff;font-size:13px;font-weight:700;padding:6px 14px;border-radius:6px;text-decoration:none;">Unlock Starter &rarr;</a>
-    </div>
 
     <!-- Complete -->
     <div style="background:#fefce8;border:1.5px solid #eab308;border-radius:8px;padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
@@ -35,7 +27,7 @@
         <strong style="color:#854d0e;font-size:15px;">Complete Pack (Recommended):</strong>
         <div style="color:#713f12;font-size:12px;">All 7 Books + Study Tracker + 30-Day Guarantee</div>
       </div>
-      <a href="{{ complete_url }}" style="background:linear-gradient(135deg,#eab308,#ca8a04);color:#000000;font-size:13px;font-weight:800;padding:10px 18px;border-radius:6px;text-decoration:none;">Complete Pack ({{ currency_symbol }}{{ "%.2f"|format(complete_amount) }}) &rarr;</a>
+      <a href="{{ complete_url }}" style="background:linear-gradient(135deg,#eab308,#ca8a04);color:#000000;font-size:13px;font-weight:800;padding:10px 18px;border-radius:6px;text-decoration:none;">Complete Pack ({{ currency_symbol }}{{ "{:,.0f}".format(complete_amount) }}) &rarr;</a>
     </div>
 
     <!-- VIP -->
@@ -44,7 +36,7 @@
         <strong style="color:#ffffff;font-size:14px;">VIP Accelerator:</strong>
         <span style="color:#94a3b8;font-size:13px;"> Full Pack + Live WhatsApp Community Pass</span>
       </div>
-      <a href="{{ vip_url }}" style="background:#facc15;color:#0f172a;font-size:13px;font-weight:800;padding:6px 14px;border-radius:6px;text-decoration:none;">Join VIP ({{ currency_symbol }}{{ "%.2f"|format(vip_amount) }}) &rarr;</a>
+      <a href="{{ vip_url }}" style="background:#facc15;color:#0f172a;font-size:13px;font-weight:800;padding:6px 14px;border-radius:6px;text-decoration:none;">Join VIP ({{ currency_symbol }}{{ "{:,.0f}".format(vip_amount) }}) &rarr;</a>
     </div>
   </div>
 </div>

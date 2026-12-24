@@ -39,7 +39,7 @@ async def test_product_knowledge_base_integrity():
     assert "how-to-do-your-ideas" in slugs
 
     for prod in kb:
-        assert prod["price_naira"] == 5000
+        assert prod["price_naira"] == (10000 if prod["slug"] == "academic-comeback-package" else 5000)
         assert prod["price_usd"] == 15.0
         assert len(prod["title"]) > 0
         assert len(prod["primary_hook"]) > 0

@@ -241,11 +241,30 @@ function getActiveBasePrice() {
   if (typeof window.PRODUCT_PRICE === 'string' && Number(window.PRODUCT_PRICE) > 0) {
     return Number(window.PRODUCT_PRICE);
   }
-  const PROMO_END_MS = new Date('2027-01-01T00:00:00+01:00').getTime();
-  if (Date.now() >= PROMO_END_MS) {
-    return 20000;
-  }
-  return 5000;
+  return 10000;
+}
+
+// ── Discount code (SCALEVIP or a review code) ───────────────────────────────
+// Added here so every checkout page gets it. The server checks the code.
+function initDiscountCode() {
+  const submit = document.getElementById('submit-lead') || document.getElementById('submit-btn');
+  if (!submit || document.getElementById('coupon-code')) return;
+  const box = document.createElement('div');
+  box.className = 'form-group';
+  box.innerHTML = `
+    <label for="coupon-code">Discount code (optional)</label>
+    <input type="text" id="coupon-code" maxlength="40" autocomplete="off" autocapitalize="characters" placeholder="e.g. SCALEVIP">
+    <p id="coupon-msg" role="alert" style="display:none; margin:6px 0 0; font-size:0.85rem; color:#b91c1c;"></p>`;
+  submit.before(box);
+}
+initDiscountCode();
+
+function showCouponError(text) {
+  const el = document.getElementById('coupon-msg');
+  if (!el) return false;
+  el.textContent = text || '';
+  el.style.display = text ? 'block' : 'none';
+  return true;
 }
 
 function initViralDiscount() {
@@ -384,6 +403,8 @@ form.addEventListener('submit', async (e) => {
   // Viral discount verification
   const viralToggle = document.getElementById('viral-toggle');
   let friendEmailsPayload = null;
+  const couponCode = (document.getElementById('coupon-code')?.value || '').trim().toUpperCase();
+  showCouponError('');
   if (viralToggle && viralToggle.checked) {
     const f1 = (document.getElementById('friend-email-1')?.value || '').trim().toLowerCase();
     const f2 = (document.getElementById('friend-email-2')?.value || '').trim().toLowerCase();
@@ -482,6 +503,7 @@ form.addEventListener('submit', async (e) => {
         payment_method: currentPayMethod,
         referral_code:  referralCode || null,
         friend_emails:  friendEmailsPayload,
+        coupon_code:    couponCode || null,
         is_recovery:    isRecovery,
         product_slug:   window.PRODUCT_SLUG || null,
         product_title:  window.PRODUCT_TITLE || null,
@@ -543,7 +565,9 @@ form.addEventListener('submit', async (e) => {
 
     const errMsg = err.message || 'Initialization failed. Please try again.';
     const msgEl = document.getElementById('viral-validation-msg');
-    if (msgEl && (errMsg.toLowerCase().includes('friend') || errMsg.toLowerCase().includes('email'))) {
+    if (couponCode && /code|SCALEVIP/i.test(errMsg)) {
+      showCouponError(errMsg);
+    } else if (msgEl && (errMsg.toLowerCase().includes('friend') || errMsg.toLowerCase().includes('email'))) {
       msgEl.className = 'viral-validation-msg error';
       msgEl.innerHTML = `<i class="bi bi-exclamation-triangle-fill"></i> ${errMsg}`;
       msgEl.style.display = 'block';
