@@ -32,7 +32,9 @@ from .routes import (
     blog, blog_community, blog_admin, affiliate_auth,
     admin_marketing,
 )
-from .services.affiliate_price_notice import affiliate_price_notice_status, queue_affiliate_price_notice
+from .services.affiliate_price_notice import (
+    affiliate_price_notice_status, correct_waiting_price_notices, queue_affiliate_price_notice,
+)
 from .workers.email_scheduler import start_scheduler, stop_scheduler
 from .workers.payout_scheduler import start_payout_scheduler, stop_payout_scheduler
 from .workers.affiliate_nudge_scheduler import start_nudge_scheduler, stop_nudge_scheduler
@@ -610,6 +612,10 @@ async def startup():
         asyncio.create_task(auto_reconcile_flagged_payments(main_db))
         # One-time email about the ₦10,000 price; does nothing after the first run
         app.state.price_notice_task = asyncio.create_task(queue_affiliate_price_notice(main_db))
+        try:
+            await correct_waiting_price_notices(main_db)
+        except Exception as notice_err:
+            print(f"[Warning] Affiliate price notice not corrected: {notice_err}")
         print("[Schedulers] Background schedulers started")
     else:
         print("[Schedulers] Background schedulers disabled (RUN_SCHEDULERS=false)")

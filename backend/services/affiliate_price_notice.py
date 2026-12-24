@@ -7,6 +7,11 @@ from ..config import get_settings
 from .email_service import render_template
 
 NOTICE_ID = "affiliate_price_10000_2026_12"
+OLD_BOOK_LINE = "Single books are still ₦5,000 each."
+NEW_BOOK_LINE = (
+    "Five other books, sold on their own pages, are now ₦10,000 each. "
+    "The seven study books are still ₦5,000 each when bought one by one."
+)
 
 
 async def queue_affiliate_price_notice(db) -> int:
@@ -55,6 +60,22 @@ async def queue_affiliate_price_notice(db) -> int:
         {"_id": NOTICE_ID}, {"$set": {"status": "queued", "recipients": len(docs)}}
     )
     return len(docs)
+
+
+async def correct_waiting_price_notices(db) -> int:
+    """Fix the single-book price in copies queued before five books went to ₦10,000."""
+    if db is None:
+        return 0
+    fixed = 0
+    waiting = {"campaign_id": NOTICE_ID, "status": {"$ne": "sent"}}
+    async for row in db.email_queue.find(waiting, {"html_body": 1}):
+        body = row.get("html_body") or ""
+        if OLD_BOOK_LINE in body:
+            await db.email_queue.update_one(
+                {"_id": row["_id"]}, {"$set": {"html_body": body.replace(OLD_BOOK_LINE, NEW_BOOK_LINE)}}
+            )
+            fixed += 1
+    return fixed
 
 
 async def affiliate_price_notice_status(db) -> str:

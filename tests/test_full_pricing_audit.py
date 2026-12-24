@@ -272,7 +272,7 @@ async def test_scenario_5_affiliate_referral_link_commission_split(client, test_
 async def test_scenario_6_multi_page_entry_points_pricing(client, test_db, monkeypatch):
     """
     Multi-page pricing inventory audit:
-    - Homepage single book pre-order: strictly ₦5,000
+    - Homepage pre-order of a ₦10,000 book
     - Homepage 3-book bundle pre-order: strictly ₦12,000
     - Academic Comeback Package: ₦10,000
     - US landing page: $15
@@ -295,7 +295,7 @@ async def test_scenario_6_multi_page_entry_points_pricing(client, test_db, monke
         "book_title": "How to Close High-Paying Clients in the DMs",
     })
     assert res_b1.status_code == 200
-    assert res_b1.json()["amount"] == 5000.0
+    assert res_b1.json()["amount"] == 10000.0
 
     # 2. Homepage 3-book bundle
     res_bundle = await client.post("/api/payments/preorder/initialize", json={
@@ -379,7 +379,7 @@ async def test_scenario_7_stale_cached_checkout_session(client, test_db, monkeyp
 async def test_scenario_8_client_side_amount_tampering_prevented(client, test_db, monkeypatch):
     """
     Client attempts to tamper with the price payload by sending amount = 100.
-    - Preorder endpoint enforces server-authoritative ₦5,000 or ₦12,000.
+    - Preorder endpoint enforces the server price.
     - Main payments endpoint computes price exclusively on the server.
     """
     mock_init = AsyncMock(return_value={
@@ -398,7 +398,7 @@ async def test_scenario_8_client_side_amount_tampering_prevented(client, test_db
         "amount": 100.0,
     })
     assert res_b1.status_code == 200
-    assert res_b1.json()["amount"] == 5000.0  # Overridden by server to 5000.0!
+    assert res_b1.json()["amount"] == 10000.0  # Overridden by server
 
     # Hacker sends amount: 100 for 3-book bundle
     res_b3 = await client.post("/api/payments/preorder/initialize", json={

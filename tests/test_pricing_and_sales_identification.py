@@ -46,13 +46,13 @@ def test_promo_transitions_to_10000_after_jan_1_2027():
 
 
 def test_canonical_books_retain_exact_price():
-    """Verify all 12 standalone canonical books retain their authoritative ₦5,000 price."""
+    """Verify all 12 standalone canonical books keep their price: ₦5,000 study books, ₦10,000 others."""
     assert len(CANONICAL_PRODUCTS) == 12
     for prod in CANONICAL_PRODUCTS:
-        assert prod["price_naira"] == 5000
+        assert prod["price_naira"] == (5000 if prod["order"] <= 7 else 10000)
         assert prod["price_usd"] == 15.0
         assert prod.get("sku") == f"BOOK-{prod['slug'].upper()}"
-        assert get_canonical_price(slug=prod["slug"]) == 5000.0
+        assert get_canonical_price(slug=prod["slug"]) == float(prod["price_naira"])
 
 
 @pytest.mark.asyncio

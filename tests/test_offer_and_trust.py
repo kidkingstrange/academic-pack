@@ -64,7 +64,7 @@ async def test_every_book_on_sale_opens_right_after_payment(client, test_db, pay
     await seed_products(test_db)
     res = await order(client, product_slug=book_id)
     assert res.status_code == 200, res.text
-    assert res.json()["amount"] == 5000.0
+    assert res.json()["amount"] == (5000.0 if book_id.startswith("book") else 10000.0)
     await pay(test_db, res)
     token, books = await unlocked(client, test_db)
     assert [b["title"] for b in books] == [get_deliverable_book(book_id)["title"]]
@@ -142,7 +142,7 @@ async def test_reminder_link_returns_to_the_same_book(client, test_db, paystack)
     r = await client.get(f"/api/payments/recovery-redirect?ref={ref}&tier=complete", follow_redirects=False)
     assert r.status_code == 302
     pending = await test_db.pending_payments.find_one({"original_reference": ref})
-    assert (pending["product_slug"], pending["amount"]) == ("how-to-do-your-ideas", 5000.0)
+    assert (pending["product_slug"], pending["amount"]) == ("how-to-do-your-ideas", 10000.0)
 
 
 def test_naira_price_is_10000_now_and_only_dollars_change_by_date():
@@ -165,3 +165,21 @@ def test_no_unproven_claims_or_old_price_on_public_pages():
     bad = re.compile(r"4,200\+|4\.9/5|Over 3,000 students|> Verified Student<|SAVE 75%|75% [Oo]ff|₦20,000 Retail|24-hour window")
     pages = [p for p in (ROOT / "frontend").rglob("*.html")] + list((ROOT / "frontend/js").glob("*.js"))
     assert [str(p) for p in pages if bad.search(p.read_text(encoding="utf-8"))] == []
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("book_id", READY)
+async def test_both_checkouts_charge_the_same_book_price(client, test_db, paystack, monkeypatch, book_id):
+    monkeypatch.setattr("backend.routes.preorders.initialize_transaction", paystack)
+    main = await order(client, product_slug=book_id)
+    second = await client.post("/api/payments/preorder/initialize", json={
+        "name": "Test Buyer", "email": "a@example.com", "book_id": book_id, "book_title": "Book", "amount": 100})
+    assert main.json()["amount"] == second.json()["amount"] == get_deliverable_book(book_id)["price_naira"]
+
+
+def test_homepage_prices_match_checkout():
+    js = (ROOT / "frontend/js/home.js").read_text(encoding="utf-8")
+    assert "test(id) ? 5000 : 10000" in js and "₦3,000" not in js
+    for book_id in READY:
+        shown = 5000 if re.fullmatch(r"book\d+", book_id) else 10000
+        assert get_deliverable_book(book_id)["price_naira"] == shown

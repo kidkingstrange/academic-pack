@@ -85,7 +85,7 @@ CANONICAL_PRODUCTS: List[Dict[str, Any]] = [
         "file_path": "Quitting_The_Handjob_David_Itoya.pdf",
         "aliases": ["Quitting_The_Handjob_David_Itoya.pdf", "quitting_the_handjob.pdf", "quitting-the-handjob.pdf", "Quitting The Handjob.pdf"],
         "slug": "quitting-the-handjob",
-        "price_naira": 5000,
+        "price_naira": 10000,
         "price_usd": 15.0,
     },
     {
@@ -101,7 +101,7 @@ CANONICAL_PRODUCTS: List[Dict[str, Any]] = [
             "clients-in-dm.pdf"
         ],
         "slug": "how-to-close-high-paying-clients-in-the-dms",
-        "price_naira": 5000,
+        "price_naira": 10000,
         "price_usd": 15.0,
     },
     {
@@ -116,7 +116,7 @@ CANONICAL_PRODUCTS: List[Dict[str, Any]] = [
             "do-your-ideas.pdf"
         ],
         "slug": "how-to-do-your-ideas",
-        "price_naira": 5000,
+        "price_naira": 10000,
         "price_usd": 15.0,
     },
     {
@@ -131,7 +131,7 @@ CANONICAL_PRODUCTS: List[Dict[str, Any]] = [
             "breakup-recovery.pdf"
         ],
         "slug": "what-to-do-after-a-breakup",
-        "price_naira": 5000,
+        "price_naira": 10000,
         "price_usd": 15.0,
     },
     {
@@ -147,7 +147,7 @@ CANONICAL_PRODUCTS: List[Dict[str, Any]] = [
             "angry-boss.pdf"
         ],
         "slug": "what-to-do-when-your-boss-is-angry-with-you",
-        "price_naira": 5000,
+        "price_naira": 10000,
         "price_usd": 15.0,
     },
 ]

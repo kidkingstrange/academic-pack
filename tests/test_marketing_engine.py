@@ -8,6 +8,7 @@ import pytest
 from unittest.mock import AsyncMock, patch
 from datetime import datetime, timezone, timedelta
 
+from backend.utils.canonical_products import get_canonical_price
 from backend.services.marketing_service import (
     get_product_knowledge_base,
     get_product_by_slug,
@@ -39,7 +40,7 @@ async def test_product_knowledge_base_integrity():
     assert "how-to-do-your-ideas" in slugs
 
     for prod in kb:
-        assert prod["price_naira"] == (10000 if prod["slug"] == "academic-comeback-package" else 5000)
+        assert prod["price_naira"] == (get_canonical_price(slug=prod["slug"]) if not prod.get("is_bundle") else 10000)
         assert prod["price_usd"] == 15.0
         assert len(prod["title"]) > 0
         assert len(prod["primary_hook"]) > 0
@@ -57,8 +58,8 @@ async def test_ai_copy_generator_direct_response():
         campaign_type="direct_response",
     )
     assert copy_data["product_slug"] == "how-to-close-high-paying-clients-in-the-dms"
-    assert copy_data["price_naira"] == 5000
-    assert "₦5,000" in copy_data["formatted_price"]
+    assert copy_data["price_naira"] == 10000
+    assert "₦10,000" in copy_data["formatted_price"]
     assert len(copy_data["subject_options"]) >= 3
     assert len(copy_data["preview_text"]) > 20
     assert "How to Close High-Paying Clients in the DMs" in copy_data["html_body"]
@@ -66,7 +67,8 @@ async def test_ai_copy_generator_direct_response():
     assert "{{ name }}" in copy_data["html_body"]
     assert "{{ unsubscribe_token }}" in copy_data["html_body"]
     assert "{{ app_url }}" in copy_data["html_body"]
-    assert "₦5,000" in copy_data["html_body"]
+    assert "₦10,000" in copy_data["html_body"]
+    assert "Regular" not in copy_data["preview_text"] and "₦25,000" not in copy_data["html_body"]
 
 
 @pytest.mark.asyncio

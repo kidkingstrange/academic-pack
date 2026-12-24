@@ -53,7 +53,7 @@ async def test_product_database_registration_and_pdf_resolution(test_db):
 
     product = await test_db.products.find_one({"slug": "quitting-the-handjob"})
     assert product is not None
-    assert product["price_naira"] == 5000
+    assert product["price_naira"] == 10000
     assert "Quitting The Handjob" in product["title"]
     assert product["file_path"] == "Quitting_The_Handjob_David_Itoya.pdf"
 
@@ -77,7 +77,7 @@ async def test_sales_page_routes_and_og_tags(client):
         html = res.text
         assert "Quitting The Handjob" in html
         assert "David Itoya" in html
-        assert "₦5,000" in html
+        assert "₦10,000" in html and "₦5,000" not in html
         assert 'property="og:image"' in html
         assert "quitting-the-handjob.webp" in html
         assert "window.PRODUCT_SLUG = 'quitting-the-handjob'" in html
@@ -90,7 +90,7 @@ async def test_sales_page_routes_and_og_tags(client):
 
 @pytest.mark.asyncio
 async def test_payment_initialization_authoritative_price_and_reference(client, test_db, monkeypatch):
-    """Payment initialization generates an ACP-QTH- reference and enforces ₦5,000 base price."""
+    """Payment initialization generates an ACP-QTH- reference and enforces ₦10,000 base price."""
     monkeypatch.setattr(
         "backend.routes.payments.initialize_transaction",
         AsyncMock(return_value={
@@ -112,17 +112,17 @@ async def test_payment_initialization_authoritative_price_and_reference(client, 
     assert res.status_code == 200
     data = res.json()
     assert data["reference"].startswith("ACP-QTH-")
-    assert data["amount"] == 5000
+    assert data["amount"] == 10000
 
     pending = await test_db.pending_payments.find_one({"reference": data["reference"]})
     assert pending is not None
-    assert pending["amount"] == 5000
+    assert pending["amount"] == 10000
     assert pending["product_slug"] == "quitting-the-handjob"
 
 
 @pytest.mark.asyncio
 async def test_payment_initialization_viral_friend_discount(client, test_db, monkeypatch):
-    """3 valid friend emails trigger the ₦4,000 discount tier for the product."""
+    """3 valid friend emails trigger the ₦9,000 discount price for the product."""
     monkeypatch.setattr(
         "backend.routes.payments.initialize_transaction",
         AsyncMock(return_value={
@@ -148,7 +148,7 @@ async def test_payment_initialization_viral_friend_discount(client, test_db, mon
     res = await client.post("/api/payments/initialize", json=req_body)
     assert res.status_code == 200
     data = res.json()
-    assert data["amount"] == 4000
+    assert data["amount"] == 9000
 
 
 @pytest.mark.asyncio
@@ -159,12 +159,12 @@ async def test_quitting_the_handjob_never_sells_for_1000_even_with_legacy_env_or
     Critical regression test:
     Customers must NEVER be charged ₦1,000 for Quitting The Handjob.
     Even if PRODUCT_PRICE_NAIRA is corrupted to 2000 in env, and DB document is missing,
-    price must be authoritative ₦5,000 (or ₦4,000 max discount). Underpayment of ₦1,000 is rejected.
+    price must be authoritative ₦10,000 (or ₦9,000 with the friends discount). Underpayment of ₦1,000 is rejected.
     """
-    # 1. Product info returns authoritative ₦5,000 even without DB document
+    # 1. Product info returns authoritative ₦10,000 even without DB document
     info_res = await client.get("/api/payments/product-info?slug=quitting-the-handjob")
     assert info_res.status_code == 200
-    assert info_res.json()["price_naira"] == 5000.0
+    assert info_res.json()["price_naira"] == 10000.0
 
     # 2. Corrupt settings to simulate legacy 2000 env
     monkeypatch.setattr(settings, "PRODUCT_PRICE_NAIRA", 2000)
@@ -179,7 +179,7 @@ async def test_quitting_the_handjob_never_sells_for_1000_even_with_legacy_env_or
         })
     )
 
-    # Standard payment init must be 5000, NOT 2000
+    # Standard payment init must be 10000, NOT 2000
     res = await client.post("/api/payments/initialize", json={
         "name": "Buyer Guard",
         "email": "guard@example.com",
@@ -187,9 +187,9 @@ async def test_quitting_the_handjob_never_sells_for_1000_even_with_legacy_env_or
         "payment_method": "bank_transfer",
     })
     assert res.status_code == 200
-    assert res.json()["amount"] == 5000.0
+    assert res.json()["amount"] == 10000.0
 
-    # Viral discount with 3 friends must be 4000, NOT 1000
+    # Viral discount with 3 friends must be 9000, NOT 1000
     res_disc = await client.post("/api/payments/initialize", json={
         "name": "Buyer Guard Disc",
         "email": "guard_disc@example.com",
@@ -198,7 +198,7 @@ async def test_quitting_the_handjob_never_sells_for_1000_even_with_legacy_env_or
         "friend_emails": ["f1@ex.com", "f2@ex.com", "f3@ex.com"],
     })
     assert res_disc.status_code == 200
-    assert res_disc.json()["amount"] == 4000.0
+    assert res_disc.json()["amount"] == 9000.0
 
 
 @pytest.mark.asyncio

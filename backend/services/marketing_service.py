@@ -239,8 +239,8 @@ PRODUCT_KNOWLEDGE_BASE: List[Dict[str, Any]] = [
         "title": "How to Close High-Paying Clients in the DMs",
         "sku": "BOOK-HOW-TO-CLOSE-HIGH-PAYING-CLIENTS-IN-THE-DMS",
         "category": "High-Income Skills & Career Power",
-        "price_naira": 5000,
-        "regular_price_naira": 25000,
+        "price_naira": 10000,
+        "regular_price_naira": 10000,
         "price_usd": 15.0,
         "is_bundle": False,
         "target_persona": "Freelancers, designers, copywriters, agency owners, and young corporate professionals looking to monetize skills.",
@@ -264,8 +264,8 @@ PRODUCT_KNOWLEDGE_BASE: List[Dict[str, Any]] = [
         "title": "What To Do When Your Boss Is Angry With You",
         "sku": "BOOK-WHAT-TO-DO-WHEN-YOUR-BOSS-IS-ANGRY-WITH-YOU",
         "category": "High-Income Skills & Career Power",
-        "price_naira": 5000,
-        "regular_price_naira": 25000,
+        "price_naira": 10000,
+        "regular_price_naira": 10000,
         "price_usd": 15.0,
         "is_bundle": False,
         "target_persona": "Employed professionals, corporate climbers, and entry-to-mid-level staff facing tension with management.",
@@ -289,8 +289,8 @@ PRODUCT_KNOWLEDGE_BASE: List[Dict[str, Any]] = [
         "title": "Quitting The Handjob",
         "sku": "BOOK-QUITTING-THE-HANDJOB",
         "category": "Personal Mastery & Mental Freedom",
-        "price_naira": 5000,
-        "regular_price_naira": 25000,
+        "price_naira": 10000,
+        "regular_price_naira": 10000,
         "price_usd": 15.0,
         "is_bundle": False,
         "target_persona": "Men and young adults struggling with compulsive pornography use, masturbation addiction, and brain fog.",
@@ -314,8 +314,8 @@ PRODUCT_KNOWLEDGE_BASE: List[Dict[str, Any]] = [
         "title": "What to Do After a Breakup",
         "sku": "BOOK-WHAT-TO-DO-AFTER-A-BREAKUP",
         "category": "Personal Mastery & Mental Freedom",
-        "price_naira": 5000,
-        "regular_price_naira": 25000,
+        "price_naira": 10000,
+        "regular_price_naira": 10000,
         "price_usd": 15.0,
         "is_bundle": False,
         "target_persona": "Anyone going through painful romantic heartbreak, separation, or divorce who feels lost and emotionally paralyzed.",
@@ -339,8 +339,8 @@ PRODUCT_KNOWLEDGE_BASE: List[Dict[str, Any]] = [
         "title": "How to Do Your Ideas",
         "sku": "BOOK-HOW-TO-DO-YOUR-IDEAS",
         "category": "Personal Mastery & Mental Freedom",
-        "price_naira": 5000,
-        "regular_price_naira": 25000,
+        "price_naira": 10000,
+        "regular_price_naira": 10000,
         "price_usd": 15.0,
         "is_bundle": False,
         "target_persona": "Creative thinkers, visionaries, and aspiring founders paralyzed by overthinking and perfectionism.",
@@ -677,7 +677,13 @@ def generate_ai_campaign_copy(
     price_naira = int(prod.get("price_naira", 5000))
     regular_naira = int(prod.get("regular_price_naira", 25000))
     formatted_price = f"₦{price_naira:,}"
-    formatted_regular = f"₦{regular_naira:,}"
+    # Only show a higher "regular" price when there really is one
+    has_regular = regular_naira > price_naira
+    regular_note = f" (Regular: ₦{regular_naira:,})" if has_regular else ""
+    regular_html = (
+        f'<span style="margin-left: 10px; font-size: 14px; color: #64748b; text-decoration: line-through;">₦{regular_naira:,}</span>'
+        if has_regular else ""
+    )
 
     title = prod["title"]
     hook = prod["primary_hook"]
@@ -696,7 +702,7 @@ def generate_ai_campaign_copy(
             f"{hook} (Read this before tonight)",
             f"The tactical system to {dream_outcome.split('with')[0].lower()}",
         ]
-        preheader = f"Download {title} to your phone for {formatted_price} (Regular: {formatted_regular})."
+        preheader = f"Download {title} to your phone for {formatted_price}{regular_note}."
 
         html_body = f"""
 <!DOCTYPE html>
@@ -755,7 +761,7 @@ def generate_ai_campaign_copy(
 
                 <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: baseline;">
                   <span style="font-size: 22px; font-weight: 800; color: #d4af37;">{formatted_price}</span>
-                  <span style="margin-left: 10px; font-size: 14px; color: #64748b; text-decoration: line-through;">{formatted_regular}</span>
+                  {regular_html}
                 </div>
               </div>
 
@@ -819,7 +825,7 @@ That is why we published {title}.
 What's inside:
 {features_text}
 
-Price: {formatted_price} (Regular retail: {formatted_regular})
+Price: {formatted_price}{regular_note}
 Instant digital PDF manual on your phone, tablet, or PC.
 
 Download your copy here:

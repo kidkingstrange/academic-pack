@@ -36,10 +36,11 @@ def test_all_canonical_products_resolve_existing_pdfs(p):
 def test_canonical_pricing_strictly_enforced(p):
     slug = p["slug"]
     title = p["title"]
-    
-    assert get_canonical_price(slug=slug, currency="NGN") == 5000.0
+    naira = 5000.0 if p["order"] <= 7 else 10000.0  # study books are the first seven
+
+    assert get_canonical_price(slug=slug, currency="NGN") == naira
     assert get_canonical_price(slug=slug, currency="USD") == 15.0
-    assert get_canonical_price(title=title, currency="NGN") == 5000.0
+    assert get_canonical_price(title=title, currency="NGN") == naira
     assert get_canonical_price(title=title, currency="USD") == 15.0
 
 
@@ -53,7 +54,7 @@ def test_specific_new_books_resolution():
     for s in new_slugs:
         prod = get_canonical_product(slug=s)
         assert prod is not None, f"Failed to get product for slug {s}"
-        assert prod["price_naira"] == 5000
+        assert prod["price_naira"] == 10000
         assert prod["price_usd"] == 15.0
         pdf = resolve_product_pdf_path(prod)
         assert pdf is not None and pdf.is_file()
@@ -77,8 +78,8 @@ async def test_new_books_sales_pages_served_cleanly(client):
         assert res.status_code == 200, f"Failed to serve {url}"
         html = res.text
         assert f"window.PRODUCT_SLUG = '{expected_slug}';" in html, f"Missing slug in {url}"
-        assert "window.PRODUCT_PRICE = 5000;" in html, f"Missing price 5000 in {url}"
-        assert "₦5,000" in html, f"Missing ₦5,000 price text in {url}"
+        assert "window.PRODUCT_PRICE = 10000;" in html, f"Missing price 10000 in {url}"
+        assert "₦10,000" in html and "₦5,000" not in html, f"Wrong price text in {url}"
         assert "checkout-modal" in html, f"Missing checkout modal in {url}"
         assert "main.js" not in html, f"Standalone page {url} should not load main.js (bundle countdown override)"
         assert "/assets/images/profileimg.webp" in html, f"Missing author photo in {url}"
@@ -97,7 +98,7 @@ async def test_new_books_product_info_endpoint(client):
         assert res.status_code == 200, f"Product info failed for {s}"
         data = res.json()
         assert data["slug"] == s
-        assert data["price_naira"] == 5000.0
+        assert data["price_naira"] == 10000.0
         assert data["price_usd"] == 15.0
         assert data["title"] is not None
 

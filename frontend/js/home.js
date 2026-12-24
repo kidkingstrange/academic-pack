@@ -15,6 +15,9 @@ const READY_BOOKS = new Set([
   'book1', 'book2', 'book3', 'book4', 'book5', 'book6', 'book7',
 ]);
 
+// Must match price_naira in backend/utils/canonical_products.py. The study books (book1 to book7) are ₦5,000.
+const bookPrice = id => (/^book\d+$/.test(id) ? 5000 : 10000);
+
 const ALL_BOOKS = [
   {
     id: "quitting-the-handjob",
@@ -813,7 +816,7 @@ function renderBooks() {
         <button type="button" class="book-card__open" onclick="openBookDetailsModal('${book.id}')">${escapeHtml(book.title)}</button>
       </h3>
       <div class="book-card__footer">
-        ${isOwned ? '<span>In your library</span>' : '<span class="price">₦5,000</span>'}
+        ${isOwned ? '<span>In your library</span>' : `<span class="price">₦${bookPrice(book.id).toLocaleString()}</span>`}
         ${actionHtml}
       </div>
     </article>
@@ -866,6 +869,7 @@ function openBookDetailsModal(bookId) {
     if (book.salesPage) salesBtn.href = book.salesPage;
   }
   if (buyBtn) {
+    buyBtn.textContent = `Buy for ₦${bookPrice(book.id).toLocaleString()}`;
     buyBtn.style.display = book.salesPage ? 'none' : 'inline-flex';
     buyBtn.onclick = () => {
       closeBookDetailsModal();
@@ -909,11 +913,11 @@ function openPreorderModal(bookId) {
       id: 'bundle_3',
       title: '3-Book Masterclass Bundle (Pick Any 3)',
       cover: '/assets/covers/how-to-close-high-paying-clients-in-the-dms.webp',
-      description: 'Choose your three books below. You save ₦3,000 and get instant access to all of them.',
+      description: 'Choose your three books below. You pay less than buying them one by one and get instant access to all of them.',
       amount: 12000,
       bullets: [
         "Pick any 3 books from the collection",
-        "Save ₦ 3,000 instantly vs single purchase",
+        "Costs less than buying three books one by one",
         "Instant delivery & lifetime updates"
       ]
     };
@@ -941,7 +945,7 @@ function openPreorderModal(bookId) {
   } else {
     const book = BOOKS.find(b => b.id === bookId);
     if (!book) return;
-    selectedBook = { ...book, amount: 5000 };
+    selectedBook = { ...book, amount: bookPrice(book.id) };
 
     if (bundleContainer) bundleContainer.style.display = 'none';
     if (modalCover) {

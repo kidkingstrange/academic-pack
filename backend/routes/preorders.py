@@ -47,7 +47,7 @@ class RefundRequestPayload(BaseModel):
 @router.post("/payments/preorder/initialize")
 @limiter.limit("10/minute")
 async def init_preorder_payment(body: PreorderInitRequest, request: Request, db=Depends(get_db)):
-    """Initialize a Paystack transaction for a ₦5,000 book pre-order."""
+    """Initialize a Paystack transaction for a book pre-order."""
     reference = f"ACP-PRE-{uuid.uuid4().hex[:12].upper()}"
     now = datetime.now(timezone.utc)
     email_clean = body.email.lower().strip()
@@ -58,11 +58,11 @@ async def init_preorder_payment(body: PreorderInitRequest, request: Request, db=
     if not wanted or any(get_deliverable_book(b) is None for b in wanted):
         raise HTTPException(status_code=409, detail="This book is not on sale yet. Please choose another.")
 
-    # Authoritative server-side pricing: enforce single book (₦5,000) or bundle (₦12,000)
+    # Authoritative server-side pricing: enforce the book's own price or bundle (₦12,000)
     if body.book_id and str(body.book_id).startswith("bundle_3"):
         expected_amount = float(settings.PREORDER_BUNDLE_3_PRICE_NAIRA)
     else:
-        expected_amount = float(settings.PREORDER_BOOK_PRICE_NAIRA)
+        expected_amount = float(get_deliverable_book(book_id)["price_naira"])
     amount = expected_amount
 
     payment_method = (body.payment_method or "pay_with_bank").strip().lower()
@@ -163,7 +163,7 @@ async def verify_preorder_payment(body: PreorderVerifyRequest, request: Request,
     expected_amount = float(pending.get("amount", 0) or 0) if pending else (
         float(settings.PREORDER_BUNDLE_3_PRICE_NAIRA)
         if (str(book_id).startswith("bundle_3"))
-        else float(settings.PREORDER_BOOK_PRICE_NAIRA)
+        else float((get_deliverable_book(book_id) or {}).get("price_naira", settings.PREORDER_BOOK_PRICE_NAIRA))
     )
     if expected_amount > 0 and not is_valid_paid_amount(amount_paid, expected_amount, fee_paid):
         return {
